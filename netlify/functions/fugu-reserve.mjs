@@ -198,7 +198,11 @@ export async function send({ phone }) {
   return { ok: r?.STATUS === "OK", raw: r };
 }
 
-export async function book({ phone, pin, name, email, guests, date, time, section, callId }) {
+// Seating request (Kevin 11/28): Menu11 has no notes box, so a short request rides on the reservation name the host
+// reads in the POS ("Dan Robbins - table 53"). Letters, digits and spaces only, 30 characters at most.
+export const seatNote = (n) => String(n ?? "").replace(/[^A-Za-z0-9 ]+/g, " ").replace(/\s+/g, " ").trim().slice(0, 30).trim();
+
+export async function book({ phone, pin, name, email, guests, date, time, section, note, callId }) {
   const p = digits(phone), code = String(pin || "").replace(/\D/g, "");
   if (p.length !== 10) return { ok: false, error: "need a 10-digit mobile number" };
   if (code.length !== 5) return { ok: false, error: "code must be 5 digits" };
@@ -218,11 +222,25 @@ export async function book({ phone, pin, name, email, guests, date, time, sectio
   const sidRes = await fetch(BASE + "sid?" + new URLSearchParams({ sid: v.sid, remember: "", action: "reserve_pay" }), { headers: { "User-Agent": UA }, redirect: "manual" });
   const cookie = (sidRes.headers.getSetCookie?.() || []).map((c) => c.split(";")[0]).join("; ") || `CRUNCH11_SID=${v.sid}`;
   const req = { dated: normDate(date), timed: want.time, hour: want.hour, guestCount: Number(guests), section: want.section, customerName: name, customerPhone: p, customerEmail: email };
-  const body = new URLSearchParams({ request: JSON.stringify(req) });
-  const r = await fetch(BASE + FORM_ACTION, { method: "POST", headers: { "User-Agent": UA, Cookie: cookie, "Content-Type": "application/x-www-form-urlencoded" }, body, redirect: "manual" });
-  const loc = r.headers.get("location") || "";
-  const html = r.status >= 300 && r.status < 400 ? "" : await r.text();
-  const alertMsg = (html.match(/alert\('([^']+)'\)/) || [])[1];
+  const submit = async (customerName) => {
+    const body = new URLSearchParams({ request: JSON.stringify({ ...req, customerName }) });
+    const r = await fetch(BASE + FORM_ACTION, { method: "POST", headers: { "User-Agent": UA, Cookie: cookie, "Content-Type": "application/x-www-form-urlencoded" }, body, redirect: "manual" });
+    const loc = r.headers.get("location") || "";
+    const html = r.status >= 300 && r.status < 400 ? "" : await r.text();
+    return { r, loc, html, alertMsg: (html.match(/alert\('([^']+)'\)/) || [])[1] };
+  };
+  const wanted = seatNote(note);
+  let noteSaved = !!wanted;
+  let out = await submit(wanted ? `${name} - ${wanted}` : name);
+  // Only when Menu11 plainly refuses the longer name (an alert that is not the one-open-request limit) do we try once
+  // more under the plain name, so a table request cannot cost the caller the booking. An unclear answer is never
+  // retried: the first request may have gone through, and a second one could double-book (review 11/28).
+  if (wanted && out.alertMsg && !/Max number/i.test(out.alertMsg)) {
+    console.error("fugu_note refused", out.alertMsg);
+    noteSaved = false;
+    out = await submit(name).catch(() => out);
+  }
+  const { r, loc, html, alertMsg } = out;
   if (alertMsg) return { ok: false, error: alertMsg, hint: /Max number/i.test(alertMsg) ? "this mobile number already has an open reservation request; ask the caller to cancel it or use the restaurant line" : undefined };
   const id = (loc.match(/x=([A-Za-z0-9]+)/) || html.match(/x=([A-Za-z0-9]+)/) || [])[1] || null;
   let capLogged = false;
@@ -231,7 +249,7 @@ export async function book({ phone, pin, name, email, guests, date, time, sectio
     capLogged = await tagCall(callId, { id, dated: req.dated, timed: want.time, section: want.section, g: Number(guests) || 1 });
   }
   const status = /PENDING/i.test(html) ? "PENDING" : /CONFIRM/i.test(html) ? "CONFIRMED" : "SUBMITTED";
-  return { ok: !!id, id, status, booked: { ...req, customerPhone: undefined }, cancelUrl: id ? `${BASE}reserve_cancel?x=${id}` : null, httpStatus: r.status, location: loc, cap_logged: capLogged };
+  return { ok: !!id, id, status, booked: { ...req, customerPhone: undefined }, cancelUrl: id ? `${BASE}reserve_cancel?x=${id}` : null, httpStatus: r.status, location: loc, cap_logged: capLogged, ...(wanted ? { note_saved: noteSaved && !!id, note: wanted } : {}) };
 }
 
 const ACTIONS = { check, send, book };
