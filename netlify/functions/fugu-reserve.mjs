@@ -32,14 +32,18 @@ async function getJson(path, params, cookie) {
 // Tables (POS map, 10/15): inside bookable 8 two-tops + 10 four-tops (10, 15, 53 never phone-booked);
 // patio P1-P12 = 4 two-tops + 8 four-tops (patio music area almost never open).
 const PHONE_TABLES = {
-  Main: { two: Number(process.env.FUGU_INSIDE_TWOS || 4), four: Number(process.env.FUGU_INSIDE_FOURS || 5) },
-  Patio: { two: Number(process.env.FUGU_PATIO_TWOS || 2), four: Number(process.env.FUGU_PATIO_FOURS || 4) },
+  // Kevin 12/3 (D-1038): "we're too restrictive right now ... most people that come to this restaurant are booking through
+  // the phone". Loosened a little, not removed: inside 4+5 -> 5+7 phone tables (of 8+10), patio four-tops 4 -> 5 (of 8).
+  Main: { two: Number(process.env.FUGU_INSIDE_TWOS || 5), four: Number(process.env.FUGU_INSIDE_FOURS || 7) },
+  Patio: { two: Number(process.env.FUGU_PATIO_TWOS || 2), four: Number(process.env.FUGU_PATIO_FOURS || 5) },
 };
 // Pacing (Kevin 10/15, 15-minute slots): at most this many phone parties ARRIVE in the same 15 minutes per area,
 // so the door and kitchen never get a wave; parties of 5-6 (two pushed four-tops) at most 1 seated at once per area;
 // 7 or more always go to the host (Mika transfers; check() returns no times).
-const ARRIVALS_PER_15 = { Main: Number(process.env.FUGU_INSIDE_ARRIVALS || 2), Patio: Number(process.env.FUGU_PATIO_ARRIVALS || 1) };
-const BIG_AT_ONCE = 1;
+// 12/3 (D-1038): inside arrivals 2 -> 3 per 15 minutes; parties of 5-6 inside 1 -> 2 at once (Kevin: "We can definitely fit
+// 2 parties inside"); patio stays at 1 arrival and 1 big party.
+const ARRIVALS_PER_15 = { Main: Number(process.env.FUGU_INSIDE_ARRIVALS || 3), Patio: Number(process.env.FUGU_PATIO_ARRIVALS || 1) };
+const BIG_AT_ONCE = { Main: Number(process.env.FUGU_INSIDE_BIG || 2), Patio: Number(process.env.FUGU_PATIO_BIG || 1) };
 export const HOST_PARTY = 7;
 // Expected stay by party size (Kevin's 1h15 guess + general research; tune from POS data).
 const stayMin = (g) => (g <= 2 ? 70 : g <= 4 ? 85 : g <= 6 ? 100 : 115);
@@ -81,7 +85,7 @@ export function fits(bookings, date, ar, start, g) {
     for (const b of mine) {
       if (b.start <= t && t < b.start + stayMin(b.g)) { const n = need(b.g); two += n.two; four += n.four; big += b.g >= 5 ? 1 : 0; }
     }
-    if (four > cap.four || two > cap.two + (cap.four - four) || (g >= 5 && big > BIG_AT_ONCE)) return false;
+    if (four > cap.four || two > cap.two + (cap.four - four) || (g >= 5 && big > BIG_AT_ONCE[ar])) return false;
   }
   return true;
 }
