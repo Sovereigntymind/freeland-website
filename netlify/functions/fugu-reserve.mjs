@@ -34,16 +34,19 @@ async function getJson(path, params, cookie) {
 const PHONE_TABLES = {
   // Kevin 12/3 (D-1038): "we're too restrictive right now ... most people that come to this restaurant are booking through
   // the phone". Loosened a little, not removed: inside 4+5 -> 5+7 phone tables (of 8+10), patio four-tops 4 -> 5 (of 8).
-  Main: { two: Number(process.env.FUGU_INSIDE_TWOS || 5), four: Number(process.env.FUGU_INSIDE_FOURS || 7) },
-  Patio: { two: Number(process.env.FUGU_PATIO_TWOS || 2), four: Number(process.env.FUGU_PATIO_FOURS || 5) },
+  // Kevin 12/4 (D-1038): "she needs to stop telling them full when there's that many opportunities". Opened to almost the
+  // whole room: inside 5+7 -> 7+9 phone tables (of 8+10), patio 2+5 -> 3+6 (of 4+8). One of each size stays for walk-ins.
+  Main: { two: Number(process.env.FUGU_INSIDE_TWOS || 7), four: Number(process.env.FUGU_INSIDE_FOURS || 9) },
+  Patio: { two: Number(process.env.FUGU_PATIO_TWOS || 3), four: Number(process.env.FUGU_PATIO_FOURS || 6) },
 };
 // Pacing (Kevin 10/15, 15-minute slots): at most this many phone parties ARRIVE in the same 15 minutes per area,
 // so the door and kitchen never get a wave; parties of 5-6 (two pushed four-tops) at most 1 seated at once per area;
 // 7 or more always go to the host (Mika transfers; check() returns no times).
 // 12/3 (D-1038): inside arrivals 2 -> 3 per 15 minutes; parties of 5-6 inside 1 -> 2 at once (Kevin: "We can definitely fit
 // 2 parties inside"); patio stays at 1 arrival and 1 big party.
-const ARRIVALS_PER_15 = { Main: Number(process.env.FUGU_INSIDE_ARRIVALS || 3), Patio: Number(process.env.FUGU_PATIO_ARRIVALS || 1) };
-const BIG_AT_ONCE = { Main: Number(process.env.FUGU_INSIDE_BIG || 2), Patio: Number(process.env.FUGU_PATIO_BIG || 1) };
+// 12/4 (D-1038): inside arrivals 3 -> 4, parties of 5-6 inside 2 -> 3; patio arrivals 1 -> 2, parties of 5-6 patio 1 -> 2.
+const ARRIVALS_PER_15 = { Main: Number(process.env.FUGU_INSIDE_ARRIVALS || 4), Patio: Number(process.env.FUGU_PATIO_ARRIVALS || 2) };
+const BIG_AT_ONCE = { Main: Number(process.env.FUGU_INSIDE_BIG || 3), Patio: Number(process.env.FUGU_PATIO_BIG || 2) };
 export const HOST_PARTY = 7;
 // Expected stay by party size (Kevin's 1h15 guess + general research; tune from POS data).
 const stayMin = (g) => (g <= 2 ? 70 : g <= 4 ? 85 : g <= 6 ? 100 : 115);
