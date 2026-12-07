@@ -5,6 +5,7 @@ import crypto from "node:crypto";
 
 // Shared by the two authenticated Mika connectors. Only the test copy sends this header.
 export const PRACTICE_HEADER = "x-fugu-practice";
+export const PRACTICE_NOW_HEADER = "x-fugu-practice-now";
 export const PRACTICE_CODE = "24680";
 
 // Card at pickup: the POS adds an NCA (non-cash adjust) of 3.59% on the full total incl tax (David Campbell 11/13; #95001 3515 -> 3641).
@@ -263,10 +264,10 @@ export function sameOrder(server, cart) {
  *                                                    | anything else / throw = UNKNOWN (posted, outcome not proven)
  * loadIndex(fresh) -> menu index ; elapsed() -> ms since this tool call started ; budgetMs = time the tool call has.
  */
-export function orderFlow({ store, m11, loadIndex, now = () => new Date(), disabled = async () => new Set(), elapsed = () => 0, budgetMs = 26000, submitNeedsMs = 17000, recordNeedsMs = 6000, minPostMs = 6000 }) {
+export function orderFlow({ store, m11, loadIndex, now = () => new Date(), pickupNow = now, disabled = async () => new Set(), elapsed = () => 0, budgetMs = 26000, submitNeedsMs = 17000, recordNeedsMs = 6000, minPostMs = 6000 }) {
   const key = (callId) => "order:" + callId;
   const bind = (priced, callId) => approvalRef({ a: priced.approval, call: callId });
-  const price = async (lines, fresh) => { const index = await loadIndex(fresh); return { index, priced: priceCart(index, lines, { now: now(), disabled: await disabled() }) }; };
+  const price = async (lines, fresh) => { const index = await loadIndex(fresh); return { index, priced: priceCart(index, lines, { now: pickupNow(), disabled: await disabled() }) }; };
   // Stored draft + caller's approval still valid against the menu, hours and clock right now?
   const check = async (rec, approval, callId, fresh) => {
     if (!rec) return { stop: say("NO_ORDER_YET") };
@@ -338,7 +339,7 @@ export function orderFlow({ store, m11, loadIndex, now = () => new Date(), disab
       if (!(await store.cas(k, claimed, cur.version))) { const again = (await store.get(k)).value; return again.state === "DRAFT" ? say("READ_BACK_AGAIN") : already(again); }
       const left = budgetMs - elapsed() - recordNeedsMs; // time the post may take and still leave room to record the outcome
       const stale = now().getTime() - claimed.approvedAt > LIMITS.approvalMinutes * 60000; // the read-back aged out while we worked
-      if (left < minPostMs || stale || !pickupOpen(last.index.config, now())) { // claimed but NOT posted: safe to hand the draft back
+      if (left < minPostMs || stale || !pickupOpen(last.index.config, pickupNow())) { // claimed but NOT posted: safe to hand the draft back
         await update(store, k, (c2) => (c2?.state === "SUBMITTING" && c2.submitAt === claimed.submitAt ? { ...c2, state: "DRAFT" } : null));
         return left < minPostMs ? say("TRY_PLACE_AGAIN") : stale ? say("READ_BACK_AGAIN") : { ...say("FIX"), errors: [{ code: "CLOSED" }] };
       }

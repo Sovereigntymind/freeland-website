@@ -16,7 +16,7 @@
 // Success = only the exact order_done redirect seen on the 11/11 test order (readPayConfirm). Anything else it returns
 // stays UNKNOWN -> the host confirms it, and is never retried.
 import crypto from "node:crypto";
-import { buildIndex, decodeConfig, orderFlow, memoryStore, PRACTICE_CODE, PRACTICE_HEADER } from "../lib/fugu-order-core.mjs";
+import { buildIndex, decodeConfig, orderFlow, memoryStore, PRACTICE_CODE, PRACTICE_HEADER, PRACTICE_NOW_HEADER } from "../lib/fugu-order-core.mjs";
 
 const BASE = "https://fugusushi.menu11.com/ormond/";
 const UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/128 Safari/537.36";
@@ -112,7 +112,7 @@ export async function blobStore(secret) {
   };
 }
 
-// The real menu and clock still feed orderFlow. Only the SMS, login, session-bound cart echo
+// The restaurant menu still feeds orderFlow. Only the SMS, login, session-bound cart echo
 // and kitchen submission are simulated. This adapter has no transport or live credentials.
 const practiceClient = (callId) => ({
   sendCode: () => ({ ok: true }),
@@ -143,6 +143,15 @@ async function practiceSession(secret, callId, transcript = [], token) {
   } };
 }
 
+function parsePracticeNow(value) {
+  const match = /^(\d{4}-\d{2}-\d{2})T(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:Z|[+-](?:[01]\d|2[0-3]):[0-5]\d)$/.exec(value);
+  if (!match) return null;
+  // Date.parse accepts February 30 as a day in March. Check the written date before applying its offset.
+  const day = new Date(match[1] + "T00:00:00Z");
+  if (!Number.isFinite(day.getTime()) || day.toISOString().slice(0, 10) !== match[1]) return null;
+  return new Date(value);
+}
+
 let testStore = null; // local dev only (FUGU_ORDER_STORE=memory)
 export default async (request) => {
   const started = Date.now();
@@ -154,6 +163,14 @@ export default async (request) => {
   if (marker !== null && marker !== "1") return Response.json({ result: "INVALID_PRACTICE_HEADER" }, { status: 400 });
   const practice = marker === "1";
   const mode = practice ? { practice: true } : {};
+  const clockHeader = request.headers.get(PRACTICE_NOW_HEADER);
+  let practiceNow;
+  if (clockHeader !== null) {
+    if (!practice) return Response.json({ result: "PRACTICE_MARKER_REQUIRED" }, { status: 400 });
+    practiceNow = parsePracticeNow(clockHeader);
+    if (!practiceNow) return Response.json({ result: "INVALID_PRACTICE_NOW", ...mode }, { status: 400 });
+    mode.practice_now = clockHeader;
+  }
   let p = {};
   try { p = await request.json(); } catch { return Response.json({ result: "BAD_JSON", ...mode }, { status: 400 }); }
   const args = p.args && typeof p.args === "object" ? p.args : p;
@@ -165,14 +182,17 @@ export default async (request) => {
     const raw = session?.store ?? (process.env.FUGU_ORDER_STORE === "memory" ? (testStore ||= memoryStore()) : await blobStore(secret));
     const limit = (pr) => Promise.race([pr, new Promise((_, rej) => setTimeout(() => rej(new Error("store timeout")), STORE_MS))]);
     const store = { get: (k) => limit(raw.get(k)), cas: (k, v, e) => limit(raw.cas(k, v, e)) };
-    const flow = orderFlow({ store, m11: practice ? practiceClient(callId) : menu11Client(), loadIndex, elapsed: () => Date.now() - started, budgetMs: BUDGET_MS, submitNeedsMs: SUBMIT_NEEDS_MS, recordNeedsMs: RECORD_NEEDS_MS });
+    const flow = orderFlow({ store, m11: practice ? practiceClient(callId) : menu11Client(), loadIndex,
+      pickupNow: practiceNow ? () => practiceNow : undefined,
+      elapsed: () => Date.now() - started, budgetMs: BUDGET_MS, submitNeedsMs: SUBMIT_NEEDS_MS, recordNeedsMs: RECORD_NEEDS_MS });
     const out = action === "order_cart" ? await flow.cart(callId, args.items)
       : action === "order_send" ? await flow.sendCode(callId, args.phone, args.approval)
       : action === "order_place" ? await flow.place(callId, { approval: args.approval, pin: args.code, name: args.name })
       : action === "order_status" ? await flow.status(callId)
       : action === "order_selftest" ? await flow.lockSelfTest() : { result: "UNKNOWN_TOOL" };
     console.log(JSON.stringify({ fn: "fugu-order", action, call: callId.slice(-8), result: out.result, errors: out.errors?.map((e) => e.code), total: out.total, ms: Date.now() - started, ...mode }));
-    return Response.json(practice ? { ...out, practice, ...await session.state() } : out);
+    if (practiceNow && out.pickup_minutes != null) out.pickup_ready_at = new Date(practiceNow.getTime() + out.pickup_minutes * 60000).toISOString();
+    return Response.json(practice ? { ...out, ...mode, ...await session.state() } : out);
   } catch (e) {
     // A crash while placing may be before or after the post: the stored state decides on the next call (SUBMITTING stays locked).
     console.log(JSON.stringify({ fn: "fugu-order", action, call: callId.slice(-8), error: String(e).slice(0, 200), ms: Date.now() - started, ...mode }));

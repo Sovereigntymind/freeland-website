@@ -8,7 +8,7 @@
 // Actions: check | send | book. Every call is stateless (book does verify -> cookie -> confirm in one go).
 //   Session cookie = CRUNCH11_SID=<sid> (set by the sid endpoint); /status then reports login YES.
 
-import { PRACTICE_HEADER, PRACTICE_CODE } from "../lib/fugu-order-core.mjs";
+import { PRACTICE_HEADER, PRACTICE_CODE, PRACTICE_NOW_HEADER } from "../lib/fugu-order-core.mjs";
 
 const BASE = "https://fugusushi.menu11.com/ormond/";
 const FORM_ACTION = "reserve_confirm"; // form id=formRequest method=POST action=reserve_confirm, hidden input name="request" (read logged-in 8/25 11:40 PM)
@@ -280,6 +280,7 @@ export default async (request) => {
   if (marker !== null && marker !== "1") return Response.json({ ok: false, error: "invalid practice header" }, { status: 400 });
   const practice = marker === "1";
   const mode = practice ? { practice: true } : {};
+  if (request.headers.has(PRACTICE_NOW_HEADER)) return Response.json({ ok: false, error: "practice clock is for pickup orders only", ...mode }, { status: 400 });
   const run = async (fn, args) => {
     const out = await fn(args, { practice }).catch((e) => ({ ok: false, error: String(e) }));
     return practice ? { ...out, practice } : out;
