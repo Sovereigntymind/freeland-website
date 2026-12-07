@@ -3,6 +3,10 @@
 // The voice agent only ever sends item ids + choices; names, prices, tax and kitchen routing come from the live menu.
 import crypto from "node:crypto";
 
+// Shared by the two authenticated Mika connectors. Only the test copy sends this header.
+export const PRACTICE_HEADER = "x-fugu-practice";
+export const PRACTICE_CODE = "24680";
+
 // Card at pickup: the POS adds an NCA (non-cash adjust) of 3.59% on the full total incl tax (David Campbell 11/13; #95001 3515 -> 3641).
 // Cash pays the plain total. Mika reads the card total so nobody pays more than they heard.
 export const NCA_BP = 359;

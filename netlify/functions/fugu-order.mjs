@@ -1,5 +1,5 @@
 // Fugu voice agent -> Menu11 ORDER bridge (Netlify function). D-165. Logic + tests: ../lib/fugu-order-core.mjs,
-// tasks/fugu-order-agent-2026-11/tests/. Reservations stay in fugu-reserve.mjs, untouched.
+// tasks/fugu-order-agent-2026-11/tests/. Reservations use fugu-reserve.mjs.
 // Menu11 calls mirrored from the live page (order.js, login.js, pay page read logged-in 2026-11-09):
 //   GET  order                      -> page html, names the config script c?ts=<n>
 //   GET  c?ts=<n>                   -> var c="<3DES base64 config + menu>"
@@ -16,7 +16,7 @@
 // Success = only the exact order_done redirect seen on the 11/11 test order (readPayConfirm). Anything else it returns
 // stays UNKNOWN -> the host confirms it, and is never retried.
 import crypto from "node:crypto";
-import { buildIndex, decodeConfig, orderFlow, memoryStore } from "../lib/fugu-order-core.mjs";
+import { buildIndex, decodeConfig, orderFlow, memoryStore, PRACTICE_CODE, PRACTICE_HEADER } from "../lib/fugu-order-core.mjs";
 
 const BASE = "https://fugusushi.menu11.com/ormond/";
 const UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/128 Safari/537.36";
@@ -94,18 +94,53 @@ export function menu11Client({ submitOn = process.env.FUGU_ORDER_SUBMIT === "on"
   };
 }
 
-// Netlify Blobs with compare-and-set (onlyIfNew / onlyIfMatch; @netlify/blobs docs read 2026-11-09). Records are
-// encrypted because they hold the caller's session cookie. Proven on the deployed site with action order_selftest.
+function recordCodec(keyMaterial) {
+  const k = crypto.createHash("sha256").update(keyMaterial).digest();
+  const enc = (o) => { const iv = crypto.randomBytes(12), c = crypto.createCipheriv("aes-256-gcm", k, iv); const b = Buffer.concat([c.update(JSON.stringify(o), "utf8"), c.final()]); return [iv, c.getAuthTag(), b].map((x) => x.toString("base64")).join("."); };
+  const dec = (s) => { const [iv, tag, b] = s.split(".").map((x) => Buffer.from(x, "base64")); const d = crypto.createDecipheriv("aes-256-gcm", k, iv); d.setAuthTag(tag); return JSON.parse(Buffer.concat([d.update(b), d.final()]).toString("utf8")); };
+  return { enc, dec };
+}
+
+// Netlify Blobs with compare-and-set. Live records hold session cookies and keep their original encryption key.
 export async function blobStore(secret) {
   const { getStore } = await import("@netlify/blobs");
   const store = getStore({ name: "fugu-orders", consistency: "strong" });
-  const k = crypto.createHash("sha256").update("fugu-order:" + secret).digest();
-  const enc = (o) => { const iv = crypto.randomBytes(12), c = crypto.createCipheriv("aes-256-gcm", k, iv); const b = Buffer.concat([c.update(JSON.stringify(o), "utf8"), c.final()]); return [iv, c.getAuthTag(), b].map((x) => x.toString("base64")).join("."); };
-  const dec = (s) => { const [iv, tag, b] = s.split(".").map((x) => Buffer.from(x, "base64")); const d = crypto.createDecipheriv("aes-256-gcm", k, iv); d.setAuthTag(tag); return JSON.parse(Buffer.concat([d.update(b), d.final()]).toString("utf8")); };
+  const { enc, dec } = recordCodec("fugu-order:" + secret);
   return {
     async get(key) { const r = await store.getWithMetadata(key, { type: "text" }); return r && r.data && r.etag ? { value: dec(r.data), version: r.etag } : null; },
     async cas(key, value, expected) { return (await store.set(key, enc(value), expected ? { onlyIfMatch: expected } : { onlyIfNew: true })).modified === true; },
   };
+}
+
+// The real menu and clock still feed orderFlow. Only the SMS, login, session-bound cart echo
+// and kitchen submission are simulated. This adapter has no transport or live credentials.
+const practiceClient = (callId) => ({
+  sendCode: () => ({ ok: true }),
+  verify: (phone, code) => ({ ok: code === PRACTICE_CODE, cookie: phone }),
+  session: (phone) => ({ id: "practice", phone }),
+  serverCart: (_phone, cart) => ({ ...cart, status: "OPEN", number: "PENDING", balance: cart.total }),
+  submit: () => ({ state: "ACCEPTED", ref: "practice-" + crypto.createHash("sha256").update(callId).digest("hex").slice(0, 12) }),
+});
+
+// Rehydrate only this call's practice record, even on a cold function. Retell returns tool
+// results in the call transcript. Direct clients can echo the last token in a header.
+async function practiceSession(secret, callId, transcript = [], token) {
+  const codec = recordCodec("fugu-practice:" + callId + ":" + secret);
+  const store = memoryStore();
+  const key = "order:" + callId;
+  if (!token) {
+    for (const msg of transcript.slice().reverse()) {
+      if (msg.role !== "tool_call_result") continue;
+      let result;
+      try { result = JSON.parse(msg.content); } catch { continue; }
+      if (result?.practice === true && result.practice_state) { token = result.practice_state; break; }
+    }
+  }
+  if (token) await store.cas(key, codec.dec(token), null);
+  return { store, async state() {
+    const rec = await store.get(key);
+    return rec ? { practice_state: codec.enc(rec.value) } : {};
+  } };
 }
 
 let testStore = null; // local dev only (FUGU_ORDER_STORE=memory)
@@ -115,28 +150,33 @@ export default async (request) => {
   const secret = process.env.FUGU_WEBHOOK_SECRET;
   if (!secret) return Response.json({ result: "NOT_CONFIGURED" }, { status: 503 }); // an unset secret never opens the door
   if (request.headers.get("x-fugu-key") !== secret) return Response.json({ result: "UNAUTHORIZED" }, { status: 401 });
+  const marker = request.headers.get(PRACTICE_HEADER);
+  if (marker !== null && marker !== "1") return Response.json({ result: "INVALID_PRACTICE_HEADER" }, { status: 400 });
+  const practice = marker === "1";
+  const mode = practice ? { practice: true } : {};
   let p = {};
-  try { p = await request.json(); } catch { return Response.json({ result: "BAD_JSON" }, { status: 400 }); }
+  try { p = await request.json(); } catch { return Response.json({ result: "BAD_JSON", ...mode }, { status: 400 }); }
   const args = p.args && typeof p.args === "object" ? p.args : p;
   const action = String(args.action || p.name || "").replace(/^fugu_/, "");
   const callId = String(p.call?.call_id || args.call_id || "");
-  if (!callId && action !== "order_selftest") return Response.json({ result: "NO_CALL_ID" }, { status: 400 });
+  if (!callId && action !== "order_selftest") return Response.json({ result: "NO_CALL_ID", ...mode }, { status: 400 });
   try {
-    const raw = process.env.FUGU_ORDER_STORE === "memory" ? (testStore ||= memoryStore()) : await blobStore(secret);
+    const session = practice ? await practiceSession(secret, callId, p.call?.transcript_with_tool_calls, request.headers.get("x-fugu-practice-state")) : null;
+    const raw = session?.store ?? (process.env.FUGU_ORDER_STORE === "memory" ? (testStore ||= memoryStore()) : await blobStore(secret));
     const limit = (pr) => Promise.race([pr, new Promise((_, rej) => setTimeout(() => rej(new Error("store timeout")), STORE_MS))]);
     const store = { get: (k) => limit(raw.get(k)), cas: (k, v, e) => limit(raw.cas(k, v, e)) };
-    const flow = orderFlow({ store, m11: menu11Client(), loadIndex, elapsed: () => Date.now() - started, budgetMs: BUDGET_MS, submitNeedsMs: SUBMIT_NEEDS_MS, recordNeedsMs: RECORD_NEEDS_MS });
+    const flow = orderFlow({ store, m11: practice ? practiceClient(callId) : menu11Client(), loadIndex, elapsed: () => Date.now() - started, budgetMs: BUDGET_MS, submitNeedsMs: SUBMIT_NEEDS_MS, recordNeedsMs: RECORD_NEEDS_MS });
     const out = action === "order_cart" ? await flow.cart(callId, args.items)
       : action === "order_send" ? await flow.sendCode(callId, args.phone, args.approval)
       : action === "order_place" ? await flow.place(callId, { approval: args.approval, pin: args.code, name: args.name })
       : action === "order_status" ? await flow.status(callId)
       : action === "order_selftest" ? await flow.lockSelfTest() : { result: "UNKNOWN_TOOL" };
-    console.log(JSON.stringify({ fn: "fugu-order", action, call: callId.slice(-8), result: out.result, errors: out.errors?.map((e) => e.code), total: out.total, ms: Date.now() - started }));
-    return Response.json(out);
+    console.log(JSON.stringify({ fn: "fugu-order", action, call: callId.slice(-8), result: out.result, errors: out.errors?.map((e) => e.code), total: out.total, ms: Date.now() - started, ...mode }));
+    return Response.json(practice ? { ...out, practice, ...await session.state() } : out);
   } catch (e) {
     // A crash while placing may be before or after the post: the stored state decides on the next call (SUBMITTING stays locked).
-    console.log(JSON.stringify({ fn: "fugu-order", action, call: callId.slice(-8), error: String(e).slice(0, 200), ms: Date.now() - started }));
-    return Response.json({ result: action === "order_place" ? "HOST_CONFIRM" : "TRY_AGAIN_OR_HOST" });
+    console.log(JSON.stringify({ fn: "fugu-order", action, call: callId.slice(-8), error: String(e).slice(0, 200), ms: Date.now() - started, ...mode }));
+    return Response.json({ result: action === "order_place" ? "HOST_CONFIRM" : "TRY_AGAIN_OR_HOST", ...mode });
   }
 };
 

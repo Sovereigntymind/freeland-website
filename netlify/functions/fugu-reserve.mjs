@@ -8,6 +8,8 @@
 // Actions: check | send | book. Every call is stateless (book does verify -> cookie -> confirm in one go).
 //   Session cookie = CRUNCH11_SID=<sid> (set by the sid endpoint); /status then reports login YES.
 
+import { PRACTICE_HEADER, PRACTICE_CODE } from "../lib/fugu-order-core.mjs";
+
 const BASE = "https://fugusushi.menu11.com/ormond/";
 const FORM_ACTION = "reserve_confirm"; // form id=formRequest method=POST action=reserve_confirm, hidden input name="request" (read logged-in 8/25 11:40 PM)
 const UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/128 Safari/537.36";
@@ -138,7 +140,7 @@ function fromTranscript(msgs) {
   for (const m of msgs || []) {
     if (m.role !== "tool_call_result") continue;
     let d; try { d = JSON.parse(m.content || "{}"); } catch { continue; }
-    if (d?.ok && d.id && d.booked?.dated) out.push({ id: d.id, dated: d.booked.dated, timed: d.booked.timed, section: d.booked.section, g: Number(d.booked.guestCount) || 1 });
+    if (d?.ok && d.practice !== true && d.id && d.booked?.dated) out.push({ id: d.id, dated: d.booked.dated, timed: d.booked.timed, section: d.booked.section, g: Number(d.booked.guestCount) || 1 });
   }
   return out;
 }
@@ -168,7 +170,7 @@ async function phoneBookings({ fresh = false } = {}) {
     for (const c of items) {
       const raw = Array.isArray(c.metadata?.fugu_bookings) ? c.metadata.fugu_bookings : transcriptCache.get(c.call_id) || [];
       for (const b of raw) {
-        if (!b?.id || !b.dated || seen.has(b.id)) continue;
+        if (!b?.id || !b.dated || String(b.id).startsWith("practice-") || seen.has(b.id)) continue;
         seen.add(b.id);
         const start = toMin(RETIMED[b.id] || b.timed), date = normDate(b.dated);
         if (start != null && date) list.push({ date, area: area(b.section), start, g: Number(b.g) || 1 });
@@ -198,10 +200,10 @@ export async function check({ guests, date, time, section = "" }, { fresh = fals
   return { ok: true, slots: open.map((s) => ({ section: s.section, hour: s.hour, time: hourToText(s.hour) })) };
 }
 
-export async function send({ phone }) {
+export async function send({ phone }, { practice = false } = {}) {
   const p = digits(phone);
   if (p.length !== 10) return { ok: false, error: "need a 10-digit US mobile number" };
-  const r = await getJson("login_phone_confirm", { phone: p });
+  const r = practice ? { STATUS: "OK" } : await getJson("login_phone_confirm", { phone: p });
   return { ok: r?.STATUS === "OK", raw: r };
 }
 
@@ -209,7 +211,7 @@ export async function send({ phone }) {
 // reads in the POS ("Dan Robbins - table 53"). Letters, digits and spaces only, 30 characters at most.
 export const seatNote = (n) => String(n ?? "").replace(/[^A-Za-z0-9 ]+/g, " ").replace(/\s+/g, " ").trim().slice(0, 30).trim();
 
-export async function book({ phone, pin, name, email, guests, date, time, section, note, callId }) {
+export async function book({ phone, pin, name, email, guests, date, time, section, note, callId }, { practice = false } = {}) {
   const p = digits(phone), code = String(pin || "").replace(/\D/g, "");
   if (p.length !== 10) return { ok: false, error: "need a 10-digit mobile number" };
   if (code.length !== 5) return { ok: false, error: "code must be 5 digits" };
@@ -223,12 +225,20 @@ export async function book({ phone, pin, name, email, guests, date, time, sectio
   // Exact time only (10/15): the old fallback filed a 7:45 request at 7:00 without telling the caller.
   const want = avail.slots?.find((s) => toMin(s.time) === toMin(time) && (!section || area(s.section) === area(section)));
   if (!want) return { ok: false, error: "that exact time is not open for phone booking", slots: avail.slots || [] };
+  const req = { dated: normDate(date), timed: want.time, hour: want.hour, guestCount: Number(guests), section: want.section, customerName: name, customerPhone: p, customerEmail: email };
+  const wanted = seatNote(note);
+  if (practice) {
+    if (code !== PRACTICE_CODE) return { ok: false, error: "invalid code", raw: { STATUS: "ERROR" } };
+    const id = "practice-" + crypto.randomUUID();
+    const base = "https://practice.invalid/";
+    return { ok: true, id, status: "SUBMITTED", booked: { ...req, customerPhone: undefined }, cancelUrl: base + "reserve_cancel?x=" + id,
+      httpStatus: 302, location: base + "reserve_?s=d&x=" + id, cap_logged: false, ...(wanted ? { note_saved: true, note: wanted } : {}) };
+  }
   const v = await getJson("login_phone_verify", { phone: p, pin: code, remember: "" });
   if (v?.STATUS !== "OK" || v.action !== "DONE" || !v.sid) return { ok: false, error: "invalid code", raw: v };
   // session cookie
   const sidRes = await fetch(BASE + "sid?" + new URLSearchParams({ sid: v.sid, remember: "", action: "reserve_pay" }), { headers: { "User-Agent": UA }, redirect: "manual" });
   const cookie = (sidRes.headers.getSetCookie?.() || []).map((c) => c.split(";")[0]).join("; ") || `CRUNCH11_SID=${v.sid}`;
-  const req = { dated: normDate(date), timed: want.time, hour: want.hour, guestCount: Number(guests), section: want.section, customerName: name, customerPhone: p, customerEmail: email };
   const submit = async (customerName) => {
     const body = new URLSearchParams({ request: JSON.stringify({ ...req, customerName }) });
     const r = await fetch(BASE + FORM_ACTION, { method: "POST", headers: { "User-Agent": UA, Cookie: cookie, "Content-Type": "application/x-www-form-urlencoded" }, body, redirect: "manual" });
@@ -236,7 +246,6 @@ export async function book({ phone, pin, name, email, guests, date, time, sectio
     const html = r.status >= 300 && r.status < 400 ? "" : await r.text();
     return { r, loc, html, alertMsg: (html.match(/alert\('([^']+)'\)/) || [])[1] };
   };
-  const wanted = seatNote(note);
   let noteSaved = !!wanted;
   let out = await submit(wanted ? `${name} - ${wanted}` : name);
   // Only when Menu11 plainly refuses the longer name (an alert that is not the one-open-request limit) do we try once
@@ -267,8 +276,16 @@ export default async (request) => {
   const secret = process.env.FUGU_WEBHOOK_SECRET;
   if (!secret) return Response.json({ ok: false, error: "not configured" }, { status: 503 }); // an unset secret never opens the door (same as fugu-order)
   if (request.headers.get("x-fugu-key") !== secret) return Response.json({ ok: false, error: "unauthorized" }, { status: 401 });
+  const marker = request.headers.get(PRACTICE_HEADER);
+  if (marker !== null && marker !== "1") return Response.json({ ok: false, error: "invalid practice header" }, { status: 400 });
+  const practice = marker === "1";
+  const mode = practice ? { practice: true } : {};
+  const run = async (fn, args) => {
+    const out = await fn(args, { practice }).catch((e) => ({ ok: false, error: String(e) }));
+    return practice ? { ...out, practice } : out;
+  };
   let payload = {};
-  try { payload = await request.json(); } catch { return Response.json({ ok: false, error: "bad json" }, { status: 400 }); }
+  try { payload = await request.json(); } catch { return Response.json({ ok: false, error: "bad json", ...mode }, { status: 400 }); }
   // VAPI shape (docs.vapi.ai/tools/custom-tools, fetched 2026-08-26): {message:{type:"tool-calls",toolCallList:[{id,name,arguments:{...}}]}}
   // -> respond {results:[{toolCallId,result}]}. Older payloads nest under function.{name,arguments}; both handled.
   const calls = payload?.message?.toolCallList;
@@ -278,7 +295,7 @@ export default async (request) => {
       const rawArgs = c.arguments ?? c.function?.arguments ?? {};
       const args = typeof rawArgs === "string" ? JSON.parse(rawArgs) : rawArgs;
       const fn = ACTIONS[args.action || String(c.name || c.function?.name || "").replace(/^fugu_/, "")];
-      const result = fn ? await fn(args).catch((e) => ({ ok: false, error: String(e) })) : { ok: false, error: "unknown tool" };
+      const result = fn ? await run(fn, args) : { ok: false, error: "unknown tool", ...mode };
       results.push({ toolCallId: c.id, result: JSON.stringify(result) });
     }
     return Response.json({ results });
@@ -286,8 +303,8 @@ export default async (request) => {
   // Retell custom-function shape (docs.retellai.com/build/single-multi-prompt/custom-function, fetched 2026-08-27): body = {name, call, args:{...}}; whatever we return is stringified for the LLM.
   const args = payload.args && typeof payload.args === "object" ? payload.args : payload;
   const fn = ACTIONS[args.action || String(payload.name || "").replace(/^fugu_/, "")];
-  if (!fn) return Response.json({ ok: false, error: "action must be check|send|book" }, { status: 400 });
-  return Response.json(await fn({ ...args, callId: payload.call?.call_id }).catch((e) => ({ ok: false, error: String(e) })));
+  if (!fn) return Response.json({ ok: false, error: "action must be check|send|book", ...mode }, { status: 400 });
+  return Response.json(await run(fn, { ...args, callId: payload.call?.call_id }));
 };
 
 export const config = { path: "/api/fugu-reserve" };
