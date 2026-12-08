@@ -9,6 +9,7 @@
 //   Session cookie = CRUNCH11_SID=<sid> (set by the sid endpoint); /status then reports login YES.
 
 import { PRACTICE_HEADER, PRACTICE_CODE, PRACTICE_NOW_HEADER } from "../lib/fugu-order-core.mjs";
+import mikaAgents from "../lib/fugu-mika-agents.json" with { type: "json" };
 
 const BASE = "https://fugusushi.menu11.com/ormond/";
 const FORM_ACTION = "reserve_confirm"; // form id=formRequest method=POST action=reserve_confirm, hidden input name="request" (read logged-in 8/25 11:40 PM)
@@ -54,7 +55,7 @@ export const HOST_PARTY = 7;
 const stayMin = (g) => (g <= 2 ? 70 : g <= 4 ? 85 : g <= 6 ? 100 : 115);
 // Tables a party needs: 1-2 a two-top (or a free four-top), 3-4 a four-top, 5-8 two four-tops pushed together.
 const need = (g) => (g <= 2 ? { two: 1, four: 0 } : g <= 4 ? { two: 0, four: 1 } : { two: 0, four: 2 });
-const MIKA_AGENT = "agent_bb38403baa3b3142f0869c1faf";
+const mikaFilter = [...new Set([mikaAgents.original, mikaAgents.sections].filter(Boolean))].map(agent_id => ({ agent_id }));
 // Bookings the host re-timed in the POS after Mika booked them (booking id -> real time).
 const RETIMED = { rs202610151716354b38054a476ad142b3572fb381950106e3: "7:45 PM" }; // Paul, Fri 10/16 (asked 7:45, filed 7:00; fixed in POS 10/15)
 // "7:45 PM", "07:00 pm", "7 PM", "7:00 p.m.", "19:00" -> minutes since midnight; anything else -> null.
@@ -154,7 +155,7 @@ async function phoneBookings({ fresh = false } = {}) {
   const list = [], seen = new Set();
   let pagination_key, more = false;
   for (let page = 0; page < 5; page++) {
-    const body = { filter_criteria: { agent: [{ agent_id: MIKA_AGENT }], start_timestamp: { type: "number", op: "ge", value: Date.now() - LOOKBACK_MS } }, sort_order: "descending", limit: 1000, ...(pagination_key ? { pagination_key } : {}) };
+    const body = { filter_criteria: { agent: mikaFilter, start_timestamp: { type: "number", op: "ge", value: Date.now() - LOOKBACK_MS } }, sort_order: "descending", limit: 1000, ...(pagination_key ? { pagination_key } : {}) };
     const r = await fetch(`${RETELL}/v3/list-calls`, { method: "POST", headers: retellHeaders(), body: JSON.stringify(body), signal: AbortSignal.timeout(4000) });
     if (!r.ok) throw new Error(`cap check unavailable (Retell ${r.status})`);
     const res = await r.json();
