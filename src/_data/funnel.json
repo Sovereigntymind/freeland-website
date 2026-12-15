@@ -33,6 +33,5 @@
     "Other"
   ],
   "bookingUrl": "https://bookings.cloud.microsoft/bookwithme/user/2bff472e6d21419cbacaa3a5f2155c00@freelandme.com/meetingtype/RxDmyyRRyEifYGLHKkrh8w2?bookingcode=13c423cb-1da3-47b8-8f5d-8559183e62ff&anonymous&ismsaljsauthenabled",
-  "applyEndpoint": "/api/roadmap-apply",
-  "hcaptchaSitekey": "3ce6ada8-9a48-4080-b7b4-420a2614dcca"
+  "applyEndpoint": "/api/roadmap-apply"
 }

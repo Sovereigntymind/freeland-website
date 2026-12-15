@@ -12,19 +12,17 @@
   const intent = find('[name="intent"]');
   const estimate = find('[name="estimate"]');
   const trap = find('[name="contact_check"]');
-  const slot = find('#wf-captcha');
-  const key = (form.getAttribute('data-hcaptcha-sitekey') || '').trim();
   const endpoint = form.getAttribute('data-endpoint');
   const loadedAt = Date.now();
   const fallback = ' You can also email kevin@freelandme.com.';
   let ready = false, started = false, busy = false, saved = false;
-  let retryAt = 0, attempt = null, loading = null;
+  let retryAt = 0, attempt = null;
 
   // Never allow a native submission, including on a file preview or an incomplete build.
   form.addEventListener('submit', submit);
   if (button) button.disabled = true;
   if (!status || !/^https?:$/.test(location.protocol)) return;
-  if (!button || !fields || !task || !email || !intent || !estimate || !trap || !slot || !key ||
+  if (!button || !fields || !task || !email || !intent || !estimate || !trap || typeof window.flFormProof !== 'function' ||
       !find('#wf-email-error') || !find('#wf-task-error') || endpoint !== '/api/workflow-inquiry' ||
       !window.fetch || !window.crypto || !(window.crypto.randomUUID || window.crypto.getRandomValues)) {
     message('This form is unavailable. Please email kevin@freelandme.com.');
@@ -85,61 +83,8 @@
     form.setAttribute('aria-busy', String(busy));
   }
 
-  // Preload on first interaction. A blocked or stalled script can be retried.
-  function loadCaptcha() {
-    if (loading) return loading;
-    if (window.hcaptcha && window.hcaptcha.render) return Promise.resolve(window.hcaptcha);
-    loading = new Promise(resolve => {
-      const script = document.createElement('script');
-      const timer = setTimeout(() => finish(null), 8000);
-      function finish(api) {
-        clearTimeout(timer);
-        script.onerror = null;
-        if (!api) script.remove();
-        resolve(api);
-      }
-      window.flWorkflowHcaptchaReady = () => finish(window.hcaptcha || null);
-      script.src = 'https://js.hcaptcha.com/1/api.js?render=explicit&onload=flWorkflowHcaptchaReady';
-      script.async = true;
-      script.onerror = () => finish(null);
-      document.head.appendChild(script);
-    }).catch(() => null).finally(() => { loading = null; });
-    return loading;
-  }
-  // Both forms can appear on the Roadmap page. Reuse one loader, with a fresh challenge per request.
-  if (document.querySelector('form[data-apply-form]')) window.flWorkflowCaptchaReady = loadCaptcha;
-  async function captchaToken() {
-    const api = await loadCaptcha();
-    if (!api) return '';
-    // One widget per attempt so late callbacks cannot authorize a later submission.
-    return new Promise(resolve => {
-      let widget = null, done = false, timer;
-      const fail = () => finish('');
-      function deadline(ms) {
-        clearTimeout(timer);
-        timer = setTimeout(fail, ms);
-      }
-      function finish(token) {
-        if (done) return;
-        done = true;
-        clearTimeout(timer);
-        if (widget !== null) {
-          try { api.reset(widget); } catch (_) { /* Already closed. */ }
-          try { api.remove(widget); } catch (_) { /* Already removed. */ }
-        }
-        resolve(typeof token === 'string' ? token.trim() : '');
-      }
-      try {
-        deadline(8000);
-        widget = api.render(slot, {
-          sitekey: key, size: 'invisible',
-          'open-callback': () => { if (!done) deadline(120000); },
-          'close-callback': fail, 'error-callback': fail, 'expired-callback': fail, 'chalexpired-callback': fail
-        });
-        api.execute(widget, { async: true }).then(result => finish(result && result.response), fail);
-      } catch (_) { fail(); }
-    });
-  }
+  const proof = window.flFormProof('workflow');
+  let nextId = uuid();
 
   async function send(payload) {
     const controller = window.AbortController ? new window.AbortController() : null;
@@ -185,7 +130,7 @@
       return;
     }
     if (code === 400) return invalid((body && body.fields) || {});
-    if (code === 403) return problem('challenge_failed', 'The spam check failed. Please try again.');
+    if (code === 403) { proof.reset(); return problem('challenge_failed', 'Your request is still here. Please try again.'); }
     if (code === 409) {
       attempt = null;
       return problem('conflict', 'This request conflicts with an earlier one. Check your details and try again.');
@@ -213,23 +158,26 @@
     if (Object.keys(errors).length) return invalid(errors);
     if (note.trim()) data.task += '\n' + note.trim();
     setBusy(true);
-    message('Checking your request…');
+    message('Sending your request…');
     let result;
     try {
+      const signature = JSON.stringify(data);
+      if (!attempt || attempt.signature !== signature) {
+        attempt = { id: nextId, signature };
+        nextId = uuid();
+      }
+      const pending = proof.prepare(attempt.id);
       const remaining = 2500 - (Date.now() - loadedAt);
       if (remaining > 0) await new Promise(resolve => setTimeout(resolve, remaining));
-      const token = await captchaToken();
-      if (!token) return problem('challenge_failed', 'The spam check couldn’t finish. Please try again.');
+      const token = await pending;
+      if (!token) return problem('challenge_failed', 'Your request is still here. Please try again.');
       // Calculator and intent controls live outside the form. Respect a change during the challenge.
       if (estimate.value !== note || intent.value !== data.intent) {
         return problem('changed', 'Your choices changed. Check them and send again.');
       }
-      const signature = JSON.stringify(data);
-      if (!attempt || attempt.signature !== signature) attempt = { id: uuid(), signature };
-      message('Sending your request…');
       result = await send({
         application_id: attempt.id, form_type: 'workflow', fields: { workflow: data },
-        hcaptcha_token: token, contact_check: trap.value, attribution,
+        form_proof: token, contact_check: trap.value, attribution,
         elapsed_ms: Math.min(Date.now() - loadedAt, 86400000)
       });
     } catch (_) {
@@ -238,7 +186,7 @@
     handle(result);
   }
 
-  form.addEventListener('focusin', loadCaptcha, { once: true });
+  form.addEventListener('focusin', () => proof.prepare(attempt ? attempt.id : nextId), { once: true });
   form.addEventListener('input', event => {
     if (event.target !== task && event.target !== email) return;
     start();

@@ -45,10 +45,10 @@ export function validateWorkflow(value) {
   if (value.contact_check != null && value.contact_check !== '') return { silent: true };
   if (!Number.isSafeInteger(value.elapsed_ms) || value.elapsed_ms < 0 || value.elapsed_ms > 86400000) return form;
   if (value.elapsed_ms < 2500) return { silent: true };
-  if (!hasOnly(value, ['application_id', 'form_type', 'fields', 'hcaptcha_token', 'contact_check', 'elapsed_ms', 'attribution']) ||
+  if (!hasOnly(value, ['application_id', 'form_type', 'fields', 'form_proof', 'contact_check', 'elapsed_ms', 'attribution']) ||
       value.form_type !== 'workflow' || !plain(value.application_id, 36) || !workflowId.test(value.application_id) ||
       !hasOnly(value.fields, ['workflow']) || !hasOnly(value.fields.workflow, ['email', 'intent', 'task']) ||
-      !plain(value.hcaptcha_token ?? '', 8192)) return form;
+      !plain(value.form_proof ?? '', 8192)) return form;
   const { email, task, intent } = value.fields.workflow;
   const errors = {};
   if (!plain(email, 254) || !/^[^\s@<>]+@[^\s@<>]+\.[a-z]{2,}$/i.test(email.trim())) {
@@ -62,38 +62,38 @@ export function validateWorkflow(value) {
   return {
     id: value.application_id.toLowerCase(),
     fields: { email: email.trim().toLowerCase(), task: task.trim().replace(/\r\n?/g, '\n'), intent },
-    token: value.hcaptcha_token || '',
+    token: value.form_proof || '',
     attribution: attribution(value.attribution)
   };
 }
 
 // One internal message. Do not send these leads to the Roadmap autoresponder
 // or allow visitor-controlled recipients, headers, template keys or reply URLs.
-export async function notifyWorkflow(record, env, fetcher, budget, timeout = 5000) {
-  if (!env.WEB3FORMS_KEY) return false;
-  const label = record.fields.intent === 'review' ? 'Review' : 'Build';
-  const safeText = text => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+export async function notifyWorkflow(record, env, fetcher, budget, timeout = 6500) {
+  const url = env.N8N_WORKFLOW_URL;
+  const secret = env.N8N_WORKFLOW_SECRET;
+  // Keep customer data on the dedicated Freeland webhook, including on redirects.
+  if (url !== 'https://freelandme.app.n8n.cloud/webhook/freeland-workflow-inquiry' ||
+      !secret || secret.length < 32) return false;
+  const { email, intent, task } = record.fields;
   const alert = {
-    access_key: env.WEB3FORMS_KEY,
-    from_name: 'Freeland workflow inquiry',
-    subject: (record.test ? '[SITE TEST] ' : '') + 'AI workflow inquiry - ' + label + ' - ' + record.id,
     application_id: record.id,
-    message: [
-      'Request: ' + label,
-      'Contact: ' + safeText(record.fields.email),
-      'Inquiry: ' + record.id,
-      '',
-      'Visitor-provided task:',
-      safeText(record.fields.task)
-    ].join('\n')
+    form_type: 'workflow',
+    delivery_mode: record.test ? 'test_delivery' : 'live',
+    fields: { email, intent, task }
   };
   try {
-    return await bounded(fetcher, 'https://api.web3forms.com/submit', {
-      method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(alert)
-    }, Math.max(0, Math.min(timeout, budget.remaining() - 300)), async response =>
-      response.ok && (await response.json()).success === true, budget);
+    return await bounded(fetcher, url, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', 'x-freeland-secret': secret },
+      body: JSON.stringify(alert)
+    }, Math.max(0, Math.min(timeout, budget.remaining() - 350)), async response => {
+      if (!response.ok) return false;
+      const ack = await response.json();
+      return ack?.ok === true && ack.application_id === record.id;
+    }, budget);
   } catch {
-    // An ambiguous send might have reached the provider. Never retry automatically.
+    // The stored submission is the recovery source. Never repeat an ambiguous send.
     return false;
   }
 }

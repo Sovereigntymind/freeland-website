@@ -307,7 +307,6 @@
 .wf-choice a{font-size:14px}
 #wf-status{padding:15px 18px;border-left:3px solid var(--accent);background:#0a1527;margin-top:16px;line-height:1.5}
 [data-wf-fields][hidden]+#wf-status{margin-top:0}
-#wf-captcha:empty{display:none}
 .wf-email-top{color:white;font-size:15px;text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:5px}
 .wf-home{margin:34px 0 0;border-block:1px solid var(--line)}
 .wf-home summary{font:600 clamp(20px,1.65vw,25px) var(--display);padding:23px 0;cursor:pointer;list-style:none}

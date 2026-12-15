@@ -3,7 +3,8 @@ import { getStore } from '@netlify/blobs';
 import funnel from '../../src/_data/funnel.json' with { type: 'json' };
 import { validate, eligible } from '../lib/leads-validation.mjs';
 import { read, hashPayload, hashIP, increment, transition } from '../lib/leads-store.mjs';
-import { challenge, deliver } from '../lib/leads-delivery.mjs';
+import { configured, verifyProof } from '../lib/form-proof.mjs';
+import { deliver } from '../lib/leads-delivery.mjs';
 import { deadline, boundedStore, storageFetch } from '../lib/leads-deadline.mjs';
 
 export const config = { path: '/api/roadmap-apply' };
@@ -18,9 +19,6 @@ const receipt = record => record.rejected ? failure(429, 'rate_limited', {
   ...(record.test || record.status === 'test' || record.delivery_mode === 'test_delivery' ? { test: true } : {})
 });
 
-// Launch day 11/19: one production submission returned an hcaptcha_token
-// validation error. A later token measured 1,892 characters; token length varies.
-// Caps were raised to 8,192 characters and 16 KB for headroom.
 const BODY_LIMIT = 16384;
 async function body(request, budget) {
   const tooLarge = bytes => Object.assign(new RangeError(), { body_bytes: bytes });
@@ -50,9 +48,9 @@ export function createHandler({ store, env = process.env, fetcher = fetch, now =
       const parsed = await body(request, budget);
       input = validate(parsed.value);
       // Every non-silent token rejection is logged with lengths only (never content), so an unexplained rejection can be diagnosed.
-      if (!input.silent && input.errors.hcaptcha_token) {
-        const token = parsed.value.hcaptcha_token;
-        console.error({ field: 'hcaptcha_token', token_length: typeof token === 'string' ? token.length : null, body_bytes: parsed.bytes });
+      if (!input.silent && input.errors.form_proof) {
+        const token = parsed.value.form_proof;
+        console.error({ field: 'form_proof', token_length: typeof token === 'string' ? token.length : null, body_bytes: parsed.bytes });
       }
     } catch (error) {
       if (error.body_bytes !== undefined) console.error({ field: 'form', body_bytes: error.body_bytes });
@@ -60,7 +58,7 @@ export function createHandler({ store, env = process.env, fetcher = fetch, now =
     }
     if (input.silent) return json(200, { accepted: false });
     if (Object.keys(input.errors).length) return failure(400, 'validation', { fields: input.errors });
-    if (!env.LEADS_IP_SALT) return failure(500, 'server');
+    if (!env.LEADS_IP_SALT || !configured(env.FORM_PROOF_SECRET)) return failure(500, 'server');
     const ip = context.ip || request.headers.get('x-nf-client-connection-ip') || null;
     const knownIP = ip && ip !== 'unknown';
     let captured;
@@ -109,8 +107,8 @@ export function createHandler({ store, env = process.env, fetcher = fetch, now =
         }
       };
       const previous = await read(db, key);
-      if (previous) return await replay(previous); // Captcha tokens are single-use.
-      if (!(await challenge(input.token, ip, env, fetcher, timeouts?.challenge, budget))) {
+      if (previous) return await replay(previous); // Allow matching retries after proof expiry.
+      if (!verifyProof(env.FORM_PROOF_SECRET, input.type, key, input.token, now())) {
         const raced = await read(db, key);
         return raced ? await replay(raced) : failure(403, 'challenge_failed');
       }

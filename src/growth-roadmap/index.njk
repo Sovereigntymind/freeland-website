@@ -5,7 +5,7 @@ title: "Free Growth Roadmap for Online Stores | Freeland"
 description: "See what I’d fix first in your online store and ads. Get a free plan, talk it through with Kevin Freeland for 30 minutes and keep it either way."
 bodyClass: roadmap-page
 faqKey: roadmap
-pageScripts: ["/js/workflow-form.js", "/js/apply.js", "/js/roadmap.js"]
+pageScripts: ["/js/form-proof.js", "/js/workflow-form.js", "/js/apply.js", "/js/roadmap.js"]
 breadcrumbs:
   - { name: "Home", url: "/" }
   - { name: "Growth Roadmap", url: "/growth-roadmap/" }
@@ -68,7 +68,7 @@ schema:
       </ol>
       <h2 id="apply-title">Tell me about your store</h2>
       <p class="intake-tip">Choose a rough sales range so I can suggest changes that fit the size of your store. No account access needed.</p>
-    <form id="roadmap-form" class="form-grid" method="post" data-apply-form data-form-type="roadmap" data-endpoint="{{ funnel.applyEndpoint }}" data-booking-url="{{ funnel.bookingUrl }}" data-hcaptcha-sitekey="{{ funnel.hcaptchaSitekey or '' }}">
+    <form id="roadmap-form" class="form-grid" method="post" data-apply-form data-form-type="roadmap" data-endpoint="{{ funnel.applyEndpoint }}" data-booking-url="{{ funnel.bookingUrl }}">
       <div class="field field-wide">
         <label for="rm-store">Store website</label>
         <input id="rm-store" name="store_url" type="text" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" maxlength="300" placeholder="yourbrand.com" aria-describedby="rm-store-error" required>
@@ -114,7 +114,6 @@ schema:
         <input id="rm-contact-check" name="contact_check" type="text" tabindex="-1" autocomplete="off">
       </div>
       {% if env.preview %}<p class="helper field-wide preview-note">Local preview. Use sample details only. Nothing is sent or booked.</p>{% endif %}
-      <div id="hcaptcha-slot" class="field-wide"></div>
       <div class="form-actions">
         <button type="submit" class="button button-primary" disabled>Continue to scheduling</button>
         <p class="helper">Next, pick a time for your free call.</p>

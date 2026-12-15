@@ -6,7 +6,7 @@
     <p>Kevin will reply personally to discuss what could work. If you want us to build it, we’ll agree on the first version, the checks it needs and a custom quote.</p>
     <p>Prefer email? <a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
   </div>
-  <form id="workflow-form" class="wf-card" method="post" data-endpoint="/api/workflow-inquiry" data-hcaptcha-sitekey="{{ funnel.hcaptchaSitekey or '' }}" aria-labelledby="wf-title">
+  <form id="workflow-form" class="wf-card" method="post" data-endpoint="/api/workflow-inquiry" aria-labelledby="wf-title">
     <div data-wf-fields>
       {% if workflowInquiry %}
       <input type="hidden" name="intent" value="review">
@@ -30,7 +30,6 @@
         <p id="wf-email-error" class="field-error" aria-live="polite" hidden></p>
       </div>
       <div class="hp" aria-hidden="true"><label for="wf-check">Leave blank</label><input id="wf-check" name="contact_check" tabindex="-1" type="text" autocomplete="off"></div>
-      <div id="wf-captcha"></div>
       <button type="submit" class="button button-primary" disabled>Send my request {% include "partials/arrow.njk" %}</button>
       <p class="helper">We’ll use your details to reply. <a href="/privacy/#workflow-privacy">Privacy policy</a></p>
       <noscript><p>To send your request without JavaScript, email <a href="mailto:{{ site.email }}">{{ site.email }}</a>.</p></noscript>

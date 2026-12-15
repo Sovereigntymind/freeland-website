@@ -56,25 +56,22 @@ test('each event allows only its declared keys, never arbitrary fields or object
 import { clock, deferred, element, flush } from './browser-fixtures.mjs';
 const applyCode = fs.readFileSync(new URL('../src/js/apply.js', import.meta.url), 'utf8');
 const auditCode = fs.readFileSync(new URL('../src/free-business-audit/index.njk', import.meta.url), 'utf8').match(/<script>([\s\S]*?)<\/script>/)[1];
-function formPage({ formType = 'roadmap', audit = false, captcha = false, fetcher = async () => ({ status: 200, json: async () => ({ accepted: true, emailQueued: true }) }), abort = true, storage = new Map(), fast = false, initFails = false, booking = '', attr = {}, now = 100000 } = {}) {
+function formPage({ formType = 'roadmap', audit = false, proof = { prepare: async () => 'fixture-proof', reset() {} }, fetcher = async () => ({ status: 200, json: async () => ({ accepted: true, emailQueued: true }) }), abort = true, storage = new Map(), fast = false, initFails = false, booking = '', attr = {}, now = 100000 } = {}) {
   let booted = false;
-  const time = clock(), form = element(), button = element('Send'), status = element(), slot = element();
-  const calls = [], events = [], widgets = [], resets = [], removals = [], scripts = [];
+  const time = clock(), form = element(), button = element('Send'), status = element();
+  const calls = [], events = [], scripts = [];
   const fields = { store_url: 'brand.com', revenue_band: 'under-50k', main_channel: 'Meta', role: 'founder', email: 'you@example.com', contact_check: '', hp_company_url: '', company_url: '', agency_name: 'Agency', agency_website: 'agency.com', client_count: '1-5', services: 'SEO', business_name: 'Brand', website: 'https://brand.com', city: '', industry: '', phone: '' };
   button.disabled = true;
   const errors = Object.fromEntries(Object.keys(fields).map(name => [name, element()]));
   form.elements = Object.fromEntries(Object.entries(fields).map(([name, value]) => [name, { ...element(), value }]));
-  Object.assign(form.attrs, { 'data-booking-url': booking, 'data-form-type': formType, 'data-endpoint': '/api/roadmap-apply', 'data-hcaptcha-sitekey': captcha ? 'key' : '' });
-  form.querySelector = selector => selector === 'button[type="submit"]' ? button : selector === '[data-form-status]' ? status : selector === '#hcaptcha-slot' ? slot : errors[selector.match(/data-error-for="(.*?)"/)?.[1]] || form.elements[selector.match(/name="(.*?)"/)?.[1]] || null;
-  const window = { FL: { attribution: () => attr, formEvent: (name, data) => events.push({ name, data }), track: (name, data) => events.push({ name, data }) }, crypto: { randomUUID: () => { if (initFails) throw Error('Crypto unavailable'); return 'application-id'; } }, location: {}, hcaptcha: {
-    render(_slot, options) { const work = deferred(); widgets.push({ options, ...work }); return widgets.length - 1; },
-    execute(id) { return widgets[id].promise; }, reset(id) { resets.push(id); }, remove(id) { removals.push(id); }
-  } };
+  Object.assign(form.attrs, { 'data-booking-url': booking, 'data-form-type': formType, 'data-endpoint': '/api/roadmap-apply' });
+  form.querySelector = selector => selector === 'button[type="submit"]' ? button : selector === '[data-form-status]' ? status : errors[selector.match(/data-error-for="(.*?)"/)?.[1]] || form.elements[selector.match(/name="(.*?)"/)?.[1]] || null;
+  const window = { FL: { attribution: () => attr, formEvent: (name, data) => events.push({ name, data }), track: (name, data) => events.push({ name, data }) }, crypto: { randomUUID: () => { if (initFails) throw Error('Crypto unavailable'); return 'application-id'; } }, location: {}, flFormProof: () => proof };
   if (abort) window.AbortController = AbortController;
   const document = { readyState: 'complete', addEventListener() {}, createElement: () => element(), head: { appendChild: s => scripts.push(s) }, querySelectorAll: () => [form], getElementById: id => ({ 'gbp-audit-form': form, 'gbp-submit-btn': button, 'gbp-audit-error': status })[id] };
   vm.runInNewContext(audit ? auditCode : applyCode, { window, document, crypto: window.crypto, sessionStorage: { getItem: k => storage.get(k), setItem: (k,v) => storage.set(k,v), removeItem: k => storage.delete(k) }, Date: class extends Date { static now() { return now + time.now() + (booted && !fast ? 3000 : 0); } }, URL, location: { pathname: '/growth-roadmap/' }, AbortController, setTimeout: time.setTimeout, clearTimeout: time.clearTimeout, fetch: (...args) => { calls.push(args); return fetcher(...args); } });
   booted = true;
-  return { errors, storage, time, form, button, status, calls, events, widgets, resets, removals, scripts, window, submit: async () => { form.handlers.submit({ preventDefault() {} }); await flush(); }, load: async () => { window.flHcaptchaReady(); await flush(); } };
+  return { errors, storage, time, form, button, status, calls, events, scripts, window, submit: async () => { form.handlers.submit({ preventDefault() {} }); await flush(); } };
 }
 
 for (const formType of ['roadmap', 'partner']) test(`429 retry waits for reset, rotates only the rejected ID and keeps ${formType} answers`, async () => {
@@ -325,38 +322,64 @@ function retryAvailable(p) {
   assert.match(p.status.textContent, /again/i);
   assert.match(p.status.textContent, /kevin@freelandme.com/);
 }
-test('captcha loader expires at eight seconds and late loading cannot open or submit', async () => {
-  const p = formPage({ captcha: true }); await p.submit();
-  await p.time.advance(8000); retryAvailable(p);
-  await p.load(); assert.equal(p.widgets.length, 0); assert.equal(p.calls.length, 0);
-  await p.submit(); p.widgets[0].resolve({ response: 'retry-token' }); await flush(); assert.equal(p.calls.length, 1);
-});
-test('failed captcha script can reload on retry, while execution startup remains bounded', async () => {
-  const p = formPage({ captcha: true }); await p.submit();
-  p.scripts[0].onerror(); await flush(); retryAvailable(p);
-  await p.submit(); assert.equal(p.scripts.length, 2); await p.load();
-  await p.time.advance(8000); retryAvailable(p); assert.deepEqual(p.resets, [0]);
-  p.widgets[0].resolve({ response: 'late-startup' }); await flush(); assert.equal(p.calls.length, 0);
-  await p.submit(); p.widgets[1].resolve({ response: 'retry-token' }); await flush(); assert.equal(p.calls.length, 1);
-});
-test('visible captcha grants two minutes from opening, then resets and ignores stale tokens during retry', async () => {
-  const p = formPage({ captcha: true }); await p.submit(); await p.load();
-  await p.time.advance(7000); p.widgets[0].options['open-callback']();
-  await p.time.advance(119999); assert.equal(p.button.disabled, true); assert.equal(p.calls.length, 0);
-  await p.time.advance(1); retryAvailable(p); assert.deepEqual(p.resets, [0]); assert.deepEqual(p.removals, [0]);
-  await p.submit(); p.widgets[0].resolve({ response: 'late-token' }); await flush(); assert.equal(p.calls.length, 0);
-  p.widgets[1].options['open-callback'](); await p.time.advance(10000);
-  p.widgets[1].resolve({ response: 'fresh-token' }); await flush(); assert.equal(p.calls.length, 1);
-  assert.equal(JSON.parse(p.calls[0][1].body).hcaptcha_token, 'fresh-token');
-  assert.equal(p.time.timers.size, 0);
-});
-for (const reason of ['close-callback', 'chalexpired-callback', 'expired-callback', 'error-callback']) {
-  test(`captcha ${reason} restores retry and discards its late token`, async () => {
-    const p = formPage({ captcha: true }); await p.submit(); await p.load();
-    p.widgets[0].options[reason](); await flush(); retryAvailable(p);
-    p.widgets[0].resolve({ response: 'late' }); await flush(); assert.equal(p.calls.length, 0);
+const proofSource = fs.readFileSync(new URL('../src/js/form-proof.js', import.meta.url), 'utf8');
+function browserProof(fetch, time, type = 'roadmap') {
+  const window = { fetch, AbortController, crypto: globalThis.crypto };
+  vm.runInNewContext(proofSource, { window, TextEncoder, Date: class extends Date {
+    static now() { return time.now(); }
+  }, setTimeout: time.setTimeout, clearTimeout: time.clearTimeout });
+  return window.flFormProof(type);
+}
+for (const stage of ['headers', 'body']) {
+  test('silent check bounds stalled ' + stage + ' to eight seconds and discards late responses', async () => {
+    const time = clock(), pending = deferred(), requests = [];
+    const proof = browserProof(async (url, options) => {
+      requests.push({ url, options });
+      return stage === 'headers' ? pending.promise : { ok: true, json: () => pending.promise };
+    }, time);
+    const p = formPage({ proof });
+    p.form.handlers.focusin(); await p.submit();
+    assert.equal(requests.length, 1);
+    assert.equal(requests[0].url, '/api/form-proof');
+    assert.equal(requests[0].options.body, undefined);
+    assert.equal(requests[0].options.headers['X-Application-Id'], 'application-id');
+    assert.equal(requests[0].options.headers['X-Form-Type'], 'roadmap');
+    assert.equal(requests[0].options.credentials, 'omit');
+    await time.advance(7999); assert.equal(p.button.disabled, true);
+    await time.advance(1); await flush(); retryAvailable(p);
+    assert.ok(requests[0].options.signal.aborted);
+    await p.submit(); assert.equal(requests.length, 2);
+    pending.resolve({}); await flush(); assert.equal(p.calls.length, 0);
+    assert.equal(p.scripts.length, 0);
   });
 }
+for (const [name, failure] of Object.entries({
+  offline: async () => { throw Error('offline'); },
+  unavailable: async () => ({ ok: false }),
+  malformed: async () => ({ ok: true, json: async () => ({ challenge: {} }) }),
+  invalid: async () => ({ ok: true, json: async () => ({ challenge: 'invalid' }) })
+})) test('silent check ' + name + ' preserves answers and permits a new attempt', async () => {
+  const time = clock(); let attempts = 0;
+  const proof = browserProof(async () => { attempts++; return failure(); }, time);
+  const p = formPage({ proof }); await p.submit(); retryAvailable(p);
+  await p.submit(); retryAvailable(p);
+  assert.equal(attempts, 2);
+  assert.equal(p.calls.length, 0); assert.equal(p.scripts.length, 0);
+  assert.equal(p.form.elements.email.value, 'you@example.com');
+});
+test('a rejected proof is refreshed, reusing the ID without repeating a successful receipt', async () => {
+  let reset = 0, calls = 0;
+  const proof = { prepare: async () => 'proof-' + reset, reset() { reset++; } };
+  const p = formPage({ proof, fetcher: async () => ({
+    status: ++calls === 1 ? 403 : 200, json: async () => ({ accepted: calls > 1 })
+  }) });
+  await p.submit(); retryAvailable(p); await p.submit();
+  assert.equal(reset, 1); assert.equal(calls, 2);
+  const [first, second] = p.calls.map(c => JSON.parse(c[1].body));
+  assert.equal(first.application_id, second.application_id);
+  assert.equal(first.form_proof, 'proof-0'); assert.equal(second.form_proof, 'proof-1');
+  assert.equal(p.events.filter(e => e.name === 'generate_lead').length, 1);
+});
 for (const audit of [false, true]) for (const stage of ['headers', 'body']) for (const abort of [true, false]) {
   test(`${audit ? 'site check' : 'application'} bounds stalled ${stage}, abort support ${abort}, and ignores late success`, async () => {
     const hung = deferred(); let attempt = 0;

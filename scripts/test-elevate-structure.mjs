@@ -371,7 +371,7 @@ test('personal brand checks and social profile send visitors to the matching off
   const application = store.find(n=>n.attribs['data-form-type']==='roadmap');
   assert.equal(application.attribs['data-endpoint'], '/api/roadmap-apply');
   assert.equal(new URL(application.attribs['data-booking-url']).hostname, 'bookings.cloud.microsoft');
-  assert.ok(application.attribs['data-hcaptcha-sitekey']);
+  assert.equal(store.filter(n=>n.name==='script' && n.attribs.src?.startsWith('/js/form-proof.js')).length, 1);
   assert.equal(findAll(n=>n.attribs.required !== undefined,application.children).length,5);
 });
 
@@ -462,7 +462,7 @@ test('workflow request is separate from Roadmap intake and never includes an est
     assert.equal(forms.length,1,file);
     assert.equal(forms[0].attribs['data-apply-form'],undefined);
     assert.equal(forms[0].attribs['data-endpoint'],'/api/workflow-inquiry');
-    assert.ok(forms[0].attribs['data-hcaptcha-sitekey']);
+    assert.equal(all.filter(n=>n.name==='script' && n.attribs.src?.startsWith('/js/form-proof.js')).length, 1);
     const fields=findAll(n=>!!n.name,forms[0].children);
     for(const name of ['email','task','estimate','intent','contact_check'])
       assert.equal(fields.filter(n=>n.attribs.name===name).length,1,name);

@@ -13,17 +13,6 @@ export async function bounded(fetcher, url, options, ms, consume = response => r
   } finally { clearTimeout(timer); controller.abort(); }
 }
 
-export async function challenge(token, ip, env, fetcher, timeout = 4000, budget) {
-  // FL_TEST_MODE alone must never disable the production challenge.
-  if (env.FL_TEST_MODE === '1' && (process.env.NODE_TEST_CONTEXT || process.execArgv.includes('--test'))) return true;
-  if (!env.HCAPTCHA_SECRET || !token) return false;
-  try {
-    return await bounded(fetcher, 'https://api.hcaptcha.com/siteverify', {
-      method: 'POST', body: new URLSearchParams({ secret: env.HCAPTCHA_SECRET, response: token, ...(ip && ip !== 'unknown' ? { remoteip: ip } : {}) })
-    }, timeout, async r => r.ok && (await r.json()).success === true, budget);
-  } catch { return false; }
-}
-
 export async function deliver(record, env, fetcher, overrides = {}, budget) {
   const timeouts = { primary: 8000, backup: 5000, ...overrides };
   // Leave a little of the shared budget for recording the outcome.

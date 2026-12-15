@@ -1,6 +1,6 @@
 import { getStore } from '@netlify/blobs';
 import { boundedStore, deadline, storageFetch } from '../lib/leads-deadline.mjs';
-import { challenge } from '../lib/leads-delivery.mjs';
+import { configured, verifyProof } from '../lib/form-proof.mjs';
 import { hashIP, hashPayload, increment, read, transition } from '../lib/leads-store.mjs';
 import { notifyWorkflow, readInput, validateWorkflow, workflowStore } from '../lib/workflow-inquiry.mjs';
 
@@ -37,7 +37,7 @@ export function createHandler({ store, env = process.env, fetcher = fetch, now =
     }
     if (input.silent) return json(200, { accepted: false });
     if (input.errors) return failure(400, 'validation', { fields: input.errors });
-    if (!env.LEADS_IP_SALT || !env.HCAPTCHA_SECRET) return unavailable();
+    if (!env.LEADS_IP_SALT || !configured(env.FORM_PROOF_SECRET)) return unavailable();
 
     const { id, fields, attribution } = input;
     const ip = context.ip || request.headers.get('x-nf-client-connection-ip') || null;
@@ -52,11 +52,11 @@ export function createHandler({ store, env = process.env, fetcher = fetch, now =
       const db = boundedStore(store || getStore({
         name: workflowStore, consistency: 'strong', fetch: storageFetch(fetcher, budget)
       }), budget);
-      // Captcha tokens are single-use. Replays disclose only a matching receipt,
+      // Proof expires. Replays disclose only a matching receipt,
       // and never trigger a second notification, including after an ambiguous send.
       const previous = await read(db, id);
       if (previous) return replay(previous);
-      if (!await challenge(input.token, ip, env, fetcher, timeouts?.challenge, budget)) {
+      if (!verifyProof(env.FORM_PROOF_SECRET, 'workflow', id, input.token, now())) {
         const raced = await read(db, id);
         return raced ? replay(raced) : failure(403, 'challenge_failed');
       }

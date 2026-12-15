@@ -3,7 +3,7 @@ layout: layouts/site.njk
 permalink: /partners/
 title: "White-Label Growth Systems for Agencies | Freeland"
 description: "Freeland's systems run under your agency's name: daily ad checks, price-checked landing pages, date-gated sales, AI phone agents and plain-English reporting."
-pageScripts: ["/js/apply.js"]
+pageScripts: ["/js/form-proof.js", "/js/apply.js"]
 breadcrumbs:
   - { name: "Home", url: "/" }
   - { name: "Agency partners", url: "/partners/" }
@@ -56,7 +56,7 @@ schema: []
       <p>Kevin reviews every partner application and replies by email.</p>
       <p>Tell us about your agency and the work you would hand off. Terms are worked out per agency once we know the fit.</p>
     </div>
-    <form id="partner-form" class="form-grid" method="post" data-apply-form data-form-type="partner" data-endpoint="{{ funnel.applyEndpoint }}" data-hcaptcha-sitekey="{{ funnel.hcaptchaSitekey or '' }}">
+    <form id="partner-form" class="form-grid" method="post" data-apply-form data-form-type="partner" data-endpoint="{{ funnel.applyEndpoint }}">
       <div class="field">
         <label for="pt-name">Agency name</label>
         <input id="pt-name" name="agency_name" type="text" autocomplete="organization" maxlength="120" aria-describedby="pt-name-error" required>
@@ -93,7 +93,6 @@ schema: []
         <label for="pt-contact-check">Leave blank</label>
         <input id="pt-contact-check" name="contact_check" type="text" tabindex="-1" autocomplete="off">
       </div>
-      <div id="hcaptcha-slot" class="field-wide"></div>
       <div class="form-actions">
         <button type="submit" class="button button-primary" disabled>Send partner application</button>
         <p class="helper">Kevin reviews every partner application.</p>

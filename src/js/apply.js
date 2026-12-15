@@ -88,72 +88,12 @@
     }
   };
 
-  /* hCaptcha loads only when a sitekey is configured (funnel.json hcaptchaSitekey). */
-  var captchaReady = null;
-  function loadCaptcha(sitekey, slot) {
-    if (!sitekey || !slot) return null;
-    if (typeof window.flWorkflowCaptchaReady === "function") return window.flWorkflowCaptchaReady();
-    if (captchaReady) return captchaReady;
-    captchaReady = new Promise(function (resolve) {
-      window.flHcaptchaReady = function () {
-        resolve(window.hcaptcha || null);
-      };
-      var s = document.createElement("script");
-      s.src = "https://js.hcaptcha.com/1/api.js?render=explicit&onload=flHcaptchaReady";
-      s.async = true;
-      s.onerror = function () { captchaReady = null; resolve(null); };
-      document.head.appendChild(s);
-    });
-    return captchaReady;
-  }
-  function captchaToken(ready, sitekey, slot) {
-    if (!ready) return Promise.resolve("");
-    return new Promise(function (resolve, reject) {
-      var settled = false, widgetId = null, api = null, timer;
-      function finish(token) {
-        if (settled) return;
-        settled = true;
-        clearTimeout(timer);
-        // Each attempt owns a widget. Old callbacks cannot complete a later attempt.
-        if (api && widgetId !== null) {
-          try { api.reset(widgetId); } catch (e) { /* already removed */ }
-          try { api.remove(widgetId); } catch (e) { /* already removed */ }
-        }
-        if (token) resolve(token);
-        else { var error = new Error("Spam check expired or unavailable"); error.captcha = true; reject(error); }
-      }
-      function deadline(ms) {
-        clearTimeout(timer);
-        timer = setTimeout(function () { finish(""); }, ms);
-      }
-      deadline(8000); // Loading the API must not leave the form busy indefinitely.
-      ready.then(function (loaded) {
-        if (settled) return; // A late loader must not open an abandoned challenge.
-        if (!loaded) { finish(""); return; }
-        api = loaded;
-        try {
-          widgetId = api.render(slot, {
-            sitekey: sitekey, size: "invisible",
-            "open-callback": function () { if (!settled) deadline(120000); },
-            "close-callback": function () { finish(""); },
-            "expired-callback": function () { finish(""); },
-            "chalexpired-callback": function () { finish(""); },
-            "error-callback": function () { finish(""); }
-          });
-          deadline(8000); // Short execution startup; opening the UI grants two minutes.
-          api.execute(widgetId, { async: true }).then(function (r) { finish(r && r.response); }, function () { finish(""); });
-        } catch (e) { finish(""); }
-      }, function () { finish(""); });
-    });
-  }
-
   function init(form) {
     var type = form.getAttribute("data-form-type") === "partner" ? "partner" : "roadmap";
     var spec = SPECS[type];
     var endpoint = form.getAttribute("data-endpoint");
     var button = form.querySelector('button[type="submit"]');
     var status = form.querySelector("[data-form-status]");
-    var slot = form.querySelector("#hcaptcha-slot");
     if (!endpoint || !button || !status) return;
 
     var idKey = "fl_app_" + type;
@@ -164,9 +104,8 @@
     var buttonLabel = button.textContent;
     var busy = false, started = false;
     var retryAt = 0, clearTrapOnRetry = false;
-    var ready = null;
-    function ensureCaptcha() { if (!ready) ready = loadCaptcha(form.getAttribute("data-hcaptcha-sitekey"), slot); return ready; }
-    form.addEventListener("focusin", ensureCaptcha, { once: true });
+    var proof = window.flFormProof(type);
+    form.addEventListener("focusin", function () { proof.prepare(applicationId); }, { once: true });
 
     function input(name) { return form.elements[name]; }
     function errorNode(name) { return form.querySelector('[data-error-for="' + name + '"]'); }
@@ -214,7 +153,7 @@
       var copy = {
         unconfirmed: ["We could not confirm your application.", "Try again or email Kevin."],
         rate_limited: ["Too many applications from this connection.", (retryAt > Date.now() ? "Try again after " + new Date(retryAt).toLocaleTimeString() + ". " : "Send it again when the hourly limit resets. ") + "Your answers are still here. Or email Kevin and he will take it from there."],
-        challenge_failed: ["The spam check did not pass.", "Send it again. If it keeps failing, email Kevin your store address and he will take it from there."],
+        challenge_failed: ["We could not send your answers.", "Your answers are still here. Try again or email Kevin directly."],
         conflict: ["We already have an application from this browser.", "It was sent with different answers. To change an answer, email Kevin."],
         network: ["We could not reach the server.", "Check your connection and send it again. Your answers are still here."],
         timeout: ["We could not confirm your application.", "The request took too long. It may have been received. Your answers are still here; send it again or email Kevin."],
@@ -334,7 +273,7 @@
         retryAt = Date.parse(body && body.retry_at) || 0;
         return showProblem("rate_limited");
       }
-      if (httpStatus === 403) return showProblem("challenge_failed");
+      if (httpStatus === 403) { proof.reset(); return showProblem("challenge_failed"); }
       showProblem("server");
     }
 
@@ -362,7 +301,9 @@
       // Wait actual elapsed time instead of fabricating the timing field.
       var remaining = Math.max(0, 2500 - (Date.now() - loadedAt));
       var settled = remaining ? new Promise(function (resolve) { setTimeout(resolve, remaining); }) : Promise.resolve();
-      settled.then(function () { return captchaToken(ensureCaptcha(), form.getAttribute("data-hcaptcha-sitekey"), slot); }).then(function (token) {
+      Promise.all([settled, proof.prepare(applicationId)]).then(function (results) {
+        var token = results[1];
+        if (!token) { setBusy(false); return showProblem("challenge_failed"); }
         if (clearTrapOnRetry) { clearTrap(); clearTrapOnRetry = false; }
         var fields = {};
         fields[type] = data;
@@ -375,7 +316,7 @@
             // Keep the frozen API's attribution contract unchanged.
             return { landing_path: a.landing_path, last_cta_id: a.last_cta_id, last_cta_path: a.last_cta_path, utm: a.utm };
           })(),
-          hcaptcha_token: token,
+          form_proof: token,
           contact_check: hp ? hp.value : "",
           elapsed_ms: Math.min(Date.now() - loadedAt, MAX_ELAPSED)
         };
@@ -401,9 +342,8 @@
           handle(result.status, result.body, data);
         }).finally(function () { clearTimeout(timer); });
       }).catch(function (error) {
-        if (error && error.captcha) ready = null;
         setBusy(false);
-        showProblem(error && error.captcha ? "challenge_failed" : error && error.timeout ? "timeout" : "network");
+        showProblem(error && error.timeout ? "timeout" : "network");
       });
     }
 
