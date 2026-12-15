@@ -1,36 +1,36 @@
 {
-  "name": "Freeland Marketing & Entertainment",
+  "name": "Freeland Marketing and Entertainment",
   "shortName": "Freeland",
   "url": "https://freelandme.com",
   "email": "kevin@freelandme.com",
   "ga4": "G-89PW952D8G",
   "founder": "Kevin Freeland",
-  "logo": "https://freelandme.com/images/logo.webp",
-  "defaultOgImage": "https://freelandme.com/images/ns-night-desk.jpg",
+  "logo": "https://freelandme.com/images/freeland.svg",
+  "defaultOgImage": "https://freelandme.com/images/freeland-share.jpg",
   "primaryCta": {
     "label": "Get your Growth Roadmap",
     "href": "/growth-roadmap/"
   },
   "nav": [
     {
-      "label": "How it works",
+      "label": "How we work",
       "href": "/how-it-works/"
     },
     {
-      "label": "Results",
+      "label": "Client stories",
       "href": "/results/"
     },
     {
-      "label": "Services",
-      "href": "/services/"
+      "label": "AI workflows",
+      "href": "/services/ai-automation/"
+    },
+    {
+      "label": "About Kevin",
+      "href": "/about/"
     },
     {
       "label": "Insights",
       "href": "/blog/"
-    },
-    {
-      "label": "About",
-      "href": "/about/"
     }
   ],
   "orgSameAs": [
@@ -40,7 +40,8 @@
   ],
   "personSameAs": [
     "https://www.linkedin.com/in/kevinfreelandaiautomationandmarketingexpert/",
-    "https://www.tiktok.com/@kevin_freeland"
+    "https://www.tiktok.com/@kevin_freeland",
+    "https://www.youtube.com/@kevinfreelandai"
   ],
   "social": [
     {
@@ -58,15 +59,19 @@
     {
       "label": "TikTok",
       "url": "https://www.tiktok.com/@kevin_freeland"
+    },
+    {
+      "label": "YouTube",
+      "url": "https://www.youtube.com/@kevinfreelandai"
     }
   ],
   "alternateName": [
     "Freeland Marketing",
-    "Freeland Marketing and Entertainment",
+    "Freeland Marketing & Entertainment",
     "FM&E"
   ],
   "legalName": "Freeland Marketing and Entertainment, LLC",
-  "description": "Freeland Marketing is a remote growth agency for founder-led DTC brands.",
+  "description": "Freeland Marketing and Entertainment helps online stores grow sales and helps business owners and agencies save time with custom AI workflows.",
   "areaServed": {
     "@type": "Country",
     "name": "United States"
@@ -80,7 +85,7 @@
     "SEO and AEO",
     "AI automation"
   ],
-  "personDescription": "Kevin Freeland is the founder of Freeland Marketing, a remote growth agency for founder-led DTC brands.",
+  "personDescription": "Kevin Freeland runs Freeland Marketing and Entertainment. He manages marketing for online stores and builds AI workflows for business owners and agencies.",
   "personKnowsAbout": [
     "Meta ads",
     "Google Ads",

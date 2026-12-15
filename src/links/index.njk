@@ -2,46 +2,27 @@
 layout: layouts/site.njk
 permalink: /links/
 noindex: true
-title: "Links | Kevin Freeland"
-description: "Where to find Kevin Freeland and Freeland Marketing & Entertainment: the Growth Roadmap, the site and the social profiles."
+title: "Freeland Marketing and Entertainment | Links"
+description: "Where to find Kevin Freeland and Freeland Marketing and Entertainment, including the free Growth Roadmap, custom AI workflows and social profiles."
 breadcrumbs:
   - { name: "Home", url: "/" }
   - { name: "Links", url: "/links/" }
 schema: []
 ---
-<section class="page-top section-tight" aria-labelledby="links-title">
-  <div class="wrap">
-    <div class="founder" style="max-width:720px;align-items:center">
-      <div class="portrait"><img src="/images/kevin-headshot.jpg" alt="Kevin Freeland" width="800" height="800" decoding="async"></div>
-      <div class="page-head">
-        <h1 id="links-title">Kevin Freeland</h1>
-        <p class="lede" style="margin-top:14px">Growth for founder-led DTC brands.</p>
-      </div>
-    </div>
-    <div class="actions"><a class="button button-primary" href="/growth-roadmap/" data-cta="links_roadmap">Get your Growth Roadmap</a></div>
+<section class="page-top section-tight">
+  <div class="wrap narrow social-start">
+    <h1>Work with <em>Freeland.</em></h1>
+    <p class="lede">Start with a free plan for your store or talk with Kevin Freeland about a task that takes too much time.</p>
+    <a class="button button-primary" href="/growth-roadmap/" data-cta="links_roadmap">Free Growth Roadmap for stores {% include "partials/arrow.njk" %}</a>
+    <a class="button button-secondary" href="/services/ai-automation/#time-check" data-cta="links_workflow">Estimate time spent on a task {% include "partials/arrow.njk" %}</a>
+    <a class="text-link" href="/#start" data-cta="links_start">What would you check first? {% include "partials/arrow.njk" %}</a>
   </div>
 </section>
-
-<section class="section-tight rule-top" aria-labelledby="site-links-title">
-  <div class="wrap split">
-    <h2 id="site-links-title" class="split-head">On the site</h2>
+<section class="section-tight rule-top">
+  <div class="wrap narrow">
+    <h2>Find us online</h2>
     <ul class="link-list">
-      <li><a href="/how-it-works/" data-cta="links_how">How it works <span>Diagnosis, then the work</span></a></li>
-      <li><a href="/results/" data-cta="links_results">Results <span>Numbers tied to the client they came from</span></a></li>
-      <li><a href="/blog/" data-cta="links_insights">Insights <span>Articles and playbooks</span></a></li>
-      <li><a href="/about/" data-cta="links_about">About Kevin <span>Who reads your numbers</span></a></li>
-    </ul>
-  </div>
-</section>
-
-<section class="section-tight rule-top" aria-labelledby="social-links-title">
-  <div class="wrap split">
-    <h2 id="social-links-title" class="split-head">Elsewhere</h2>
-    <ul class="link-list">
-      <li><a href="https://www.instagram.com/freelandmarketing/" rel="noopener" data-cta="links_instagram">Instagram <span>@freelandmarketing</span></a></li>
-      <li><a href="https://www.facebook.com/FreelandMarketingandEntertainment" rel="noopener" data-cta="links_facebook">Facebook <span>Freeland Marketing and Entertainment</span></a></li>
-      <li><a href="https://www.tiktok.com/@kevin_freeland" rel="noopener" data-cta="links_tiktok">TikTok <span>@kevin_freeland</span></a></li>
-      <li><a href="https://www.linkedin.com/in/kevinfreelandaiautomationandmarketingexpert/" rel="noopener" data-cta="links_linkedin">LinkedIn <span>Kevin Freeland</span></a></li>
+      {% for link in site.social %}<li><a href="{{ link.url }}" rel="noopener" data-cta="links_{{ link.label | lower }}">{{ link.label }} {% include "partials/arrow.njk" %}</a></li>{% endfor %}
       <li><a href="mailto:{{ site.email }}" data-cta="links_email">Email <span>{{ site.email }}</span></a></li>
     </ul>
   </div>

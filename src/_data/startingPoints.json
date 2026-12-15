@@ -1,0 +1,38 @@
+[
+  {
+    "id": "store",
+    "problem": "My ads get clicks, but sales lag.",
+    "title": "Does checkout match your ad?",
+    "check": "A shopper clicks an ad for a discounted bundle. The page shows a single item at full price. Now they have to hunt for the deal.",
+    "next": "We’d link the ad to the right bundle and make sure the discount carries through checkout. Then we’d compare completed orders.",
+    "href": "/growth-roadmap/",
+    "cta": "Get a free store review"
+  },
+  {
+    "id": "leads",
+    "problem": "New inquiries go unanswered.",
+    "title": "Give each inquiry a next step.",
+    "check": "A customer asks for a quote. The message lands in a shared inbox, and everyone assumes someone else replied.",
+    "next": "We can assign the request to a sales rep, draft a reply for review and remind the rep if it’s still open.",
+    "href": "/services/ai-automation/#follow-up",
+    "cta": "See an example reply"
+  },
+  {
+    "id": "reports",
+    "problem": "My numbers don’t agree.",
+    "title": "One sale can show up on two dates.",
+    "check": "Your store counts an order on Saturday when the customer pays. Your weekly report counts it on Tuesday when it ships.",
+    "next": "For a weekend ad campaign, we’d use the purchase date to see which orders came in during the promotion.",
+    "href": "/how-it-works/#steps-title",
+    "cta": "See how we check a report"
+  },
+  {
+    "id": "repeat",
+    "problem": "My team keeps redoing the same work.",
+    "title": "Catch the error before it goes out.",
+    "check": "Your team keeps finding expired offers in email drafts. Someone has to check every date and discount by hand.",
+    "next": "We can compare each draft with your current offers and flag differences for an editor to review.",
+    "href": "/services/ai-automation/#time-check",
+    "cta": "Estimate time spent on a task"
+  }
+]

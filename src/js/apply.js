@@ -92,6 +92,7 @@
   var captchaReady = null;
   function loadCaptcha(sitekey, slot) {
     if (!sitekey || !slot) return null;
+    if (typeof window.flWorkflowCaptchaReady === "function") return window.flWorkflowCaptchaReady();
     if (captchaReady) return captchaReady;
     captchaReady = new Promise(function (resolve) {
       window.flHcaptchaReady = function () {
@@ -255,8 +256,23 @@
         });
         panel.appendChild(list);
       } else if (bookingUrl) {
-        panel.appendChild(el("h3", { text: "Application received. Pick a time." }));
-        panel.appendChild(el("p", { text: "Kevin walks you through your roadmap on a 30-minute call. His calendar opens in a new tab." }));
+        var container = form.parentElement;
+        if (container) {
+          var steps = container.querySelectorAll(".booking-steps li");
+          if (steps.length === 2) {
+            steps[0].removeAttribute("aria-current");
+            steps[1].setAttribute("aria-current", "step");
+            steps[0].classList.add("complete");
+          }
+          var intro = container.querySelector(".intake-tip");
+          var title = container.querySelector("#apply-title");
+          if (intro) intro.hidden = true;
+          if (title) title.textContent = "Choose your call time";
+          var nav = document.querySelector('[data-cta="nav_apply"]');
+          if (nav) nav.textContent = "Choose a time";
+        }
+        panel.appendChild(el("h3", { text: "Application received." }));
+        panel.appendChild(el("p", { text: "Open Kevin's calendar in a new tab. Use the same email, pick a 30-minute slot and confirm it there to reserve your call." }));
         var attrs = { href: bookingUrl, target: "_blank", rel: "noopener", "class": "button button-primary", text: "Pick a time" };
         if (genuine) { attrs["data-cta"] = "booking_open_apply_success"; attrs["data-booking-source"] = "apply_success"; }
         panel.appendChild(el("div", { "class": "actions" }, [el("a", attrs)]));
@@ -264,7 +280,7 @@
         panel.appendChild(el("h3", { text: "Application received." }));
         panel.appendChild(el("p", { text: "Kevin will email you to pick a time." }));
       }
-      panel.appendChild(el("p", { "class": "helper" }, [el("span", { text: "Need help with the next step? " }), mailLink("Email " + EMAIL)]));
+      panel.appendChild(el("p", { "class": "helper" }, [el("span", { text: type === "roadmap" && bookingUrl && body && body.eligible !== false ? "No time works? Send two options and your time zone. " : "Need help with the next step? " }), mailLink("Email " + EMAIL)]));
       form.replaceWith(panel);
       panel.focus();
       // Keep the id for retries after refresh. Never persist answers or contact details.

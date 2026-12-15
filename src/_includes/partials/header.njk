@@ -1,6 +1,6 @@
 <header class="site-header" id="site-header">
   <div class="wrap nav-inner">
-    <a class="wordmark" href="/" aria-label="Freeland home">FREELAND</a>
+    {% include "partials/wordmark.njk" %}
     <nav aria-label="Primary">
       <ul class="nav-links">
         {%- for item in site.nav %}
@@ -8,15 +8,22 @@
         {%- endfor %}
       </ul>
     </nav>
-    {% if not confirmationOnly %}<a class="button button-primary button-small nav-cta" href="{{ site.primaryCta.href }}" data-cta="nav_roadmap">{{ site.primaryCta.label }}</a>{% endif %}
+    {% if not confirmationOnly %}
+      {% if page.url == '/growth-roadmap/' %}<a class="button button-primary button-small nav-cta" href="#apply" data-cta="nav_apply">Start my Roadmap {% include "partials/arrow.njk" %}</a>
+      {% elif page.url == '/services/ai-automation/' %}<a class="button button-small nav-cta" href="#workflow-request" data-cta="nav_workflow">Ask Kevin {% include "partials/arrow.njk" %}</a>
+      {% else %}<a class="button button-small nav-cta" href="/#work-with-me" data-cta="nav_contact">Work with us {% include "partials/arrow.njk" %}</a>{% endif %}
+    {% endif %}
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav">Menu</button>
   </div>
 </header>
-<div class="mobile-nav" id="mobile-nav" hidden>
+<nav class="mobile-nav" aria-label="Mobile" id="mobile-nav" hidden>
   <ul>
     {%- for item in site.nav %}
-    <li><a href="{{ item.href }}">{{ item.label }}</a></li>
+    <li><a href="{{ item.href }}"{% if page.url.startsWith(item.href) %} aria-current="page"{% endif %}>{{ item.label }}</a></li>
     {%- endfor %}
   </ul>
-  {% if not confirmationOnly %}<a class="button button-primary" href="{{ site.primaryCta.href }}" data-cta="mobile_nav_roadmap">{{ site.primaryCta.label }}</a>{% endif %}
-</div>
+  {% if not confirmationOnly %}
+  <a class="button button-primary" href="/growth-roadmap/#apply" data-cta="mobile_nav_roadmap">Get your free Growth Roadmap</a>
+  <a class="button button-secondary" href="/services/ai-automation/#inquiry" data-cta="mobile_nav_ai">Explore AI workflows</a>
+  {% endif %}
+</nav>

@@ -29,92 +29,84 @@
   ],
   "trackRecord": [
     {
-      "client": "A&D",
-      "description": "Part of Kevin's client history.",
-      "claim": "33% lower cost per call",
-      "baseline": 26.75,
-      "result": 17.94,
-      "unit": "USD per call",
-      "source": "tasks/growth-roadmap/case-study-pack.md, Case 2",
-      "date": "2026-11-18",
-      "date_basis": "Internal record catalogued for this rebuild; measurement dates not supplied.",
+      "client": "A&D Auto Workz",
+      "description": "Google Ads call tracking for an auto repair shop.",
+      "claim": "8 calls from ads in one week",
+      "result": 8,
+      "unit": "calls from ads",
+      "period": "June 3 to 9, 2026",
+      "source": "tasks/archive/2026-06/ads-weekly-review-ad-autoworkz-2026-06-10.md",
+      "date": "2026-06-10",
+      "date_basis": "Weekly Google Ads report for June 3 to 9, 2026.",
       "kind": "track_record",
       "verified_from": "internal record",
       "re_pulled": false,
-      "attribution": "A&D Auto Workz, Google Ads",
+      "attribution": "A&D Auto Workz",
       "id": "ad-auto-workz",
       "context": {
-        "work": "Google Ads for A&D Auto Workz.",
-        "measured": "Cost per call decreased from $26.75 to $17.94.",
-        "reportedBy": "Freeland internal case-study record; not re-pulled from the account.",
-        "period": "Internal record catalogued for this rebuild; measurement dates not supplied."
+        "work": "Google Ads and call tracking for A&D Auto Workz.",
+        "measured": "Eight calls from ads. The report does not establish bookings or sales.",
+        "reportedBy": "Google Ads, recorded in the weekly report dated June 10, 2026.",
+        "period": "June 3 to 9, 2026"
       },
       "metric": {
-        "label": "Lower cost per call",
-        "value": 33,
-        "suffix": "%",
+        "label": "Calls from ads in one week",
+        "value": 8,
+        "suffix": "",
         "decimals": 0
       },
-      "contextLine": "Google Ads for A&D Auto Workz, a past client. Measured: cost per call, from $26.75 to $17.94. Reported by: Freeland's internal case record; measurement dates are not on file.",
-      "homeContextLine": "Cost per call fell from $26.75 to $17.94, per Freeland's internal case record."
+      "contextLine": "We checked how often people called the repair shop directly from its ads. Google Ads recorded eight calls from June 3 to 9, 2026.",
+      "homeContextLine": "Google Ads recorded these calls to the shop from June 3 to 9, 2026."
     },
     {
-      "client": "Handyman 2 the Rescue",
-      "description": "Part of Kevin's client history.",
-      "claim": "2.7x logged job value / ad spend in 30 days",
-      "result": 2.7,
-      "period": "30 days",
-      "source": "tasks/growth-roadmap/case-study-pack.md, Case 1",
-      "date": "2026-11-18",
-      "date_basis": "Internal record catalogued for this rebuild; measurement dates not supplied.",
+      "client": "Tokyo Japanese Steakhouse",
+      "description": "Social media for a local restaurant.",
+      "claim": "More positive reviews on Google and Facebook",
+      "result": "More positive reviews",
+      "source": "Client Recomendations/Letter of Recommendation Tokyo.pdf",
+      "date": "2025-06-14",
+      "date_basis": "letter from the business, no named signer; PDF dated 2025-06-14",
       "kind": "track_record",
-      "verified_from": "internal record",
+      "verified_from": "Letter",
       "re_pulled": false,
-      "attribution": "Handyman 2 the Rescue, Google Ads",
-      "id": "handyman",
+      "attribution": "Tokyo Japanese Steakhouse",
+      "id": "tokyo-japanese-steakhouse",
       "context": {
-        "work": "Google Ads for Handyman 2 the Rescue.",
-        "measured": "Logged job value divided by ad spend over 30 days; not profit or incremental return.",
-        "reportedBy": "Freeland internal case-study record; not re-pulled from the account.",
-        "period": "Internal record catalogued for this rebuild; measurement dates not supplied."
+        "work": "Social media for Tokyo Japanese Steakhouse.",
+        "measured": "The restaurant reported an increase in positive reviews on Google and Facebook.",
+        "reportedBy": "Tokyo Japanese Steakhouse in a letter dated June 14, 2025.",
+        "period": "The letter does not specify a measurement period."
       },
-      "metric": {
-        "label": "Logged job value / ad spend in 30 days",
-        "value": 2.7,
-        "suffix": "x",
-        "decimals": 1
-      },
-      "contextLine": "Google Ads for Handyman 2 the Rescue, a past client. Measured: logged job value divided by ad spend over 30 days, not profit. Reported by: Freeland's internal case record.",
-      "homeContextLine": "Logged job value divided by ad spend over 30 days, per Freeland's internal case record; not profit."
+      "contextLine": "In a letter, the restaurant credited our social posts with keeping customers engaged without overwhelming their feeds. It also reported an increase in positive reviews."
     },
     {
-      "client": "Joe Tiki",
-      "description": "Part of Kevin's client history.",
-      "claim": "10x customer-reported growth in one year",
+      "client": "Joe Tiki Custom Wood Carving",
+      "description": "Florida advertising and scheduling support for a custom woodshop.",
+      "claim": "10x business growth in one year, according to the owner",
       "result": 10,
       "period": "one year",
-      "source": "Signed recommendation letter: Joe Tiki Referral.pdf; memory/reference_client_testimonials.md, Joe Miller",
-      "date": "2026-11-18",
-      "date_basis": "Signed letter dated 2026-02-25; verified against original PDF on 2026-11-19.",
+      "source": "Client Recomendations/Joe Tiki Referral.pdf",
+      "date": "2026-02-25",
+      "date_basis": "signed letter given to Kevin; PDF dated 2026-02-25",
       "kind": "track_record",
-      "verified_from": "internal record",
+      "verified_from": "Letter",
       "re_pulled": false,
       "attribution": "Joe Tiki Custom Wood Carving",
       "id": "joe-tiki",
       "context": {
-        "work": "Marketing support for Joe Tiki Custom Wood Carving.",
-        "measured": "Customer-reported tenfold business growth over one year; the letter does not define a revenue or profit measure.",
+        "work": "Facebook and Instagram ads across Florida and help with scheduling.",
+        "measured": "Joe Miller reported tenfold business growth over a year. His letter gives no revenue or profit figures.",
         "reportedBy": "Joe Miller in a signed recommendation letter.",
-        "period": "Signed letter dated 2026-02-25; verified against original PDF on 2026-11-19."
+        "period": "The year leading up to his letter dated February 25, 2026."
       },
       "metric": {
-        "label": "Customer-reported growth in one year",
+        "label": "Business growth reported by the owner",
         "value": 10,
         "suffix": "x",
         "decimals": 0
       },
-      "contextLine": "Marketing support for Joe Tiki Custom Wood Carving. Measured: growth as the owner describes it, customer-reported; the letter does not define revenue or profit. Reported by: Joe Miller, in a signed letter.",
-      "homeContextLine": "Customer-reported business growth over one year, per Joe Miller's signed letter; no revenue or profit measure specified."
+      "contextLine": "Joe Miller took his carving hobby from a garage to a full woodshop. We ran Facebook and Instagram ads across Florida and helped organize his schedule. Joe described the growth in a signed letter without specifying revenue or profit.",
+      "homeContextLine": "Joe Miller wrote that his business grew tenfold in a year. His letter gives no revenue or profit figures."
     },
     {
       "client": "Real Joyful",
@@ -426,7 +418,7 @@
         "Over the past year alone, my business has grown tenfold, and I credit much of that success to the strategic marketing, organization, and guidance provided by Freeland Marketing.",
         "From my experience, Freeland Marketing has no interest other than supporting your business and helping you grow."
       ],
-      "contextLabel": "Customer-reported growth; the letter does not define revenue or profit."
+      "contextLabel": "Joe describes growth in his business overall. His letter gives no revenue or profit figures."
     },
     {
       "id": "letter-tokyo-japanese-steakhouse",

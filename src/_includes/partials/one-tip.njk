@@ -1,0 +1,13 @@
+<aside class="panel body-copy" aria-labelledby="one-tip-title">
+  {% if workflowInquiry %}
+    <h3 id="one-tip-title">Which step could you simplify?</h3>
+    <p>Tell me about one task you repeat and where you lose time. Leave out customer details. I’ll reply with one change I’d try first.</p>
+    <a class="text-link" data-cta="workflow_tip_email" href="mailto:{{ site.email }}?subject=One%20workflow%20tip&amp;body=Hi%20Kevin%2C%0D%0A%0D%0ACould%20you%20email%20me%20one%20tip%20for%20simplifying%20this%20task%3F%0D%0A%0D%0AThe%20task%20I%20repeat%20is%20...%0D%0AI%20lose%20time%20when%20...">Email Kevin for one workflow tip {% include "partials/arrow.njk" %}</a>
+    <p class="helper">One personal reply. No call or mailing list. You can also <a href="/lead-follow-up/" data-cta="workflow_tip_guide">read the free guide to following up on leads</a>.</p>
+  {% else %}
+    <h3 id="one-tip-title">Want a second look at a product page?</h3>
+    <p>Send me a public link and tell me what you’re promoting. I’ll reply with one thing I’d check before sending more shoppers there.</p>
+    <a class="text-link" data-cta="store_tip_email" href="mailto:{{ site.email }}?subject=One%20store%20tip&amp;body=Hi%20Kevin%2C%0D%0A%0D%0ACould%20you%20email%20me%20one%20tip%20for%20this%20page%3F%0D%0A%0D%0AMy%20public%20product%20page%20is%20...%0D%0AThe%20offer%20I%20am%20promoting%20is%20...">Email Kevin for one store tip {% include "partials/arrow.njk" %}</a>
+    <p class="helper">One personal reply. No call or mailing list. You can also <a href="/free-business-audit/" data-cta="roadmap_site_check">run the instant site check</a> and get the report by email.</p>
+  {% endif %}
+</aside>

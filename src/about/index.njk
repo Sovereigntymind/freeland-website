@@ -1,8 +1,8 @@
 ---
 layout: layouts/site.njk
 permalink: /about/
-title: "About Kevin Freeland, Founder | Freeland"
-description: "Kevin Freeland founded Freeland Marketing, a remote growth agency for founder-led DTC brands. You work with Kevin directly, not an account manager."
+title: "About Kevin Freeland | AI Marketing and Automation"
+description: "Meet Kevin Freeland. I manage marketing for online brands and build custom AI systems for business owners and agencies across the United States."
 pageType: AboutPage
 breadcrumbs:
   - { name: "Home", url: "/" }
@@ -11,68 +11,63 @@ schema: []
 ---
 {% from "partials/reviews.njk" import reviews %}
 <section class="page-top section-tight" aria-labelledby="about-title">
-  <div class="wrap page-head wide">
-    <h1 id="about-title">Kevin Freeland reads the numbers himself.</h1>
-    <p class="lede">Freeland Marketing is a remote growth agency for founder-led DTC brands. Kevin Freeland founded it and works with brands across the United States.</p>
+  <div class="wrap about-grid">
+    <picture class="portrait">
+      <source type="image/avif" srcset="/images/kevin-profile.avif">
+      <source type="image/webp" srcset="/images/kevin-profile.webp">
+      <img src="/images/kevin-profile.jpg" alt="Kevin Freeland" width="1536" height="1536" fetchpriority="high">
+    </picture>
+    <div class="stack-v">
+      <h1 id="about-title">I’m Kevin Freeland.</h1>
+      <p class="lede">I show business owners what’s possible with AI. We use it to grow sales and save time.</p>
+      <p>I founded Freeland Marketing and Entertainment. I manage campaigns for online brands and build custom AI systems for owners and agencies. You work directly with me, wherever you are in the U.S.</p>
+      <p>Follow my work on <a href="https://www.youtube.com/@kevinfreelandai">YouTube</a>, <a href="https://www.instagram.com/freelandmarketing/">Instagram</a>, <a href="https://www.linkedin.com/in/kevinfreelandaiautomationandmarketingexpert/">LinkedIn</a> and <a href="https://www.tiktok.com/@kevin_freeland">TikTok</a>.</p>
+    </div>
   </div>
 </section>
 
 <section class="section rule-top" aria-labelledby="story-title">
-  <div class="wrap about-grid">
-    <picture class="portrait"><source type="image/avif" srcset="/images/kevin-headshot.avif"><source type="image/webp" srcset="/images/kevin-headshot.webp"><img src="/images/kevin-headshot.jpg" alt="Kevin Freeland" width="1000" height="813" decoding="async"></picture>
+  <div class="wrap split">
+    <h2 id="story-title" class="split-head">I tried it on my own work first.</h2>
     <div class="body-copy">
-      <h2 id="story-title">Why Freeland exists</h2>
-      <p class="lede" style="margin-top:26px">Kevin started Freeland on a plain belief: a business deserves marketing run by someone who treats it like their own.</p>
-      <p>He works directly with each client. There is no account manager in between, and no junior team running your campaigns. When you hire Freeland, you talk to Kevin.</p>
-      <p>Kevin makes the calls. The system runs the repeat work: daily ad checks, scheduled sale changes and the weekly read. When it flags something that needs judgment, a person looks at it and decides.</p>
-      <p>Today that work is pointed at founder-led DTC brands: Kevin starts with your public store and ads plus your five application answers, then ranks the leaks. A deeper review of account performance needs view-only access. The system does the repeat work.</p>
-      <p>Find Kevin on <a href="https://www.linkedin.com/in/kevinfreelandaiautomationandmarketingexpert/">LinkedIn</a> and <a href="https://www.tiktok.com/@kevin_freeland">TikTok</a>.</p>
-      <figure style="margin-top:56px">
-        <blockquote class="pull-quote">&ldquo;We treat every client's business like it is our own. That means no wasted spend, no fluff reports, and no excuses.&rdquo;</blockquote>
-        <figcaption>Kevin Freeland, Founder</figcaption>
-      </figure>
+      <p>When I started using AI, I wanted to find out where it would break. I’d try it on a job I knew well, check its work and go back through the steps when it got something wrong.</p>
+      <p>That’s how I built the system I use at Freeland. It helps me research markets, check campaigns and compare offers with what a customer actually sees at checkout.</p>
+      <p>Say your ad results look great, but sales are flat. Before I recommend spending more, I want to know which orders the ad platform counted and which ones your store actually took.</p>
+      <p><a href="/how-it-works/">See how I work through a problem</a></p>
     </div>
   </div>
 </section>
 
 <section class="section rule-top" aria-labelledby="ways-title">
   <div class="wrap split">
-    <h2 id="ways-title" class="split-head">How Kevin works</h2>
-    <ul class="rows">
+    <h2 id="ways-title" class="split-head">What are you trying to figure out?</h2>
+    <ul class="rows rows-stacked">
       <li>
-        <h3>Direct access</h3>
-        <p>You do not get passed to an account manager. Kevin is on the calls and in the numbers.</p>
+        <h3>Where should I spend my ad budget?</h3>
+        <p>If you sell online, I’ll review your public store and ads and walk you through what I’d work on first. <a href="/growth-roadmap/" data-cta="about_store_roadmap">Get your Growth Roadmap</a></p>
       </li>
       <li>
-        <h3>Store sales, not platform claims</h3>
-        <p>You see what the ad platforms report next to what your store actually sold. Calls are made on the store numbers.</p>
-      </li>
-      <li>
-        <h3>Scoped per brand</h3>
-        <p>Work is scoped per brand after the roadmap. You stay because the work is paying off.</p>
-      </li>
-      <li>
-        <h3>Remote, nationwide</h3>
-        <p>Freeland is a remote company and works with brands across the United States.</p>
+        <h3>Why does my team keep redoing the same job?</h3>
+        <p>Tell me where the work comes back to you. We can look at what AI could handle and what still needs your judgment. <a href="/services/ai-automation/#inquiry" data-cta="about_workflow">Describe the task</a></p>
       </li>
     </ul>
   </div>
 </section>
 
 <section class="section rule-top">
-<div class="wrap stack-v">{{ reviews(proof, ids=["google-palm-coast-farmers-market", "google-joshua-archer"]) }}</div>
+  <div class="wrap stack-v">{{ reviews(proof, ids=["google-palm-coast-farmers-market", "google-joshua-archer"], headingLevel=2) }}</div>
 </section>
 
 <section class="section-tight rule-top" aria-labelledby="proof-title">
   <div class="wrap split">
-    <h2 id="proof-title" class="split-head">The track record</h2>
+    <h2 id="proof-title" class="split-head">What changed for clients?</h2>
     <div class="body-copy">
-      <p class="lede">Past results and the brands we run systems for are on the results page. Each result says what was measured and who reported it. Past results come from our own case records and client letters.</p>
+      <p class="lede">Read past project results alongside the client letters and case records behind them.</p>
       <div class="actions"><a class="button button-secondary" href="/results/" data-cta="about_results">See the results</a></div>
     </div>
   </div>
 </section>
 
-{% set ctaHeading = "Let Kevin read your numbers." %}
+{% set ctaHeading = "Want a second opinion on your store?" %}
 {% set ctaId = "about_band_roadmap" %}
 {% include "partials/cta-band.njk" %}

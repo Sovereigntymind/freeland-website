@@ -1,0 +1,91 @@
+<section id="inquiry" class="page-top section-tight workflow-inquiry" aria-labelledby="workflow-title" tabindex="-1">
+  <div class="wrap">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/services/">Services</a> / <span>{{ serviceName | escape }}</span></nav>
+    <div class="workflow-layout split">
+      <div class="workflow-intro stack-v">
+        <h1 id="workflow-title">{{ workflowHeading | escape }}</h1>
+        <p class="lede" data-workflow-intro aria-live="polite">{{ lead | escape }}</p>
+        <a class="text-link sample-link" href="#follow-up" data-cta="workflow_sample">See how we’d handle a new lead {% include "partials/arrow.njk" %}</a>
+        <div class="intent" id="draft-start" role="group" aria-label="What are you looking for?" hidden>
+          <button type="button" aria-pressed="true" data-intent="advice" data-cta="workflow_advice">Help me decide</button>
+          <button type="button" aria-pressed="false" data-intent="build" data-cta="workflow_build">Build it for us</button>
+        </div>
+        <div class="actions draft-actions">
+          <a class="button button-primary" href="#workflow-request" data-cta="workflow_open">Tell Kevin about a task {% include "partials/arrow.njk" %}</a>
+          <a class="wf-email-top" href="{{ workflowMailto | escape }}" data-cta="workflow_email_top">Use email instead</a>
+          <button hidden class="see-draft" type="button" data-preview-draft aria-controls="email-draft" aria-expanded="false" data-cta="workflow_preview">Preview email</button>
+        </div>
+        <div id="email-draft" class="email-draft" hidden>
+          <p data-draft-body></p>
+          <button type="button" data-copy-draft data-cta="workflow_copy_draft" hidden>Copy draft</button>
+        </div>
+        <p class="helper">Use the short form or an editable email. Kevin will reply personally.</p>
+        <p class="workflow-fallback"><a href="mailto:{{ site.email }}" data-cta="workflow_email_address">{{ site.email }}</a><button type="button" data-copy-email data-cta="workflow_copy" hidden>Copy email</button><span role="status" class="sr-only" data-copied></span></p>
+      </div>
+      <div id="time-check">
+        <div class="workflow-example stack-v" data-time-fallback>
+          <h2>Estimate your monthly workload</h2>
+          <p>Multiply the hours you spend on one task each week by 4.33. For example, three hours a week adds up to about 13 hours a month.</p>
+          <a class="text-link" href="#inquiry">Discuss the task with Kevin {% include "partials/arrow.njk" %}</a>
+        </div>
+        <div class="workflow-example time-check" hidden>
+          <p class="story-label" data-time-label>Example workload</p>
+          <h2>How much time goes into one task?</h2>
+          <div class="time-fields">
+            <label>Recurring task
+              <select id="task-kind">
+                <option value="following up with leads">Following up with leads</option>
+                <option value="building reports">Building reports</option>
+                <option value="checking marketing content">Checking marketing content</option>
+                <option value="sorting customer requests">Sorting customer requests</option>
+                <option value="another recurring task">Something else</option>
+              </select>
+            </label>
+            <label>Times per week<input id="task-frequency" type="number" min="1" max="10000" step="1" inputmode="numeric" value="5" aria-describedby="task-limit"></label>
+            <label>Minutes each<input id="task-duration" type="number" min="1" max="1440" step="1" inputmode="numeric" value="30" aria-describedby="task-limit"></label>
+          </div>
+          <p id="task-limit" role="status" hidden></p>
+          <div class="time-sum" aria-live="polite" aria-atomic="true">
+            <strong data-time-total></strong>
+            <span>spent per month</span>
+          </div>
+          <p class="time-note">This is your current workload averaged over a year. We’ll work out how much time your team could get back.</p>
+          <label class="add-estimate"><input type="checkbox" id="task-include" data-cta="workflow_include">Include this estimate in my request or email</label>
+          <a class="text-link send-estimate" href="#workflow-request" data-cta="workflow_estimate">Ask Kevin about this task {% include "partials/arrow.njk" %}</a>
+          <a class="text-link return-draft" href="#draft-start" data-cta="workflow_return">Review my email {% include "partials/arrow.njk" %}</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="rule-top section-tight" aria-labelledby="follow-up-title">
+  <div class="wrap split example-pair" id="follow-up" data-work-sample>
+    <div class="sample-thread">
+      <p class="story-label">Print shop example</p>
+      <h2 id="follow-up-title">{{ sample.title | escape }}</h2>
+      <div class="message-in">
+        <h3>Customer message</h3>
+        <p>{{ sample.text | escape }}</p>
+      </div>
+      <div class="message-out">
+        <h3>Draft for your approval</h3>
+        <p>{{ sample.reply | escape }}</p>
+      </div>
+    </div>
+    <div class="follow-up-plan">
+      <h2>How Freeland would help</h2>
+      <dl class="rows workflow-checks">
+        {% for check in sample.checks %}
+        <div>
+          <dt>{{ check.title | escape }}</dt>
+          <dd>{{ check.text | escape }}</dd>
+        </div>
+        {% endfor %}
+      </dl>
+      <a class="text-link" href="mailto:{{ site.email }}?subject=Help%20with%20lead%20follow-up&amp;body=Hi%20Kevin%2C%0D%0A%0D%0ACould%20we%20talk%20about%20a%20better%20way%20to%20follow%20up%20on%20new%20inquiries%3F%0D%0A%0D%0AOur%20requests%20come%20in%20through%20...%0D%0AThe%20part%20that%20slows%20us%20down%20is%20..." data-cta="workflow_after_example">Email Kevin about lead follow-up {% include "partials/arrow.njk" %}</a>
+    </div>
+  </div>
+</section>
+<section class="wrap section-tight rule-top" id="workflow-request" aria-labelledby="wf-title">
+  {% include "partials/workflow-form.njk" %}
+</section>

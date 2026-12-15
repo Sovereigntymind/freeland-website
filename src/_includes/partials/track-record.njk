@@ -11,13 +11,37 @@
   {% endif %}{% endfor %}
 </div>
 {% else %}
-<div class="grid-2">
-  {% for item in proof.trackRecord %}
-  <div class="panel stack-v" data-track-record-id="{{ item.id }}">
-    <h3>{{ item.attribution or item.client }}</h3>
-    {% if item.result %}<p class="stat-value results-claim" data-proof>{{ item.claim }}</p>{% else %}<blockquote data-proof>&ldquo;{{ item.claim }}&rdquo;</blockquote>{% endif %}
-    <p data-proof>{{ item.contextLine }}</p>
-  </div>
+{% set stories = [
+  { id: "joe-tiki", label: "Advertising and scheduling", letter: "joe-miller", link: "Read Joe’s words" },
+  { id: "sasha-existing", label: "Website and search", letter: "sasha-gooray", link: "Read Sasha’s letter" },
+  { id: "tokyo-japanese-steakhouse", label: "Social media", letter: "tokyo-japanese-steakhouse", link: "Read the restaurant’s letter" },
+  { id: "ad-auto-workz", label: "Google Ads", link: "Explore Google Ads" }
+] %}
+<div class="story-list">
+  {% for story in stories %}
+    {% for item in proof.trackRecord %}{% if item.id == story.id %}
+    <article id="story-{{ item.id }}" data-track-record-id="{{ item.id }}">
+      <div>
+        <p class="story-label">{{ story.label }}</p>
+        <h3>{{ item.attribution }}</h3>
+      </div>
+      <div>
+        {% if story.id == 'sasha-existing' %}
+          <p class="outcome">A clearer answer for parents</p>
+          <p>Sasha knew what her center could do for families, but it was hard to tell from the website. We rewrote the pages around the support parents could expect and the words they’d use to search for it.</p>
+          <details class="build-note">
+            <summary>What Sasha said about the turnaround</summary>
+            <figure><blockquote data-proof>&ldquo;{{ item.claim }}&rdquo;</blockquote><figcaption class="sr-only">{{ item.attribution }}</figcaption></figure>
+            <p data-proof>{{ item.contextLine }}</p>
+          </details>
+        {% else %}
+          <p class="outcome" data-proof>{{ item.claim }}</p>
+          <p data-proof>{{ item.contextLine }}</p>
+        {% endif %}
+        <a class="text-link" href="{% if story.letter %}#letter-{{ story.letter }}{% else %}/services/google-ads-management/{% endif %}" data-cta="story_{{ story.id }}">{{ story.link }} {% include "partials/arrow.njk" %}</a>
+      </div>
+    </article>
+    {% endif %}{% endfor %}
   {% endfor %}
 </div>
 {% endif %}

@@ -6,6 +6,7 @@ import { deflateSync } from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 import { parseDocument } from 'htmlparser2';
 import { findAll, textContent } from 'domutils';
+import { canRender } from './proof-checks.mjs';
 import { hasPrice, hasVisiblePrice, isBlocking, readPdfFiles, requiredPdfs, hasUnsourcedClaim, hasPageClaim } from './site-content-checks.mjs';
 const site = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -90,20 +91,57 @@ test('results name both brands with approved scope and no performance promises',
   assert.doesNotMatch(block, /every surface/);
   assert.doesNotMatch(block, /\d|forthcoming|case stud/i);
 });
-test('homepage proof has dated internal records without implying account re-pulls', () => {
+test('track records match the dated call report, cleared recommendations and original review', () => {
   const data = JSON.parse(fs.readFileSync(path.join(site, 'src/_data/proof.json')));
-  assert.equal(data.trackRecord.length, 4);
+  const records = new Map(data.trackRecord.map(record => [record.id, record]));
+  assert.equal(records.size, data.trackRecord.length);
+  assert.deepEqual([...records.keys()].sort(), ['ad-auto-workz', 'joe-tiki', 'sasha-existing', 'tokyo-japanese-steakhouse']);
   for (const record of data.trackRecord) {
-    assert.equal(record.kind, 'track_record'); assert.equal(record.verified_from, record.id === 'sasha-existing' ? 'Google review' : 'internal record');
+    assert.equal(record.kind, 'track_record');
     assert.equal(record.re_pulled, false); assert.ok(record.source); assert.match(record.date, /^\d{4}-\d{2}-\d{2}$/); assert.ok(record.date_basis);
   }
-  assert.equal(data.trackRecord[0].baseline, 26.75); assert.equal(data.trackRecord[0].result, 17.94);
-  assert.equal(Math.round((1 - 17.94 / 26.75) * 100), 33);
-  assert.equal(data.trackRecord[3].date, '2026-11-19');
+  const calls = records.get('ad-auto-workz');
+  assert.equal(calls.verified_from, 'internal record');
+  assert.equal(calls.source, 'tasks/archive/2026-06/ads-weekly-review-ad-autoworkz-2026-06-10.md');
+  assert.equal(calls.date, '2026-06-10');
+  assert.equal(calls.period, 'June 3 to 9, 2026');
+  assert.equal(calls.baseline, undefined);
+  assert.equal(calls.result, 8);
+  assert.equal(calls.unit, 'calls from ads');
+  assert.equal(calls.claim, '8 calls from ads in one week');
+  assert.deepEqual(calls.metric, { label: 'Calls from ads in one week', value: 8, suffix: '', decimals: 0 });
+  for (const line of [calls.contextLine, calls.homeContextLine]) {
+    assert.ok(line.includes(calls.period));
+    assert.match(line, /Google Ads recorded/);
+    assert.doesNotMatch(line, /booked|qualified|sales|revenue/i);
+  }
+  const joe = records.get('joe-tiki'), tokyo = records.get('tokyo-japanese-steakhouse');
+  for (const [record, id] of [[joe, 'letter-joe-miller'], [tokyo, 'letter-tokyo-japanese-steakhouse']]) {
+    const letter = data.letters.find(entry => entry.id === id);
+    assert.ok(canRender(letter));
+    assert.equal(record.verified_from, 'Letter');
+    assert.equal(record.source, letter.sourceFile);
+    assert.equal(record.date, letter.date);
+    assert.equal(record.attribution, letter.business);
+    assert.ok(letter.text.includes(letter.excerpt));
+  }
+  assert.match(data.letters.find(l => l.id === 'letter-joe-miller').excerpt, /past year alone, my business has grown tenfold/);
+  assert.equal(joe.result, 10);
+  assert.equal(joe.period, 'one year');
+  assert.deepEqual(joe.metric, { label: 'Business growth reported by the owner', value: 10, suffix: 'x', decimals: 0 });
+  assert.equal(joe.claim, '10x business growth in one year, according to the owner');
+  assert.match(data.letters.find(l => l.id === 'letter-tokyo-japanese-steakhouse').excerpt, /increase in positive reviews across multiple platforms, such as Google and Facebook/);
+  assert.equal(tokyo.claim, 'More positive reviews on Google and Facebook');
+  assert.equal(tokyo.metric, undefined);
+  assert.doesNotMatch(tokyo.contextLine, /\d|revenue|sales|profit/i);
+  const sasha = records.get('sasha-existing');
+  assert.equal(sasha.date, '2026-11-19');
+  assert.equal(sasha.verified_from, 'Google review');
   const google = data.reviews.find(r => r.id === 'google-sasha-gooray');
-  assert.equal(data.trackRecord[3].source, google.sourceFile);
-  assert.ok(google.text.includes(data.trackRecord[3].claim));
-  assert.equal(data.trackRecord[3].context.reportedBy, 'Sasha Gooray in her Google review.');
+  assert.ok(canRender(google));
+  assert.equal(sasha.source, google.sourceFile);
+  assert.ok(google.text.includes(sasha.claim));
+  assert.equal(sasha.context.reportedBy, 'Sasha Gooray in her Google review.');
 });
 test('cost article keeps its URL and Article schema, covers scope, and ends with roadmap CTA', () => {
   const source = fs.readFileSync(path.join(site, 'src/blog/how-much-does-a-website-cost/index.njk'), 'utf8');

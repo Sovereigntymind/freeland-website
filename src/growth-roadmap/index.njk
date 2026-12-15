@@ -1,11 +1,11 @@
 ---
 layout: layouts/site.njk
 permalink: /growth-roadmap/
-title: "Free Growth Roadmap for DTC Brands | Freeland"
-description: "A free marketing audit for DTC brands. Kevin Freeland starts from your public store and ads plus five answers. You keep the roadmap either way."
-heroPreload: /images/ns-dawn-boxes.avif
+title: "Free Growth Roadmap for Online Stores | Freeland"
+description: "See what I’d fix first in your online store and ads. Get a free plan, talk it through with Kevin Freeland for 30 minutes and keep it either way."
+bodyClass: roadmap-page
 faqKey: roadmap
-pageScripts: ["/js/apply.js"]
+pageScripts: ["/js/workflow-form.js", "/js/apply.js", "/js/roadmap.js"]
 breadcrumbs:
   - { name: "Home", url: "/" }
   - { name: "Growth Roadmap", url: "/growth-roadmap/" }
@@ -18,137 +18,64 @@ schema:
     description: "A free, plain-English read of a DTC brand's ads, landing page and checkout, offer, retention and tracking. Kevin starts from what is public plus the five application answers. A deeper read needs account access, agreed on the call. Kevin walks the brand owner through it on a 30-minute call, and the brand keeps it either way."
 ---
 {% from "partials/reviews.njk" import reviews %}
-<section class="hero hero-short" aria-labelledby="hero-title">
-  <picture class="hero-media">
-    <source type="image/avif" srcset="/images/ns-dawn-boxes.avif">
-    <source type="image/webp" srcset="/images/ns-dawn-boxes.webp">
-    <img src="/images/ns-dawn-boxes.jpg" alt="Packed shipping boxes on a steel table at dawn" width="1536" height="1024" fetchpriority="high">
-  </picture>
-  <div class="wrap hero-content">
-    <h1 id="hero-title"><span>See where your brand</span> <span>is leaking money.</span></h1>
-    <p class="lede">Kevin starts from your public store and ads plus five answers, then puts the leaks in order. Free, and yours to keep.</p>
-    <div class="actions">
-      <a class="button button-primary" href="#apply" data-cta="roadmap_hero_apply">Get your Growth Roadmap</a>
-      <a class="button button-secondary" href="#example" data-cta="roadmap_hero_example">See an example</a>
-    </div>
-  </div>
-</section>
 
-<section class="section rule-top" aria-labelledby="get-title">
-  <div class="wrap split">
-    <div class="split-head">
-      <h2 id="get-title">What you get</h2>
-      <p>Five areas, read by a person. Kevin starts from what is public plus your answers. A deeper read of your accounts needs view access, agreed on the call. On a 30-minute call he walks you through it in plain English, in order, with where to start.</p>
+<section class="study-intro roadmap-start" aria-labelledby="roadmap-title">
+  <div class="wrap spread">
+    <div class="promise">
+      <div class="by-kevin">Free Growth Roadmap <span>With Kevin Freeland</span></div>
+      <h1 id="roadmap-title">What’s costing your store <em>sales?</em></h1>
+      <p>I’ll follow the path from your ad to checkout. On a free 30-minute call, I’ll show you what I’d fix first and how to tell if it helped.</p>
+      <a href="#apply" data-cta="roadmap_start" class="button button-primary">Get my free Growth Roadmap <span aria-hidden="true">↗</span></a>
+      <p class="fine">You keep the plan. No account access needed.</p>
+      <a class="switch" href="/services/ai-automation/#inquiry" data-cta="roadmap_workflow">Here to save time? <u>Explore AI workflows</u></a>
     </div>
-    <ul class="rows">
-      <li>
-        <h3>Paid ads</h3>
-        <p>Your ads on Meta, Google, Bing and TikTok, starting from what is public. With view access, the campaigns themselves: where money looks wasted and which winners are held back.</p>
-      </li>
-      <li>
-        <h3>Landing page and checkout</h3>
-        <p>Whether the page a buyer lands on matches what the cart charges, and where buyers drop between the two.</p>
-      </li>
-      <li>
-        <h3>Offer and subscription</h3>
-        <p>How the offer is built, what is selected by default, and what a first order turns into over time.</p>
-      </li>
-      <li>
-        <h3>Retention and email</h3>
-        <p>What happens after the first order: the flows that run, the ones that are missing, and the buyers who never hear from you again.</p>
-      </li>
-      <li>
-        <h3>Tracking</h3>
-        <p>Whether the numbers you steer by can be trusted. If the tracking is off, decisions built on it are off too. Kevin checks this once you give view-only access, agreed on the call.</p>
-      </li>
-    </ul>
-  </div>
-</section>
-
-<section class="section rule-top" id="example" aria-labelledby="example-title">
-  <div class="wrap">
-    <h2 id="example-title">What a roadmap looks like</h2>
-    <p class="lede" style="margin-top:22px">Each leak comes with its fix. Here are four common ones.</p>
-    <figure class="sample reveal sequence" style="margin-top:48px">
-      <figcaption>
-        <span class="sample-title">Growth Roadmap</span>
-        <span class="sample-note">An example. Your roadmap uses your own store.</span>
-      </figcaption>
-      <table>
-        <thead>
-          <tr><th scope="col">The leak</th><th scope="col">The fix</th></tr>
-        </thead>
-        <tbody>
-          <tr>
-            <th scope="row">Ads send buyers to a price the cart does not honor.</th>
-            <td>One price everywhere, checked against the real checkout before any money is spent.</td>
-          </tr>
-          <tr>
-            <th scope="row">Winning ads stall because nobody raises them.</th>
-            <td>Budgets go up on a set rule while an ad keeps selling.</td>
-          </tr>
-          <tr>
-            <th scope="row">Subscribe-and-save is not the default.</th>
-            <td>Pre-select it, and keep one-time one tap away.</td>
-          </tr>
-          <tr>
-            <th scope="row">The sale ends on the site but not in the ads.</th>
-            <td>Date-gate the banner, pages and ads together, so they change on the same schedule.</td>
-          </tr>
-        </tbody>
-      </table>
-      <p class="sample-foot">Your roadmap starts from your public store and ads plus your answers. With view access, it uses your own numbers.</p>
+    <figure id="example" class="sheet" aria-labelledby="example-title">
+      <figcaption id="example-title">Redd Remedies <span>Client work</span></figcaption>
+      {% include "partials/promo-route.njk" %}
+      <div class="diagnosis">
+        <h2>One promotion, from ad to checkout.</h2>
+        <p>We coordinated Redd’s store promotions and search ads. We made the landing page reflect the active sale price, then verified that it matched checkout for both one-time purchases and subscriptions.</p>
+        <div class="sample-actions">
+          <a href="#plan" aria-haspopup="dialog" data-cta="roadmap_hero_example" id="read-plan">See the sample plan {% include "partials/arrow.njk" %}</a>
+          <a data-cta="roadmap_walkthrough" class="play-demo" href="/images/roadmap-walkthrough.mp4"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.8"/><path d="m10 7 7 5-7 5z" fill="currentColor"/></svg>Watch the 30-second guide</a>
+        </div>
+      </div>
     </figure>
   </div>
 </section>
-
-<section class="section rule-top" aria-labelledby="keep-title">
-  <div class="wrap split">
-    <h2 id="keep-title" class="split-head">You keep it whether or not you hire us.</h2>
-    <div class="body-copy">
-      <p class="lede">The roadmap is yours. Hand it to your team, your agency or nobody.</p>
-      <p>After Kevin walks you through it on the call, you decide whether you want us to do the work or to do it yourself. Either way, you have a list of what to fix first.</p>
-    </div>
-  </div>
+<section class="wrap proof-line" aria-labelledby="proof-label">
+  <h2 id="proof-label">What would I check in <em>your store?</em></h2>
+  <div><p>I’d start with the offer bringing people to your site. Can a shopper find the right product, understand the deal and get the price they expected at checkout?</p>
+  <a href="/for/supplement-brands/#sale-title">How we manage sales for supplement brands {% include "partials/arrow.njk" %}</a></div>
 </section>
-
-<section class="section rule-top" aria-labelledby="fit-title">
-  <div class="wrap">
-    <h2 id="fit-title">Who it is not for</h2>
-    <div class="fit" style="margin-top:48px">
-      <div class="fit-no">
-        <h3>Not for</h3>
-        <ul>
-          <li>Pre-launch ideas with nothing selling yet</li>
-          <li>Brands looking for the cheapest vendor</li>
-        </ul>
-      </div>
-      <div>
-        <h3>Built for</h3>
-        <ul>
-          <li>Founder-led DTC brands already selling online</li>
-          <li>Founders who want the truth about their numbers</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section rule-top surface" id="apply" aria-labelledby="apply-title">
+<section class="action-stage rule-top">
   <div class="wrap apply">
     <div class="apply-copy">
-      <h2 id="apply-title">Apply for your roadmap</h2>
-      <p>Five answers. Then {% if funnel.bookingUrl %}you pick a time for a 30-minute call{% else %}Kevin emails you to set a 30-minute call{% endif %}, and he walks you through your roadmap. Then you decide whether you want us to do the work or to do it yourself.</p>
-      {{ reviews(proof, ids=["google-brody-guy"]) }}
+      <h2>What happens <em>after the call?</em></h2>
+      <p>You keep the plan, including what to change first and how to check the result. You can take it straight to your team or agency.</p>
+      <div class="paid-step">
+        <h3>Want Freeland to do the work?</h3>
+        <p>We’ll agree on the first project, who owns it and how we’ll measure it. You’ll get a written scope and a custom quote before we start.</p>
+        <p>That might mean correcting a checkout offer, rebuilding a product page or managing the ads that bring shoppers there.</p>
+        <a class="text-link" data-cta="roadmap_scope" href="mailto:{{ site.email }}?subject=Project%20quote%20for%20my%20store&amp;body=Hi%20Kevin%2C%0D%0A%0D%0AI%20already%20have%20a%20project%20in%20mind.%20Can%20we%20discuss%20scope%20and%20a%20quote%3F%0D%0A%0D%0AMy%20store%20is%20...%0D%0AThe%20first%20change%20I%20want%20to%20make%20is%20...">Ask Kevin for a project quote {% include "partials/arrow.njk" %}</a>
+      </div>
+      {{ reviews(proof, ids=["google-brody-guy"], headingLevel=3) }}
     </div>
+    <div id="apply" class="application-panel" tabindex="-1">
+      <ol class="booking-steps" aria-label="Get your free Roadmap">
+        <li aria-current="step"><span>1</span> Your store</li>
+        <li><span>2</span> Choose a time</li>
+      </ol>
+      <h2 id="apply-title">Tell me about your store</h2>
+      <p class="intake-tip">Choose a rough sales range so I can suggest changes that fit the size of your store. No account access needed.</p>
     <form id="roadmap-form" class="form-grid" method="post" data-apply-form data-form-type="roadmap" data-endpoint="{{ funnel.applyEndpoint }}" data-booking-url="{{ funnel.bookingUrl }}" data-hcaptcha-sitekey="{{ funnel.hcaptchaSitekey or '' }}">
       <div class="field field-wide">
-        <label for="rm-store">Store address</label>
+        <label for="rm-store">Store website</label>
         <input id="rm-store" name="store_url" type="text" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" maxlength="300" placeholder="yourbrand.com" aria-describedby="rm-store-error" required>
         <p class="field-error" id="rm-store-error" data-error-for="store_url" aria-live="polite"></p>
       </div>
       <div class="field">
-        <label for="rm-revenue">Monthly online sales</label>
+        <label for="rm-revenue">Monthly sales (USD)</label>
         <select id="rm-revenue" name="revenue_band" aria-describedby="rm-revenue-error" required>
           <option value="">Choose a range</option>
           {%- for band in funnel.revenue_bands %}
@@ -186,21 +113,66 @@ schema:
         <label for="rm-contact-check">Leave blank</label>
         <input id="rm-contact-check" name="contact_check" type="text" tabindex="-1" autocomplete="off">
       </div>
+      {% if env.preview %}<p class="helper field-wide preview-note">Local preview. Use sample details only. Nothing is sent or booked.</p>{% endif %}
       <div id="hcaptcha-slot" class="field-wide"></div>
       <div class="form-actions">
-        <button type="submit" class="button button-primary" disabled>Send my application</button>
-        <p class="helper">Free. You keep the roadmap either way.</p>
+        <button type="submit" class="button button-primary" disabled>Continue to scheduling</button>
+        <p class="helper">Next, pick a time for your free call.</p>
       </div>
       <noscript><p class="noscript-note field-wide">This form needs JavaScript. Email <a href="mailto:{{ site.email }}">{{ site.email }}</a> instead and Kevin will reply.</p></noscript>
       <p class="helper field-wide">Form not working? <a href="mailto:{{ site.email }}">Email {{ site.email }}</a>.</p>
       <div class="form-status" data-form-status tabindex="-1" hidden></div>
     </form>
+    </div>
   </div>
 </section>
-
+<dialog id="plan" aria-labelledby="plan-title">
+  <button type="button" class="dismiss" aria-label="Close sample">✕</button>
+  <div class="paper">
+    <header><span class="paper-brand"><img src="/images/freeland.svg" width="36" height="36" alt=""><span>Freeland <small>Marketing and Entertainment</small></span></span><small>Sample Growth Roadmap</small></header>
+    <h2 id="plan-title">Is your store ready for a promotion?</h2>
+    <p class="verdict">Start by making sure a shopper can get the advertised deal from start to finish.</p>
+    <div class="plan-rows">
+      <div><h3>Before the sale</h3><p>List the eligible products, dates and exclusions. Compare the offer in the ad with the store banner and landing page. Make any restrictions clear before the shopper adds an item.</p></div>
+      <div><h3>At checkout</h3><p>Follow the ad on a phone. Compare the price shown for each purchase option with the price at checkout. Check that shipping and any recurring charges are clear.</p></div>
+      <div><h3>What to fix first</h3><p>If two prices disagree, confirm the correct offer. Update the page or discount rule and repeat the same checkout steps before increasing traffic.</p></div>
+      <div><h3>After the sale</h3><p>Check that the ads and store show the current offer again. With access to order data, compare paid orders per 100 visits and profit per order with a similar period.</p></div>
+    </div>
+    <p class="explain">This is a sample checklist. Your Roadmap will prioritize the changes that matter for your store.</p>
+    <div class="paper-actions">
+      <a class="button button-primary" href="#apply" data-cta="roadmap_sample_apply" id="own-plan">Get my free Growth Roadmap <span aria-hidden="true">↗</span></a>
+      <button type="button" class="save-plan">Print or save as PDF</button>
+    </div>
+  </div>
+</dialog>
+<dialog id="tour" aria-labelledby="tour-title">
+  <header><h2 id="tour-title">How I check a promotion</h2><button class="dismiss" type="button" aria-label="Close walkthrough">✕</button></header>
+  <video controls playsinline preload="none" width="1280" height="800" poster="/images/roadmap-cover.webp" aria-label="Checking an online promotion from the ad to checkout" aria-describedby="tour-description">
+    <source src="/images/roadmap-walkthrough.mp4" type="video/mp4">
+    <a href="/images/roadmap-walkthrough.mp4">Open the video</a>
+  </video>
+  <div class="tour-bottom">
+    <details id="tour-description"><summary>Read the walkthrough</summary>
+      <p>Before a sale starts, I check what a shopper will see. I look at the start and end times and which products qualify. Once the offer goes live, I open the ad and check that the same deal appears on the page.</p>
+      <p>I try checkout on a phone to see what the shopper would pay. When the sale ends, I check the ads and store again to make sure they show the current offer.</p>
+    </details>
+    <a class="button button-primary" href="#apply" data-cta="tour_roadmap">Get my Roadmap {% include "partials/arrow.njk" %}</a>
+  </div>
+</dialog>
 <section class="section rule-top" aria-labelledby="faq-title">
   <div class="wrap split">
     <h2 id="faq-title" class="split-head">Roadmap questions</h2>
-    <div>{% include "partials/faq.njk" %}<p><a href="/faq/">More questions and answers</a></p><p class="helper">Not ready to apply? <a href="/free-business-audit/" data-cta="roadmap_site_check">Run the instant site check</a>. It is an automated scan of your site, not Kevin's read.</p></div>
+    <div class="stack-v">
+      {% include "partials/faq.njk" %}
+      <p><a href="/faq/">More questions and answers</a></p>
+      {% include "partials/one-tip.njk" %}
+    </div>
   </div>
 </section>
+<div class="wrap roadmap-ai">
+  <details id="workflow-request" class="wf-home">
+    <summary data-cta="roadmap_open_workflow">Need help with a recurring task instead?</summary>
+    {% include "partials/workflow-form.njk" %}
+  </details>
+</div>
+<noscript><style>#plan:not([open]){display:block;position:static;margin:20px auto}#plan .dismiss,#plan .save-plan{display:none}</style></noscript>

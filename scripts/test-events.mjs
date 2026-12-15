@@ -435,3 +435,16 @@ test('initial reduced motion can enable all motion without a reload', () => {
   p.countObserver().callback([{ isIntersecting: true, target: p.count }]); assert.equal(p.frames.size, 1);
   p.change({ reduced: true }); assert.equal(p.frames.size, 0); assert.equal(p.count.textContent, '$17.94');
 });
+
+test('social first touch survives a workflow click without making a lead', () => {
+  const landing = page({pathname:'/links/',search:'?utm_source=instagram&utm_content=missed-calls'});
+  landing.handlers.click({target:{closest:()=>({getAttribute:()=>'links_workflow'})}});
+  const workflow = page({storage:landing.storage, pathname:'/services/ai-automation/', search:''});
+  workflow.handlers.click({target:{closest:()=>({getAttribute:()=>'workflow_email_top'})}});
+  const attr = workflow.FL.attribution();
+  assert.equal(attr.landing_path, '/links/');
+  assert.equal(attr.utm.content, 'missed-calls');
+  assert.equal(attr.last_cta_path, '/services/ai-automation/');
+  assert.equal(attr.last_cta_id, 'workflow_email_top');
+  assert.deepEqual(workflow.calls.map(event=>event.name), ['cta_click']);
+});

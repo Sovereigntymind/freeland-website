@@ -63,7 +63,10 @@
       toggle.textContent = open ? "Close" : "Menu"; header.classList.toggle("menu-open", open);
       if (open) { var first = menu.querySelector("a"); if (first) first.focus(); }
     }
-    if (toggle) {
+    if (toggle && menu) {
+      menu.addEventListener("click", function (event) {
+        if (event.target.closest("a")) setMenu(false);
+      });
       toggle.addEventListener("click", function () { setMenu(menu.hidden); });
       document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !menu.hidden) { setMenu(false); toggle.focus(); } });
       window.matchMedia("(min-width: 901px)").addEventListener("change", function (m) { if (m.matches) setMenu(false); });

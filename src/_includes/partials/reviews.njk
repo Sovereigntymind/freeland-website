@@ -3,7 +3,7 @@
    Unknown ids emit a diagnostic caught by test-proof; they never emit a quote. #}
 {# headingLevel: 2 for standalone, 3 under an h2; 0 lets the site shell resolve
    existing callers without changing writer-owned page files. #}
-{% macro reviews(proof, ids=[], tag="", limit=0, headingLevel=0) %}
+{% macro reviews(proof, ids=[], tag="", limit=0, headingLevel=0, mode="") %}
 {% set headingTag = "h3" if headingLevel == 3 else "h2" %}
 {% set selected = [] %}
 {% set entries = proof.reviews.concat(proof.letters) %}
@@ -26,10 +26,29 @@
 {% for source in ["Google review", "Letter"] %}
   {% set group = [] %}{% for entry in eligible %}{% if entry.source == source %}{% set group = (group.push(entry), group) %}{% endif %}{% endfor %}
   {% if group.length %}
-  <section class="stack-v" aria-label="{{ 'Selected Google reviews' if source == 'Google review' else 'Letters' }}">
-    <{{ headingTag }}{% if not headingLevel %} data-review-heading="auto"{% endif %}>{{ 'Selected Google reviews' if source == 'Google review' else 'Letters' }}</{{ headingTag }}>
+  {% set view = mode if source == "Google review" else "letters" %}
+  <section class="testimonials {{ view }}" data-view="{{ view }}" {% if view == "letters" %}id="letters" {% endif %}aria-label="{{ 'Selected Google reviews' if source == 'Google review' else 'Letters' }}">
+    <{{ headingTag }}{% if view == "spotlight" or view == "library" %} class="sr-only"{% endif %}{% if not headingLevel %} data-review-heading="auto"{% endif %}>{{ 'Selected Google reviews' if source == 'Google review' else 'Letters' }}</{{ headingTag }}>
+    {% if view == "spotlight" or view == "library" %}
+    <div class="review-controls" hidden>
+      <div class="review-options" role="group" aria-label="Choose a review topic"></div>
+      {% if view == "spotlight" %}
+      <div class="review-arrows">
+        <button type="button" aria-label="Previous review">{% include "partials/arrow.njk" %}</button>
+        <span aria-hidden="true"></span>
+        <button type="button" aria-label="Next review">{% include "partials/arrow.njk" %}</button>
+      </div>
+      {% endif %}
+    </div>
+    <span class="review-status sr-only" role="status"></span>
+    {% endif %}
     <div class="review-grid">{% for review in group %}{% include "partials/review.njk" %}{% endfor %}</div>
-    {% if source == "Google review" %}<p><a href="{{ proof.googleProfile.sourceUrl | escape }}">See all reviews on Google</a></p>{% endif %}
+    {% if source == "Google review" %}
+    <div class="review-foot">
+      {% if view == "library" %}<button class="button button-secondary" type="button" data-expand-reviews hidden>Show more reviews</button>{% endif %}
+      <a class="text-link" href="{{ proof.googleProfile.sourceUrl | escape }}" rel="noopener" target="_blank">See all reviews on Google</a>
+    </div>
+    {% endif %}
   </section>
   {% endif %}
 {% endfor %}

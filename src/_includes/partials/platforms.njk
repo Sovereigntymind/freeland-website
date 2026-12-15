@@ -1,0 +1,10 @@
+<div class="platform-band">
+  <div class="wrap platforms">
+    <p>Platforms we work with</p>
+    <ul>
+      {%- for platform in ["Shopify", "Meta", "Google Ads", "TikTok", "Microsoft"] %}
+      <li><img src="/images/platform-{{ platform | lower | replace(' ', '') }}.svg" width="30" height="30" alt="">{{ platform }}</li>
+      {%- endfor %}
+    </ul>
+  </div>
+</div>

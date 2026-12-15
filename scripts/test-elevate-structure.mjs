@@ -67,17 +67,34 @@ test('each optional service block works independently and missing FAQs emit no F
 
 test('Home and Results use proof data and display context without publishing private source paths', () => {
   assert.match(read('src/index.njk'), /include "partials\/track-record.njk"/);
-  assert.doesNotMatch(read('src/index.njk'), /data-count-to=|33%|2\.7x|10x/);
-  const data = structuredClone(proof); data.trackRecord[0].metric.value = 41;
+  assert.doesNotMatch(read('src/index.njk'), /data-count-to=|33%|2\.7x|10x|8 calls from ads/i);
+  const data = structuredClone(proof); data.trackRecord.find(i => i.id === 'ad-auto-workz').metric.value = 41;
   const html = env.render('partials/track-record.njk', { proof: data, trackRecordMode: 'metrics' });
   assert.match(html, /data-count-to="41"/);
   for (const page of ['_site/index.html', '_site/results/index.html']) {
-    const html = read(page), text = textContent(parseDocument(html));
-    assert.match(text, /logged job value divided by ad spend/i); assert.match(text, /customer-reported/i);
-    for (const item of proof.trackRecord.filter(i => page.includes('results') || i.metric)) {
-      const expectedContext = page.includes('results') ? item.contextLine : item.homeContextLine;
-      assert.ok(expectedContext && text.includes(expectedContext), expectedContext);
+    const html = read(page), results = page.includes('results');
+    const text = textContent(parseDocument(html)).replace(/\s+/g, ' ');
+    assert.doesNotMatch(text, /logged job value|2\.7[x×]|33%\s+lower cost per call|\$26\.75|\$17\.94/i);
+    const cards = nodes(html).filter(n => n.attribs['data-track-record-id'] !== undefined);
+    const expected = proof.trackRecord.filter(item => results || item.metric);
+    assert.deepEqual(cards.map(n => n.attribs['data-track-record-id']).sort(), expected.map(i => i.id).sort(), page);
+    for (const item of proof.trackRecord) {
       assert.ok(!html.includes(item.source));
+      if (!results && !item.metric) continue;
+      const card = cards.find(n => n.attribs['data-track-record-id'] === item.id);
+      const copy = textContent(card).replace(/\s+/g, ' ');
+      const expectedContext = results ? item.contextLine : item.homeContextLine;
+      assert.ok(expectedContext && copy.includes(expectedContext), expectedContext);
+      assert.ok(copy.includes(item.attribution), item.attribution);
+      if (results) {
+        assert.ok(copy.includes(item.claim), item.claim);
+      } else {
+        const counter = findAll(n => n.attribs?.['data-count-to'] !== undefined, card.children);
+        assert.equal(counter.length, 1, item.id);
+        assert.equal(counter[0].attribs['data-count-to'], String(item.metric.value));
+        assert.equal(textContent(counter[0]), String(item.metric.value) + item.metric.suffix);
+        assert.ok(copy.includes(item.metric.label), item.metric.label);
+      }
     }
   }
 });
@@ -172,9 +189,10 @@ test('supplement FAQ and Service schema match visible copy and About picture use
   assert.doesNotMatch(JSON.stringify(faq), /Amazon/);
   const picture = nodes(read('_site/about/index.html')).find(n => n.name === 'picture' && n.attribs.class === 'portrait');
   const sources = findAll(n => n.name === 'source', picture.children);
-  assert.deepEqual(sources.map(n => n.attribs.srcset), ['/images/kevin-headshot.avif','/images/kevin-headshot.webp']);
+  assert.deepEqual(sources.map(n => n.attribs.srcset), ['/images/kevin-profile.avif','/images/kevin-profile.webp']);
   const img = findAll(n => n.name === 'img', picture.children)[0];
-  assert.equal(img.attribs.width,'1000'); assert.equal(img.attribs.height,'813');
+  assert.equal(img.attribs.src, '/images/kevin-profile.jpg');
+  assert.equal(img.attribs.width,'1536'); assert.equal(img.attribs.height,'1536');
 });
 
 test('roadmap exits follow the form, booking has email fallback, and source annotations never render', () => {
@@ -244,7 +262,14 @@ test('Home context is short and sourced while Results retains every full context
     assert.ok(textContent(parseDocument(home)).includes(item.homeContextLine), item.id);
     assert.ok(textContent(parseDocument(results)).includes(item.contextLine), item.id);
     assert.ok(!textContent(parseDocument(home)).includes(item.contextLine), item.id);
-    assert.match(item.homeContextLine, /per Freeland's internal case record|per Joe Miller's signed letter/);
+    if (item.id === 'ad-auto-workz') {
+      assert.match(item.homeContextLine, /Google Ads recorded .*June 3 to 9, 2026/);
+    } else {
+      assert.equal(item.id, 'joe-tiki');
+      assert.match(item.homeContextLine, /Joe Miller wrote .*tenfold in a year/);
+      assert.match(item.homeContextLine, /no revenue or profit figures/);
+      assert.match(item.contextLine, /signed letter without specifying revenue or profit/);
+    }
   }
   assert.doesNotMatch(home, /measurement dates are not on file/);
   const sasha = proof.trackRecord.find(r => r.id === 'sasha-existing');
@@ -291,15 +316,15 @@ test('service closingHeading escapes copy and defaults unchanged', () => {
   assert.equal(findAll(n => n.name === 'em', heading.children).length, 0);
 });
 
-test('Home presents four current guide titles and exact reasons after Why Freeland and before reviews', () => {
+test('Home keeps four guide titles and reasons available after proof and before the closing invitation', () => {
   const all = nodes(read('_site/index.html'));
   const section = all.find(n => n.name === 'section' && n.attribs['aria-labelledby'] === 'guides-title');
   assert.ok(section);
   const inside = findAll(n => !!n.name, section.children);
-  assert.equal(textContent(inside.find(n => n.name === 'h2')), 'Guides founders read first');
-  assert.equal(textContent(inside.find(n => n.attribs.class === 'lede')), 'Four questions founders ask before they hire anyone.');
+  assert.equal(textContent(inside.find(n => n.name === 'h2')), 'Guides for business owners');
+  assert.equal(textContent(inside.find(n => n.attribs.class === 'lede')), 'Four questions worth asking before you hire someone.');
   const expected = [
-    ['why-hire-marketing-agency', 'Agency, in-house or do it yourself: how to choose.'],
+    ['why-hire-marketing-agency', 'Choosing between an agency, a hire and doing it yourself.'],
     ['how-to-run-facebook-ads', 'What a working Meta setup looks like before you spend more.'],
     ['email-marketing-small-business', 'The flows to build first after the first order.'],
     ['ai-automation-services-florida', 'What to ask before you hire anyone to automate your store.']
@@ -317,8 +342,160 @@ test('Home presents four current guide titles and exact reasons after Why Freela
   assert.equal(textContent(inside.filter(n => n.name === 'a').at(-1)), 'All guides');
   const main = all.find(n => n.name === 'main');
   const blocks = main.children.filter(n => !!n.name);
-  const why = blocks.find(n => findAll(c => c.name === 'h2' && textContent(c) === 'Why Freeland', n.children).length);
-  assert.equal(blocks[blocks.indexOf(why) + 1], section);
-  assert.ok(all.indexOf(section) < all.findIndex(n => n.attribs['data-review-id']));
+  const contact = blocks.find(n => n.attribs.id === 'work-with-me');
+  assert.equal(blocks[blocks.indexOf(section) + 1], contact);
+  assert.ok(all.indexOf(section) > all.findIndex(n => n.attribs['data-review-id']));
+  assert.ok(findAll(n => n.name === 'details', section.children).length);
   assert.match(read('src/css/site-codex.css'), /\.founder-guides a,\.all-guides\{[^}]*min-height:44px/);
+});
+
+test('personal brand checks and social profile send visitors to the matching offer', () => {
+  const home = nodes(read('_site/index.html'));
+  const links = nodes(read('_site/links/index.html'));
+  const workflow = nodes(read('_site/services/ai-automation/index.html'));
+  const store = nodes(read('_site/growth-roadmap/index.html'));
+  const routes = {store:'/growth-roadmap/', reports:'/how-it-works/#steps-title',
+    leads:'/services/ai-automation/#follow-up', repeat:'/services/ai-automation/#time-check'};
+  for (const [id, href] of Object.entries(routes)) {
+    const choice = home.find(n => n.name === 'details' && n.attribs.id === 'check-' + id);
+    assert.ok(choice, id);
+    assert.equal(findAll(n => n.name === 'a' && n.attribs['data-cta'] === 'diagnosis_' + id, choice.children)[0].attribs.href, href);
+  }
+  assert.equal(links.find(n=>n.attribs['data-cta']==='links_roadmap').attribs.href,routes.store);
+  assert.equal(links.find(n=>n.attribs['data-cta']==='links_workflow').attribs.href,routes.repeat);
+  const email = new URL(workflow.find(n=>n.attribs['data-cta']==='workflow_email_top').attribs.href);
+  assert.equal(email.protocol,'mailto:');
+  assert.equal(email.pathname, siteData.email);
+  assert.match(email.searchParams.get('body'),/task we repeat/);
+  assert.ok(!workflow.some(n=>n.attribs['data-apply-form'] !== undefined));
+  const application = store.find(n=>n.attribs['data-form-type']==='roadmap');
+  assert.equal(application.attribs['data-endpoint'], '/api/roadmap-apply');
+  assert.equal(new URL(application.attribs['data-booking-url']).hostname, 'bookings.cloud.microsoft');
+  assert.ok(application.attribs['data-hcaptcha-sitekey']);
+  assert.equal(findAll(n=>n.attribs.required !== undefined,application.children).length,5);
+});
+
+test('agency name is visible on every page, with portraits only on Home and About', () => {
+  assert.equal(siteData.name, 'Freeland Marketing and Entertainment');
+  assert.ok(siteData.defaultOgImage.endsWith('/images/freeland-share.jpg'));
+  for (const page of JSON.parse(read('_site/build-pages.json'))) {
+    const all = nodes(fs.readFileSync(path.resolve(site, page.outputPath), 'utf8'));
+    const wordmarks = all.filter(n => n.attribs.class === 'wordmark');
+    assert.equal(wordmarks.length, 2, page.url);
+    for (const mark of wordmarks) assert.equal(textContent(mark).trim().replace(/\s+/g, ' '), siteData.name, page.url);
+    const faces = all.filter(n => n.name === 'img' && n.attribs.src.includes('/images/kevin-'));
+    assert.equal(faces.length, ['/', '/about/'].includes(page.url) ? 1 : 0, page.url);
+  }
+});
+
+test('client story and review paths connect to sources and a direct inquiry', () => {
+  const home = read('_site/index.html'), results = read('_site/results/index.html');
+  assert.doesNotMatch(home, /form still failed|passed 199 checks/i);
+  assert.ok(home.indexOf('id="woodshop"') > 0 && home.indexOf('id="woodshop"') < home.indexOf('id="start"'));
+  assert.ok(home.includes('/results/#letter-joe-miller'));
+  for (const id of ['joe-miller', 'sasha-gooray', 'tokyo-japanese-steakhouse']) {
+    assert.ok(results.includes('href="#letter-' + id + '"'));
+    assert.ok(results.includes('id="letter-' + id + '"'));
+  }
+  for (const [html, mode] of [[home, 'spotlight'], [results, 'library']]) {
+    const all = nodes(html);
+    assert.ok(all.some(n => n.attribs['data-view'] === mode));
+    assert.ok(all.some(n => n.attribs.class?.includes('review-status') && n.attribs.role === 'status'));
+    assert.ok(all.some(n => n.name === 'script' && n.attribs.src?.startsWith('/js/reviews.js')));
+    assert.ok(all.some(n => n.attribs['data-cta'] === 'marketing_inquiry' && n.attribs.href.startsWith('mailto:' + siteData.email + '?subject=')));
+  }
+});
+
+test('Home gives each buyer a direct route and Roadmap visitors can switch before sharing details', () => {
+  const home = nodes(read('_site/index.html'));
+  const store = nodes(read('_site/growth-roadmap/index.html'));
+  const route = id => home.find(n=>n.attribs['data-cta']===id).attribs.href;
+  assert.equal(route('hero_roadmap'), '/growth-roadmap/');
+  assert.equal(route('hero_workflow'), '/services/ai-automation/#inquiry');
+  const other = store.find(n => n.attribs['data-cta'] === 'roadmap_workflow');
+  assert.equal(other.attribs.href, route('hero_workflow'));
+  assert.ok(store.indexOf(other) < store.findIndex(n => n.name === 'form'));
+  assert.ok(store.some(n=>n.attribs['aria-current']==='step' && textContent(n).includes('Your store')));
+  assert.ok(!store.some(n=>n.name==='a' && n.attribs.href.startsWith('https://bookings.')));
+  const ai = nodes(read('_site/services/ai-automation/index.html'));
+  assert.ok(ai.some(n=>n.attribs.id==='task-include' && n.attribs.checked===undefined));
+  assert.deepEqual(ai.filter(n=>n.attribs['data-intent']).map(n=>n.attribs['data-intent']),['advice','build']);
+});
+
+test('follow-up example is readable without guessing and the time links go to the calculator', () => {
+  const result = read('_site/services/ai-automation/index.html');
+  const sample = nodes(result).find(n => n.attribs.id==='follow-up');
+  assert.ok(sample && !('hidden' in sample.attribs));
+  assert.match(textContent(sample),/40 shirts/);
+  assert.match(textContent(sample),/Draft for your approval/);
+  assert.doesNotMatch(result + read('src/js/workflow.js'), /workflow_guess_|pick-count|call-example|Make a guess|data-answer/);
+  const draft = nodes(result).find(n=>n.attribs['data-cta']==='workflow_after_example');
+  const url = new URL(draft.attribs.href);
+  assert.equal(url.protocol,'mailto:');
+  assert.equal(url.pathname,siteData.email);
+  assert.match(url.searchParams.get('body'),/new inquiries/);
+  const home = nodes(read('_site/index.html'));
+  assert.equal(home.find(n=>n.attribs['data-cta']==='home_band_workflow').attribs.href, '/services/ai-automation/#time-check');
+  assert.ok(nodes(read('_site/how-it-works/index.html')).some(n=>n.attribs.id==='steps-title'));
+});
+
+test('Roadmap presents documented work, a printable plan, a playable guide and optional implementation', () => {
+  const page = read('_site/growth-roadmap/index.html');
+  const all = nodes(page);
+  const sample = all.find(n=>n.attribs.id==='example');
+  assert.match(textContent(sample), /Redd Remedies/);
+  assert.ok(all.indexOf(sample) < all.findIndex(n=>n.attribs.id==='rm-revenue'));
+  assert.doesNotMatch(page, /spare lid|bottle shop|voice-studio|MediaRecorder/i);
+  assert.match(textContent(parseDocument(page)), /custom quote/);
+  assert.ok(all.some(n=>n.attribs.id==='plan' && n.name==='dialog'));
+  assert.ok(all.some(n=>n.name==='video' && n.attribs.controls!==undefined && n.attribs.preload==='none'));
+  assert.ok(all.some(n=>n.name==='source' && n.attribs.src==='/images/roadmap-walkthrough.mp4'));
+  assert.ok(fs.statSync(path.join(site,'_site/images/roadmap-walkthrough.mp4')).size>50000);
+  assert.match(read('_site/_headers'), /media-src 'self'/);
+  assert.match(read('_site/_headers'), /microphone=\(\)/);
+});
+
+test('workflow request is separate from Roadmap intake and never includes an estimate by default', () => {
+  for(const file of ['index.html','growth-roadmap/index.html','services/ai-automation/index.html']){
+    const all = nodes(read('_site/'+file));
+    const forms = all.filter(n=>n.name==='form' && n.attribs.id==='workflow-form');
+    assert.equal(forms.length,1,file);
+    assert.equal(forms[0].attribs['data-apply-form'],undefined);
+    assert.equal(forms[0].attribs['data-endpoint'],'/api/workflow-inquiry');
+    assert.ok(forms[0].attribs['data-hcaptcha-sitekey']);
+    const fields=findAll(n=>!!n.name,forms[0].children);
+    for(const name of ['email','task','estimate','intent','contact_check'])
+      assert.equal(fields.filter(n=>n.attribs.name===name).length,1,name);
+    assert.ok(!fields.find(n=>n.attribs.name==='estimate').attribs.value);
+    assert.ok(fields.some(n=>n.name==='button' && n.attribs.type==='submit' && n.attribs.disabled!==undefined));
+    assert.ok(all.some(n=>n.name==='script' && n.attribs.src?.startsWith('/js/workflow-form.js')));
+  }
+  assert.match(read('_site/privacy/index.html'),/workflow-privacy/);
+});
+
+test('each guide has a single primary next step that fits its readers', () => {
+  const totals = {workflow:0, project:0, roadmap:0};
+  for (const slug of fs.readdirSync(path.join(site,'_site/blog'))) {
+    const file = '_site/blog/'+slug+'/index.html';
+    if (!fs.existsSync(path.join(site,file))) continue;
+    const main = nodes(read(file)).find(n=>n.name==='main');
+    const links = findAll(n=>n.name==='a' && n.attribs.class?.includes('button-primary'),main.children);
+    assert.equal(links.length,1,slug);
+    const link=links[0].attribs;
+    const id=link['data-cta'].split('_').at(-1);
+    assert.ok(Object.hasOwn(totals,id),slug);
+    totals[id]++;
+    if(id==='workflow') assert.equal(link.href,'/services/ai-automation/#inquiry',slug);
+    if(id==='roadmap') assert.equal(link.href,'/growth-roadmap/',slug);
+    if(id==='project') assert.ok(link.href.startsWith('mailto:'+siteData.email+'?'),slug);
+  }
+  assert.deepEqual(totals,{workflow:6,project:7,roadmap:8});
+  for (const slug of ['google-ads-checklist','lead-follow-up','meta-ads-playbook']) {
+    const main = nodes(read('_site/'+slug+'/index.html')).find(n=>n.name==='main');
+    assert.doesNotMatch(textContent(main),/\bcomment\b|\bDM\b/i);
+    assert.ok(!findAll(n=>n.name==='a' && n.attribs.href?.includes('instagram.com'),main.children).length,slug);
+    const downloads = findAll(n=>n.name==='a' && n.attribs.download!==undefined,main.children);
+    assert.equal(downloads.length,1,slug);
+    assert.ok(fs.existsSync(path.join(site,'_site',downloads[0].attribs.href)),slug);
+  }
 });

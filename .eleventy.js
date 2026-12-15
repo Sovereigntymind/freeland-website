@@ -115,7 +115,7 @@ module.exports = function(eleventyConfig) {
     }
 
     // --- Generate favicons from logo ---
-    const logoSrc = "./src/images/logo.webp";
+    const logoSrc = "./src/images/freeland.svg";
     if (fs.existsSync(logoSrc)) {
       const faviconSizes = [
         { size: 512, name: "android-chrome-512x512" },
@@ -127,15 +127,15 @@ module.exports = function(eleventyConfig) {
       for (const { size, name } of faviconSizes) {
         const padding = Math.round(size * 0.08);
         const logoSize = size - padding * 2;
-        const logoBuffer = await sharp(logoSrc)
-          .resize(logoSize, logoSize, { fit: "inside", background: { r: 255, g: 255, b: 255, alpha: 255 } })
+        const logoBuffer = await sharp(logoSrc, { density: 1152 })
+          .resize(logoSize, logoSize, { fit: "inside", background: { r: 8, g: 15, b: 27, alpha: 1 } })
           .png()
           .toBuffer();
         const meta = await sharp(logoBuffer).metadata();
         const left = Math.floor((size - meta.width) / 2);
         const top  = Math.floor((size - meta.height) / 2);
         await sharp({
-          create: { width: size, height: size, channels: 4, background: { r: 255, g: 255, b: 255, alpha: 255 } },
+          create: { width: size, height: size, channels: 4, background: { r: 8, g: 15, b: 27, alpha: 1 } },
         })
           .composite([{ input: logoBuffer, left, top }])
           .png()

@@ -16,14 +16,29 @@
 {% set content %}
 <div class="article-shell">
 {{ articleContent | safe }}
-<aside class="wrap narrow section-tight rule-top stack-v" aria-label="Your next step">
+<aside id="next-step" class="wrap narrow section-tight rule-top stack-v" aria-label="Your next step">
 
-{% if leadMagnet %}<div class="panel stack-v"><h2>Take the guide with you</h2><p><a class="button button-secondary" href="{{ leadMagnet.url }}">{{ leadMagnet.title }}</a></p></div>{% endif %}
-<h2>What should your brand work on next?</h2>
-<p class="lede">Start with a Growth Roadmap built around your store and the questions your numbers raise. You keep it whether or not you hire us.</p>
+{% if leadMagnet %}<p><a href="{{ leadMagnet.url }}" data-cta="article_{{ articleSlug }}_guide">{{ leadMagnet.title }}</a></p>{% endif %}
+{% set workflowGuide = articleSlug in ["ai-automation-services-florida", "what-is-ai-automation-and-how-it-transforms-small-business", "how-to-automate-lead-follow-up", "crm-automation-florida-small-business", "what-is-a-crm", "best-marketing-tools-for-businesses-2026"] %}
+{% set businessGuide = articleSlug in ["google-business-profile-setup-florida", "how-much-does-a-website-cost", "how-to-generate-leads-for-your-business", "how-to-get-more-google-reviews", "local-seo-guide-florida-small-business", "website-design-florida-small-business", "what-is-social-media-marketing"] %}
+{% if workflowGuide %}
+<h2>What work do you keep repeating?</h2>
+<p class="lede">Tell me about one job that keeps coming back to your team. I’ll help you decide what’s worth automating.</p>
+<p><a class="button button-primary" href="/services/ai-automation/#inquiry" data-cta="article_{{ articleSlug }}_workflow">Discuss a workflow with me</a></p>
+{% elif businessGuide %}
+<h2>Where do you want customers to go next?</h2>
+<p class="lede">Tell me what you want someone to do after they find your business and where they seem to get stuck.</p>
+<p><a class="button button-primary" href="mailto:{{ site.email }}?subject=Marketing%20project&amp;body=Hi%20Kevin%2C%0D%0A%0D%0AMy%20business%20is%20...%0D%0AI%20want%20customers%20to%20...%0D%0AThey%20seem%20to%20get%20stuck%20when%20..." data-cta="article_{{ articleSlug }}_project">Email Kevin about my project</a></p>
+{% else %}
+<h2>What would I fix first in your store?</h2>
+<p class="lede">I’ll review your public store and ads and walk you through my recommendations on a free 30-minute call. You keep the plan.</p>
 <p><a class="button button-primary" href="/growth-roadmap/" data-cta="article_{{ articleSlug }}_roadmap">Get your Growth Roadmap</a></p>
+{% endif %}
+{% if workflowGuide or (businessGuide and articleSlug != 'how-much-does-a-website-cost') %}
+<p>Running an online store? <a href="/growth-roadmap/" data-cta="article_{{ articleSlug }}_roadmap">Get your free Growth Roadmap</a></p>
+{% endif %}
 {% set related = false %}{% for c in proof.cases %}{% if c.published and (not proofSlug or c.slug == proofSlug) and not related %}{% set related = c %}{% endif %}{% endfor %}
-<p><a href="{{ '/results/' + related.slug + '/' if related else '/results/' }}">Related proof{% if related %}: {{ related.client }}{% endif %}</a> / <a href="/blog/">More insights</a></p>
+<p><a href="{{ '/results/' + related.slug + '/' if related else '/results/' }}">Client stories{% if related %} from {{ related.client }}{% endif %}</a> / <a href="/blog/">More insights</a></p>
 </aside>
 </div>
 {% endset %}

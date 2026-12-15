@@ -1,80 +1,80 @@
 {
   "home": [
     {
+      "q": "Do I need an online store?",
+      "a": "Only the free Growth Roadmap requires an online store. We also help businesses reach local customers and help teams automate everyday tasks like following up with leads."
+    },
+    {
+      "q": "Will you do the work, too?",
+      "a": "Yes. We can manage your ads and landing pages or design and build a workflow with your team. We decide what to tackle first and how we’ll check that it worked."
+    },
+    {
       "q": "What does it cost?",
-      "a": "The roadmap is free, and you keep it whether or not you hire us. Work after that is quoted for your brand, from what your numbers need."
+      "a": "The initial consultation is free. If you’d like us to take on the work, we’ll put together a custom quote for you to review before we start."
     },
     {
-      "q": "Is this just AI hype?",
-      "a": "No. A person reads your numbers and makes the calls. The system does the repeat work, like daily ad checks and switching banners when a sale starts, so routine work does not wait on a busy team."
-    },
-    {
-      "q": "We already have an agency. Is the roadmap still useful?",
-      "a": "Yes. The roadmap is a second opinion you keep. You can use it to check what your current team is doing."
-    },
-    {
-      "q": "Who is this for?",
-      "a": "Founder-led DTC brands that already sell online and want more revenue from the traffic and customers they have."
+      "q": "Who will I be talking to?",
+      "a": "You’ll speak directly with Kevin Freeland, founder of Freeland Marketing and Entertainment. Kevin reads your inquiry and works with you on the next step."
     }
   ],
   "roadmap": [
     {
-      "q": "What do I get in the Growth Roadmap?",
-      "a": "A plain-English read of your ads, store, offer, retention and tracking, with the leaks in order and where to start. Kevin starts from your public store and ads plus your five answers. A deeper read of your accounts needs view access, agreed on the call. He walks you through it on a 30-minute call, and you keep it."
+      "q": "What’s in the Roadmap?",
+      "a": "A prioritized list of what I’d fix and why. I start with your public store, visible ads and the answers you send. We’ll discuss any questions that need more data on our call."
     },
     {
-      "q": "What do you need from me?",
-      "a": "Your store address and five answers. If you want the deeper read, view-only access to your ad accounts and store reports, agreed on the call. Changes wait for your say-so."
+      "q": "Do you need my passwords?",
+      "a": "No. The first look uses public information. If we need to check your tracking, repeat orders or ad spend, we can agree on view-only access on the call."
     },
     {
-      "q": "Is there a catch?",
-      "a": "No. Kevin walks you through your roadmap on the 30-minute call, and you keep it whether or not you hire us. Then you decide whether you want us to do the work or to do it yourself. If you want us to, the work is scoped for your brand."
+      "q": "Can my current team use the plan?",
+      "a": "Yes. Share it with your team or agency. You keep the plan even if you decide to do the work yourself."
     },
     {
-      "q": "What does it cost to work together?",
-      "a": "Work after the roadmap is quoted for your brand, from what your numbers need. The roadmap itself is free. There are no packages to pick from."
+      "q": "What if I want help making the changes?",
+      "a": "We can discuss what to fix first and how to measure it. I’ll send a custom quote for any work you want me to take on."
     }
   ],
   "general": [
     {
-      "q": "What does it cost?",
-      "a": "The roadmap is free. Work after that is quoted for your brand, from what your numbers need. There are no packages to pick from, and you keep the roadmap whether or not you hire us."
+      "q": "Who do you work with?",
+      "a": "I manage marketing for brands that sell online. I also help business owners and agencies use AI to save time on work they do over and over."
     },
     {
-      "q": "Who is this for?",
-      "a": "Founder-led DTC brands that already sell online and want more revenue from the traffic and customers they have. It is not for pre-launch ideas or for brands looking for the cheapest vendor."
+      "q": "Where should I start if I run an online store?",
+      "a": "Apply for the free Growth Roadmap. Answer five questions and choose a time. I’ll review your public store and ads, then walk you through what I’d fix first on a 30-minute call. You keep the plan either way."
     },
     {
-      "q": "Is this just AI hype?",
-      "a": "No. A person reads your numbers and makes the calls. The system does the repeat work, like daily ad checks and switching banners when a sale starts, so routine work does not wait on a busy team."
+      "q": "What if I need help with a task my team keeps repeating?",
+      "a": "Email me one example. Tell me how often it comes up, what you have to fix and what a good result looks like. Use made-up details and leave out customer data. You can skip the store application."
     },
     {
-      "q": "We already have an agency. Is the roadmap still useful?",
-      "a": "Yes. The roadmap is a second opinion you keep. You can use it to check what your current team is doing."
+      "q": "How do you decide what to automate?",
+      "a": "We walk through the job together. For example, AI can flag an order that’s missing from a report. We test it against examples where we know the answer and decide which exceptions a person should review."
     },
     {
       "q": "What access do you need?",
-      "a": "Your store address and five answers to start. If you want the deeper read, view-only access to your ad accounts and store reports, agreed on the call. Changes wait for your say-so."
+      "a": "You can start without sharing logins. If you want me to compare ad reports with actual store sales, we’ll agree on view-only access first. Any account changes need your approval."
     },
     {
-      "q": "How fast do I see the roadmap?",
-      "a": "On your 30-minute call with Kevin. You apply with five answers and pick a time, and on the call he walks you through your roadmap. How soon depends on the time you choose. Then you decide whether we do the work or you do it yourself, and you keep the roadmap either way."
+      "q": "Can I take the roadmap back to my agency?",
+      "a": "Yes. Your team can use it as a second opinion and make the changes themselves. If you want my help, we’ll agree on which parts I’ll handle."
     },
     {
-      "q": "What happens after the roadmap?",
-      "a": "You decide. After Kevin walks you through your roadmap on the call, you choose whether you want us to do the work or to do it yourself. You keep the roadmap either way. If you want us to do it, the work is scoped for your brand: ads, landing pages, retention and automation, on one plan."
+      "q": "What does it cost?",
+      "a": "The Growth Roadmap is free. For paid work, we’ll discuss what you want done and I’ll put together a quote for your business."
     },
     {
       "q": "Do you require long-term contracts?",
-      "a": "Terms are set per brand when the work is scoped after the roadmap. You stay because the work is paying off."
+      "a": "The length of an agreement depends on the work. We’ll review the terms together before you commit."
     },
     {
-      "q": "Which platforms do you cover?",
-      "a": "Paid ads on Meta, Google, Bing and TikTok. Beyond ads: landing pages and checkout, offer and subscription setup, retention and email, creator and affiliate programs, tracking, and AI phone agents."
+      "q": "Which ad platforms do you work with?",
+      "a": "Meta, Google, Microsoft Advertising and TikTok. When we review performance, I compare what those platforms report with what your store actually sold."
     },
     {
       "q": "Where is Freeland based, and who will I work with?",
-      "a": "Freeland is remote and works with brands across the United States. You work with Kevin Freeland directly, not an account manager."
+      "a": "You work directly with me, Kevin Freeland. I work remotely with businesses across the United States."
     }
   ],
   "supplements": [
