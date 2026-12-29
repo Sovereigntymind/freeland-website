@@ -11,18 +11,17 @@ const manifest = JSON.parse(read('_site/build-pages.json'));
 const xml = read('_site/sitemap.xml');
 const urls = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1]);
 const excluded = [], included = [];
-assert.equal(manifest.length, 53); // 53 since the SEO intake confirmation page (noindex) was added
+assert.equal(manifest.length, 48); // 48 since the PDFs, site check and email page were retired 2026-12-29
 for (const page of manifest) {
   const html = fs.readFileSync(path.resolve(site, page.outputPath), 'utf8');
   const noindex = findAll(n => n.name === 'meta' && n.attribs.name === 'robots' && /noindex/.test(n.attribs.content), parseDocument(html).children).length > 0;
   (noindex ? excluded : included).push(page.url);
   assert.equal(urls.includes('https://freelandme.com' + page.url), !noindex, page.url);
 }
-assert.equal(urls.length, 41);
-assert.equal(new Set(urls).size, 41);
-assert.equal(excluded.length, 12);
+assert.equal(urls.length, 40);
+assert.equal(new Set(urls).size, 40);
+assert.equal(excluded.length, 8);
 assert.deepEqual([...urls].sort(), included.map(url => 'https://freelandme.com' + url).sort());
-for (const slug of ['google-ads-checklist', 'lead-follow-up', 'meta-ads-playbook']) assert.ok(excluded.includes('/' + slug + '/'));
 assert.match(read('_site/robots.txt'), /^Allow: \/$/m);
 assert.doesNotMatch(read('_site/robots.txt'), /^Disallow: \/$/m);
 assert.doesNotMatch(read('_site/_headers'), /X-Robots-Tag: noindex/);

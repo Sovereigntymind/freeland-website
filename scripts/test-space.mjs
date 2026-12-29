@@ -18,8 +18,8 @@ const pages = JSON.parse(read('_site/build-pages.json')).map(p => ({ url: p.url,
 const graph = p => JSON.parse(textContent(p.all.find(n => n.name === 'script' && n.attribs.type === 'application/ld+json')))['@graph'];
 const page = url => pages.find(p => p.url === url);
 
-test('all fifty pages use the new look and no button leads nowhere', () => {
-  assert.equal(pages.length, 50);
+test('all forty-six pages use the new look and no button leads nowhere', () => {
+  assert.equal(pages.length, 46);
   for (const p of pages) {
     const links = p.all.filter(n => n.name === 'a');
     assert.ok(!links.some(n => !n.attribs.href || n.attribs.href === '#' || /\.html(?:#|$)/.test(n.attribs.href)), p.url);
@@ -64,7 +64,7 @@ test('search data: identity, breadcrumbs, canonical and article credits', () => 
 });
 test('questions shown on service pages are the questions given to search engines', () => {
   const services = pages.filter(p => /^\/services\/./.test(p.url));
-  assert.equal(services.length, 8);
+  assert.equal(services.length, 7);
   for (const p of services) {
     const shown = p.all.filter(n => n.name === 'summary').map(n => textContent(n).trim());
     for (const q of graph(p).find(n => n['@type'] === 'FAQPage').mainEntity) assert.ok(shown.includes(q.name), p.url + ' ' + q.name);
@@ -77,7 +77,7 @@ test('every social profile is one click from every page', () => {
 });
 test('private pages stay out of search and the sitemap', () => {
   const map = read('_site/sitemap.xml');
-  for (const url of ['/book/', '/links/', '/thank-you.html', '/lead-follow-up/', '/google-ads-checklist/', '/meta-ads-playbook/']) {
+  for (const url of ['/book/', '/links/', '/thank-you.html']) {
     assert.ok(page(url).all.some(n => n.attribs.name === 'robots' && /noindex/.test(n.attribs.content)), url);
     assert.ok(!map.includes(`<loc>${data.url}${url}</loc>`), url);
   }
@@ -87,6 +87,10 @@ test('old addresses forward to the guide', () => {
   const toml = read('netlify.toml');
   for (const from of ['/growth-roadmap/', '/growth-roadmap', '/free-audit/', '/seo-audit/'])
     assert.match(toml, new RegExp(`from = "${from}"\\s+to = "/guide/"`));
+  for (const from of ['/free-business-audit/', '/google-ads-checklist/', '/meta-ads-playbook/', '/lead-follow-up/', '/downloads/meta-ads-playbook.pdf', '/downloads/google-ads-starter-checklist.pdf', '/downloads/lead-follow-up-sequence.pdf'])
+    assert.match(toml, new RegExp(`from = "${from}"\\s+to = "/guide/"`));
+  assert.match(toml, /from = "\/services\/email-marketing-automation\/"\s+to = "\/services\/"/);
+  for (const p of JSON.parse(read('_site/build-pages.json'))) assert.doesNotMatch(fs.readFileSync(path.resolve(site, p.outputPath), 'utf8'), /(?:free-business-audit|google-ads-checklist|meta-ads-playbook|email-marketing-automation|"\/lead-follow-up|\/downloads\/)/, p.url);
 });
 test('the quote check refuses altered words, cut words and changed names', () => {
   const proof = JSON.parse(read('src/_data/proof.json'));

@@ -55,8 +55,7 @@ test('each event allows only its declared keys, never arbitrary fields or object
 // Form deadlines and motion lifecycle share this existing browser-behavior suite.
 import { clock, deferred, element, flush } from './browser-fixtures.mjs';
 const applyCode = fs.readFileSync(new URL('../src/js/apply.js', import.meta.url), 'utf8');
-const auditCode = fs.readFileSync(new URL('../src/free-business-audit/index.njk', import.meta.url), 'utf8').match(/<script>([\s\S]*?)<\/script>/)[1];
-function formPage({ formType = 'roadmap', audit = false, proof = { prepare: async () => 'fixture-proof', reset() {} }, fetcher = async () => ({ status: 200, json: async () => ({ accepted: true, emailQueued: true }) }), abort = true, storage = new Map(), fast = false, initFails = false, booking = '', attr = {}, now = 100000 } = {}) {
+function formPage({ formType = 'roadmap', proof = { prepare: async () => 'fixture-proof', reset() {} }, fetcher = async () => ({ status: 200, json: async () => ({ accepted: true, emailQueued: true }) }), abort = true, storage = new Map(), fast = false, initFails = false, booking = '', attr = {}, now = 100000 } = {}) {
   let booted = false;
   const time = clock(), form = element(), button = element('Send'), status = element();
   const calls = [], events = [], scripts = [];
@@ -69,7 +68,7 @@ function formPage({ formType = 'roadmap', audit = false, proof = { prepare: asyn
   const window = { FL: { attribution: () => attr, formEvent: (name, data) => events.push({ name, data }), track: (name, data) => events.push({ name, data }) }, crypto: { randomUUID: () => { if (initFails) throw Error('Crypto unavailable'); return 'application-id'; } }, location: {}, flFormProof: () => proof };
   if (abort) window.AbortController = AbortController;
   const document = { readyState: 'complete', addEventListener() {}, createElement: () => element(), head: { appendChild: s => scripts.push(s) }, querySelectorAll: () => [form], getElementById: id => ({ 'gbp-audit-form': form, 'gbp-submit-btn': button, 'gbp-audit-error': status })[id] };
-  vm.runInNewContext(audit ? auditCode : applyCode, { window, document, crypto: window.crypto, sessionStorage: { getItem: k => storage.get(k), setItem: (k,v) => storage.set(k,v), removeItem: k => storage.delete(k) }, Date: class extends Date { static now() { return now + time.now() + (booted && !fast ? 3000 : 0); } }, URL, location: { pathname: '/growth-roadmap/' }, AbortController, setTimeout: time.setTimeout, clearTimeout: time.clearTimeout, fetch: (...args) => { calls.push(args); return fetcher(...args); } });
+  vm.runInNewContext(applyCode, { window, document, crypto: window.crypto, sessionStorage: { getItem: k => storage.get(k), setItem: (k,v) => storage.set(k,v), removeItem: k => storage.delete(k) }, Date: class extends Date { static now() { return now + time.now() + (booted && !fast ? 3000 : 0); } }, URL, location: { pathname: '/growth-roadmap/' }, AbortController, setTimeout: time.setTimeout, clearTimeout: time.clearTimeout, fetch: (...args) => { calls.push(args); return fetcher(...args); } });
   booted = true;
   return { errors, storage, time, form, button, status, calls, events, scripts, window, submit: async () => { form.handlers.submit({ preventDefault() {} }); await flush(); } };
 }
@@ -380,20 +379,19 @@ test('a rejected proof is refreshed, reusing the ID without repeating a successf
   assert.equal(first.form_proof, 'proof-0'); assert.equal(second.form_proof, 'proof-1');
   assert.equal(p.events.filter(e => e.name === 'generate_lead').length, 1);
 });
-for (const audit of [false, true]) for (const stage of ['headers', 'body']) for (const abort of [true, false]) {
-  test(`${audit ? 'site check' : 'application'} bounds stalled ${stage}, abort support ${abort}, and ignores late success`, async () => {
+for (const stage of ['headers', 'body']) for (const abort of [true, false]) {
+  test(`application bounds stalled ${stage}, abort support ${abort}, and ignores late success`, async () => {
     const hung = deferred(); let attempt = 0;
     const success = { accepted: true, emailQueued: true };
-    const p = formPage({ audit, abort, fetcher: async () => {
+    const p = formPage({ abort, fetcher: async () => {
       attempt++;
       if (attempt > 1) return { status: 200, json: async () => success };
       return stage === 'headers' ? hung.promise : { status: 200, json: () => hung.promise };
     } });
-    await p.submit(); await p.time.advance((audit ? 35000 : 30000) - 1); assert.equal(p.button.disabled, true);
+    await p.submit(); await p.time.advance(30000 - 1); assert.equal(p.button.disabled, true);
     await p.time.advance(1); retryAvailable(p);
     if (abort) assert.equal(p.calls[0][1].signal.aborted, true);
-    if (audit) assert.match(p.status.textContent, /could not confirm whether the report was emailed/);
-    else assert.match(p.status.textContent, /It may have been received/);
+    assert.match(p.status.textContent, /It may have been received/);
     hung.resolve(stage === 'headers' ? { status: 200, json: async () => success } : success); await flush();
     assert.equal(p.form.replacement, undefined); assert.equal(p.window.location.href, undefined);
     assert.equal(p.events.filter(e => ['generate_lead', 'site_check_submit'].includes(e.name)).length, 0);
@@ -403,8 +401,8 @@ for (const audit of [false, true]) for (const stage of ['headers', 'body']) for 
     assert.equal(p.time.timers.size, 0);
   });
 }
-for (const audit of [false, true]) test(`${audit ? 'site check' : 'application'} clears deadline after normal success and does not show a late error`, async () => {
-  const p = formPage({ audit }); await p.submit(); await p.time.advance(40000);
+test('application clears deadline after normal success and does not show a late error', async () => {
+  const p = formPage(); await p.submit(); await p.time.advance(40000);
   assert.equal(p.events.filter(e => e.name === 'form_error').length, 0);
   assert.equal(p.time.timers.size, 0);
 });

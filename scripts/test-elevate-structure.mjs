@@ -17,7 +17,7 @@ const graph = html => JSON.parse(textContent(nodes(html).find(n => n.name === 's
 const normalize = html => html.replace(/\s+/g, ' ').replace(/> </g, '><').trim();
 const base = { site: siteData, proof, env: {}, buildDate: { iso: '2026-11-19', year: 2026 }, page: { url: '/services/fixture/' }, serviceName: 'Fixture service', serviceSlug: 'fixture', title: 'Fixture', description: 'Fixture description', lead: 'Fixture lead', content: '', steps: [], faqs: [] };
 
-test('all eight existing service bodies render exactly as before optional blocks', () => {
+test('all seven existing service bodies render exactly as before optional blocks', () => {
   const original = read('scripts/fixtures/service-before-elevate.njk');
   let count = 0;
   for (const dir of fs.readdirSync(path.join(site, 'src/services'))) {
@@ -29,7 +29,7 @@ test('all eight existing service bodies render exactly as before optional blocks
     const main = html => normalize(getOuterHTML(nodes(html).find(n => n.name === 'main')));
     assert.equal(main(current), main(before), dir); count++;
   }
-  assert.equal(count, 8);
+  assert.equal(count, 7);
 });
 
 test('service blocks follow the contract, preserve FAQ parity, and keep CTA destination', () => {

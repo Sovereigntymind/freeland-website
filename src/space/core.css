@@ -428,6 +428,7 @@ h1,h2{color:#f7f9fd}
 @media (min-width:1101px){.arts{grid-template-columns:repeat(6,1fr)}.arts li:not(.gh){grid-column:span 2}.arts .g2,.arts .g4{grid-column:span 3}.lib.pick .arts li{grid-column:span 3}.lib.pick .g3{grid-column:span 2}}
 .live .read h2,.live .read h3,.live .read .lead{opacity:1!important;animation:none!important}
 @media (min-width:1101px){.arts li.g2,.arts li.g4{grid-column:span 3}.lib.pick .arts li.g2,.lib.pick .arts li.g4{grid-column:span 3}.arts li.g3{grid-column:span 2}}
+@media (min-width:600px) and (max-width:1100px){.svcs .arts li:last-child:nth-child(odd){grid-column:1/-1}}
 
 /* ---------- the rest of the site ---------- */
 .flinks{flex-basis:100%;display:flex;flex-wrap:wrap;gap:4px 30px;margin-bottom:6px}.flinks a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;color:#dfe8f6;font-size:16px}.flinks a:hover{color:#fff;text-decoration:underline;text-decoration-color:#ffd27a;text-underline-offset:5px}

@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { parseDocument } from 'htmlparser2';
 import { findAll, textContent } from 'domutils';
 import { canRender } from './proof-checks.mjs';
-import { hasPrice, hasVisiblePrice, isBlocking, readPdfFiles, requiredPdfs, hasUnsourcedClaim, hasPageClaim } from './site-content-checks.mjs';
+import { hasPrice, hasVisiblePrice, isBlocking, readPdfFiles, hasUnsourcedClaim, hasPageClaim } from './site-content-checks.mjs';
 const site = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 test('price gate catches digit and spelled-out money, including split markup and entities', () => {
@@ -40,12 +40,13 @@ function pdf(text) {
   parts.push(Buffer.from(`xref\n0 6\n0000000000 65535 f \n${offsets.slice(1).map(n => String(n).padStart(10, '0') + ' 00000 n \n').join('')}trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF\n`));
   return Buffer.concat(parts);
 }
+const required = ['one.pdf', 'two.pdf', 'three.pdf'];
 function pdfFixture(t) {
   const dir = fs.mkdtempSync(path.join(site, '_test-pdfs-'));
   t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
   for (const directory of ['src/downloads', '_site/downloads']) {
     fs.mkdirSync(path.join(dir, directory), { recursive: true });
-    for (const name of requiredPdfs) fs.writeFileSync(path.join(dir, directory, name), pdf('A useful marketing guide.'));
+    for (const name of required) fs.writeFileSync(path.join(dir, directory, name), pdf('A useful marketing guide.'));
   }
   return dir;
 }
@@ -63,13 +64,13 @@ test('final PDF gate reads both directories and every PDF, without precursor HTM
 });
 test('missing, corrupt, empty and textless required PDFs block, including zero files', t => {
   const dir = pdfFixture(t);
-  fs.unlinkSync(path.join(dir, 'src/downloads', requiredPdfs[0]));
-  fs.writeFileSync(path.join(dir, '_site/downloads', requiredPdfs[0]), 'not a pdf');
-  fs.writeFileSync(path.join(dir, '_site/downloads', requiredPdfs[1]), '');
-  fs.writeFileSync(path.join(dir, '_site/downloads', requiredPdfs[2]), pdf(''));
-  assert.equal(readPdfFiles(dir).failures.filter(f => f.check === 'pdf-required').length, 4);
-  assert.equal(readPdfFiles(path.join(dir, 'missing')).failures.length, 6);
-  assert.ok(readPdfFiles(dir, { extract() { throw Error('missing Python/pypdf'); } }).failures.length >= 6);
+  fs.unlinkSync(path.join(dir, 'src/downloads', required[0]));
+  fs.writeFileSync(path.join(dir, '_site/downloads', required[0]), 'not a pdf');
+  fs.writeFileSync(path.join(dir, '_site/downloads', required[1]), '');
+  fs.writeFileSync(path.join(dir, '_site/downloads', required[2]), pdf(''));
+  assert.equal(readPdfFiles(dir, { required }).failures.filter(f => f.check === 'pdf-required').length, 4);
+  assert.equal(readPdfFiles(path.join(dir, 'missing'), { required }).failures.length, 6);
+  assert.ok(readPdfFiles(dir, { required, extract() { throw Error('missing Python/pypdf'); } }).failures.length >= 6);
 });
 test('unsourced claims block PDF text and pages including split markup, metadata and proof', () => {
   for (const claim of ['62%', '9x more likely', '80% of sales', '9x\nmore likely']) assert.ok(hasUnsourcedClaim(claim), claim);
@@ -148,7 +149,7 @@ test('cost article keeps its URL and Article schema, covers scope, and ends with
   const links = findAll(n => n.name === 'a', parseDocument(body).children);
   assert.ok(links.some(n => n.attribs.href === '/guide/')); assert.ok(!links.some(n => n.attribs.href === '/growth-roadmap/'));
 });
-test('article, service, results and download templates have no kicker or eyebrow labels', () => {
-  const files = ['_includes/layouts/article.njk', '_includes/layouts/service.njk', 'results/index.njk', 'results/case.njk', 'google-ads-checklist/index.njk', 'lead-follow-up/index.njk', 'meta-ads-playbook/index.njk'];
+test('article, service and results templates have no kicker or eyebrow labels', () => {
+  const files = ['_includes/layouts/article.njk', '_includes/layouts/service.njk', 'results/index.njk', 'results/case.njk'];
   for (const file of files) assert.doesNotMatch(fs.readFileSync(path.join(site, 'src', file), 'utf8'), /class=["'][^"']*\b(?:eyebrow|kicker)\b/, file);
 });

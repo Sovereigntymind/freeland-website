@@ -159,13 +159,13 @@
 
 [[redirects]]
   from = "/services/lead-nurturing/"
-  to = "/services/email-marketing-automation/"
+  to = "/services/"
   status = 301
   force = true
 
 [[redirects]]
   from = "/services/lead-nurturing"
-  to = "/services/email-marketing-automation/"
+  to = "/services/"
   status = 301
   force = true
 
@@ -253,10 +253,96 @@
   status = 301
   force = true
 
+# 12/29 (Kevin: "retire"): three old PDFs and their pages, the site check, the email marketing page
+[[redirects]]
+  from = "/free-business-audit/"
+  to = "/guide/"
+  status = 301
+  force = true
+
 [[redirects]]
   from = "/free-business-audit"
-  to = "/free-business-audit/"
+  to = "/guide/"
   status = 301
+  force = true
+
+[[redirects]]
+  from = "/free-business-audit/thank-you/"
+  to = "/guide/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/free-business-audit/thank-you"
+  to = "/guide/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/google-ads-checklist/"
+  to = "/guide/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/google-ads-checklist"
+  to = "/guide/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/meta-ads-playbook/"
+  to = "/guide/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/meta-ads-playbook"
+  to = "/guide/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/lead-follow-up/"
+  to = "/guide/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/lead-follow-up"
+  to = "/guide/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/downloads/google-ads-starter-checklist.pdf"
+  to = "/guide/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/downloads/meta-ads-playbook.pdf"
+  to = "/guide/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/downloads/lead-follow-up-sequence.pdf"
+  to = "/guide/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/email-marketing-automation/"
+  to = "/services/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/email-marketing-automation"
+  to = "/services/"
+  status = 301
+  force = true
 
 # Fallback 404 (must stay last)
 [[redirects]]

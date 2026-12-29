@@ -25,7 +25,8 @@ export const hasPageClaim = html => {
 };
 export const isBlocking = (failure, mode) => mode !== 'codex-only' || failure.owner === 'codex' || ['stale-output', 'pdf-price', 'pdf-required', 'unsourced-claim'].includes(failure.check);
 
-export const requiredPdfs = ['google-ads-starter-checklist.pdf', 'lead-follow-up-sequence.pdf', 'meta-ads-playbook.pdf'];
+// The three old PDFs were retired 2026-12-29 (Kevin). Any PDF added later is still read and checked.
+export const requiredPdfs = [];
 const extractor = fileURLToPath(new URL('./extract-pdf-text.py', import.meta.url));
 function extractPdfText(files) {
   // File-backed stdio also works in Windows sandboxes that restrict child pipes.
@@ -43,9 +44,9 @@ function extractPdfText(files) {
     fs.rmdirSync(temp);
   }
 }
-export function readPdfFiles(site, { extract = extractPdfText } = {}) {
+export function readPdfFiles(site, { extract = extractPdfText, required = requiredPdfs } = {}) {
   const directories = ['src/downloads', '_site/downloads'];
-  const names = new Set(requiredPdfs), failures = [], sources = [];
+  const names = new Set(required), failures = [], sources = [];
   for (const dir of directories) {
     try { for (const name of fs.readdirSync(path.join(site, dir))) if (/\.pdf$/i.test(name)) names.add(name); }
     catch { /* Missing directories produce required-file failures below. */ }

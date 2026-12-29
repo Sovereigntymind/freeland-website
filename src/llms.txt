@@ -16,7 +16,6 @@
 - [Google Ads](https://freelandme.com/services/google-ads-management/) | Search, Shopping and product feeds for online brands.
 - [Landing pages and checkout](https://freelandme.com/services/website-design/) | Match the offer a buyer sees in an ad with the page and cart.
 - [AI consulting and automation](https://freelandme.com/services/ai-automation/) | Review recurring work, build custom workflows and test results against known examples.
-- [Customer retention](https://freelandme.com/services/email-marketing-automation/) | Review follow-up after a purchase and measure repeat orders.
 - [Creator and affiliate programs](https://freelandme.com/services/influencer-affiliate/) | Track creator links and codes to sales.
 - [Search visibility](https://freelandme.com/services/seo/) | Technical improvements, structured data and product pages.
 - [Organic social](https://freelandme.com/services/social-media-management/) | Planning, approval and measurement.

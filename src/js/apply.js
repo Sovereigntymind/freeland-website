@@ -188,9 +188,9 @@
         panel.appendChild(el("p", { text: "Kevin reviews every partner application and replies by email." }));
       } else if (genuine && body.eligible === false) {
         panel.appendChild(el("h3", { text: "Application received." }));
-        panel.appendChild(el("p", { text: "Right now the playbooks and the instant site check are the best place to start. Kevin replies by email if there is a fit." }));
+        panel.appendChild(el("p", { text: "Right now the free guide is the best place to start. Kevin replies by email if there is a fit." }));
         var list = el("ul", {});
-        [["/free-business-audit/", "Run the instant site check"], ["/meta-ads-playbook/", "Read the Meta ads playbook"], ["/google-ads-checklist/", "Get the Google Ads checklist"], ["/lead-follow-up/", "Read the lead follow-up guide"]].forEach(function (r) {
+        [["/guide/", "Get the free guide"]].forEach(function (r) {
           list.appendChild(el("li", {}, [el("a", { href: r[0], text: r[1] })]));
         });
         panel.appendChild(list);
