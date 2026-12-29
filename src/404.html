@@ -1,22 +1,16 @@
 ---
-layout: layouts/site.njk
-templateEngineOverride: njk
-permalink: /404.html
-title: "Page Not Found | Freeland"
-description: "This page does not exist. Start with the Growth Roadmap, the insights, or the homepage."
-noindex: true
-schema: []
+{
+ "layout": "layouts/space.njk",
+ "permalink": "/404.html",
+ "title": "Page Not Found | Freeland",
+ "description": "This page does not exist. Start with the free guide, the insights, or the homepage.",
+ "bodyAttrs": "data-at=\"core\" class=\"inner pg-plain\"",
+ "mainAttrs": "data-spans='{}'",
+ "art": "ring",
+ "navCurrent": "",
+ "noindex": true,
+ "schema": [],
+ "templateEngineOverride": "njk"
+}
 ---
-<section class="page-top section" aria-labelledby="nf-title">
-  <div class="wrap split">
-    <div class="page-head">
-      <h1 id="nf-title">This page is not here.</h1>
-      <p class="lede">It may have moved when the site was rebuilt, or the address has a typo. These three will get you where you were going.</p>
-    </div>
-    <ul class="link-list">
-      <li><a href="/growth-roadmap/" data-cta="404_roadmap">Get your Growth Roadmap <span>The free read of your numbers</span></a></li>
-      <li><a href="/blog/" data-cta="404_insights">Insights <span>Articles and playbooks</span></a></li>
-      <li><a href="/" data-cta="404_home">Home <span>Start from the top</span></a></li>
-    </ul>
-  </div>
-</section>
+{% raw %}<section class="hero shero onescreen" data-cfg="slop" data-place="ring" data-ms=".5" aria-labelledby="t1"><div class="wrap"><i class="seat" aria-hidden="true"></i><div class="say"><h1 id="t1" class="h1s"><span>This page</span> <span><em class="lit">is not here.</em></span></h1><p>It may have moved when the site was rebuilt, or the address has a typo. These will get you where you were going.</p><div class="acts"><a class="btn btn-gold" href="/guide/" data-cta="404_get_the_free_guide"><span>Get the free guide</span><svg class="ar" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 10h12.2M10.6 4.8 15.8 10l-5.2 5.2" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="link" href="/" data-cta="404_home"><span>Home</span><svg class="ar" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 10h12.2M10.6 4.8 15.8 10l-5.2 5.2" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="link" href="/blog/" data-cta="404_insights"><span>Insights</span><svg class="ar" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 10h12.2M10.6 4.8 15.8 10l-5.2 5.2" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div></div></section>{% endraw %}

@@ -41,6 +41,13 @@ module.exports = function(eleventyConfig) {
   eleventyConfig.addPassthroughCopy("src/downloads");
   eleventyConfig.addPassthroughCopy("src/css");
   eleventyConfig.addPassthroughCopy("src/js");
+  eleventyConfig.addPassthroughCopy("src/space");
+  // Changes whenever the look or a page script changes, so browsers never mix old and new files.
+  eleventyConfig.addGlobalData("spaceVersion", () => {
+    const hash = require("node:crypto").createHash("sha256");
+    for (const file of ["space/core.css", "space/site.js", "js/events.js", "js/ga.js", "js/ask.js", "js/apply.js", "js/form-proof.js"]) hash.update(fs.readFileSync(path.join(__dirname, "src", file)));
+    return hash.digest("hex").slice(0, 10);
+  });
   eleventyConfig.addPassthroughCopy({ "src/llms.txt": "llms.txt" });
 
   // After build: generate WebP images + minify CSS

@@ -3,9 +3,10 @@
 > Founder Kevin Freeland helps business owners use AI to grow sales and save time. He manages marketing for online brands and offers AI consulting and custom builds for owners and agencies. Clients work directly with Kevin.
 
 ## Start here
-- [Free Growth Roadmap for online stores](https://freelandme.com/growth-roadmap/) | Answer five questions and pick a time. Kevin reviews the public store and ads and walks the owner through his recommendations on a 30-minute call. The owner keeps the plan. A deeper account review requires agreed view-only access.
-- [AI workflow inquiries](https://freelandme.com/services/ai-automation/#inquiry) | Describe one recurring task, how often it comes up and what the team has to correct. Use a made-up example without private data. This conversation is separate from the store application.
-- [Agency partnerships](https://freelandme.com/partners/) | For agencies seeking a delivery partner for client work. Agencies improving their own internal processes can use the AI workflow inquiry.
+- [Free guide: The AI Marketing Department](https://freelandme.com/guide/) | How AI does six marketing jobs and what a person approves in each one. Kevin is finishing it and emails a copy to people who ask.
+- [See if we’re a fit](https://freelandme.com/fit/) | Tell Kevin what you want help with. If Freeland can help, you pick a time to talk. A deeper account review requires agreed view-only access.
+- [AI workflows](https://freelandme.com/services/ai-automation/) | Estimate the time one recurring task takes and see an example of handling a new lead.
+- [Agency partnerships](https://freelandme.com/partners/) | For agencies seeking a delivery partner for client work. Agencies improving their own internal processes can use the fit form.
 - [How we work](https://freelandme.com/how-it-works/) | An example of tracing an order from checkout to a sales report.
 - [Results](https://freelandme.com/results/) | Past projects, reviews and client letters with sources.
 - [Fact sheet for AI assistants](https://freelandme.com/llm-info/)
@@ -30,7 +31,7 @@
 - Freeland Marketing and Entertainment, LLC works remotely with U.S. businesses.
 - Kevin provides a custom quote for paid work after discussing the scope.
 - Contact Kevin Freeland at kevin@freelandme.com.
-- Updated December 14, 2026.
+- Updated December 29, 2026.
 
 ## Guides
 - [How to Hire AI Automation Services for a DTC Brand](https://freelandme.com/blog/ai-automation-services-florida/) | What AI automation services do for a DTC brand, which workflows to build first, how to evaluate providers, and what an onboarding plan should include.

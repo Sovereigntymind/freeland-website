@@ -1,58 +1,28 @@
 ---
-layout: layouts/site.njk
-permalink: /book/
-noindex: true
-title: "Book Your Growth Roadmap Call | Freeland"
-description: "Already applied, or referred by name? Pick a time for a 30-minute call with Kevin Freeland. He walks your roadmap or the numbers you bring."
-pageScripts: ["/js/apply.js"]
-breadcrumbs:
-  - { name: "Home", url: "/" }
-  - { name: "Book a call", url: "/book/" }
-schema: []
+{
+ "layout": "layouts/space.njk",
+ "permalink": "/book/",
+ "title": "Pick a Time With Kevin | Freeland",
+ "description": "Already heard from us, or referred by name? Pick a time to talk with Kevin Freeland.",
+ "bodyAttrs": "data-at=\"core\" class=\"inner pg-plain\"",
+ "mainAttrs": "data-spans='{\"0\":0,\"1\":1,\"2\":2}'",
+ "art": "horizon",
+ "navCurrent": "",
+ "breadcrumbs": [
+  {
+   "name": "Home",
+   "url": "/"
+  },
+  {
+   "name": "Book a call",
+   "url": "/book/"
+  }
+ ],
+ "noindex": true,
+ "schema": [],
+ "pageScripts": [
+  "/js/apply.js"
+ ]
+}
 ---
-{% from "partials/reviews.njk" import reviews %}
-<section class="page-top section-tight" aria-labelledby="book-title">
-  <div class="wrap page-head">
-    <h1 id="book-title">Pick a time with Kevin.</h1>
-    <p class="lede">This page is for people who already applied for a Growth Roadmap, or who were sent here by name.</p>
-    <div class="book-action-proof">
-    <div class="stack-v" data-booking-action>
-    {%- if funnel.bookingUrl %}
-    <div class="actions">
-      <a class="button button-primary" href="{{ funnel.bookingUrl }}" target="_blank" rel="noopener" data-cta="booking_open_book_page" data-booking-source="book_page">Pick a time</a>
-    </div>
-    <p class="helper">Opens Kevin's calendar in a new tab.</p>
-    <p class="helper">Calendar not working? Email <a href="mailto:{{ site.email }}" data-cta="book_email">{{ site.email }}</a> with two times that work for you, and Kevin will confirm one by email.</p>
-    {%- else %}
-    <p class="lede" style="margin-top:28px;color:var(--text)">Email <a href="mailto:{{ site.email }}" data-cta="book_email">{{ site.email }}</a> with two times that work for you, and Kevin will confirm one by email.</p>
-    {%- endif %}
-    </div>
-    <div data-booking-proof>{{ reviews(proof, ids=["google-brody-guy"], headingLevel=2) }}</div>
-    </div>
-    <p class="helper book-first" id="first-title">No application yet? <a href="/growth-roadmap/" data-cta="book_roadmap">Start with the roadmap application</a>. It is five answers, and Kevin reads them before you talk.</p>
-  </div>
-</section>
-
-<section class="section rule-top" aria-labelledby="call-title">
-  <div class="wrap split">
-    <h2 id="call-title" class="split-head">What the call is</h2>
-    <dl class="rows">
-      <div>
-        <dt>30 minutes</dt>
-        <dd>One call, with Kevin. Not a sales rep and not an account manager.</dd>
-      </div>
-      <div>
-        <dt>Google Meet or phone</dt>
-        <dd>Your booking confirmation has the Google Meet link. Prefer a phone call? Put your number in the notes when you pick a time.</dd>
-      </div>
-      <div>
-        <dt>Your roadmap, or your numbers</dt>
-        <dd>Kevin walks you through your roadmap. Then you decide whether you want us to do the work or to do it yourself, and you keep the roadmap either way. If you were referred and have not applied, bring the numbers you have and he reads those.</dd>
-      </div>
-      <div>
-        <dt>No pitch deck</dt>
-        <dd>The time goes to your brand: where the money is leaking and what to fix first.</dd>
-      </div>
-    </dl>
-  </div>
-</section>
+{% raw %}<section class="hero " data-cfg="core" data-place="horizon" data-ms=".5" aria-labelledby="t1"><div class="wrap"><i class="seat" aria-hidden="true"></i><div class="say"><h1 id="t1" class="h1s"><span>Pick a time</span> <span><em class="lit">with Kevin.</em></span></h1><p>This page is for people we’ve already heard from, or who were sent here by name.</p><div class="acts"><a class="btn btn-gold" href="https://bookings.cloud.microsoft/bookwithme/user/2bff472e6d21419cbacaa3a5f2155c00@freelandme.com/meetingtype/RxDmyyRRyEifYGLHKkrh8w2?bookingcode=13c423cb-1da3-47b8-8f5d-8559183e62ff&amp;anonymous&amp;ismsaljsauthenabled" target="_blank" rel="noopener" data-booking-source="book_page" data-cta="book_pick_a_time"><span>Pick a time</span><svg class="ar" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 10h12.2M10.6 4.8 15.8 10l-5.2 5.2" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="link" href="/guide/" data-cta="book_get_the_free_guide_first"><span>Get the free guide first</span><svg class="ar" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 10h12.2M10.6 4.8 15.8 10l-5.2 5.2" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div></div></section><section class="ask does" data-cfg="build" data-place="grid" data-scrub="build" data-ms=".44" data-my="-.02" aria-labelledby="x48"><div class="wrap ask-in"><div class="qs-w"><h2 id="x48">What the <em class="lit">call is</em></h2><i class="seat" aria-hidden="true"></i><dl class="terms"><div><dt>30 minutes</dt><dd>One call, with Kevin. Not a sales rep and not an account manager.</dd></div><div><dt>Google Meet or phone</dt><dd>Your booking confirmation has the Google Meet link. Prefer a phone call? Put your number in the notes when you pick a time.</dd></div><div><dt>Your numbers</dt><dd>Bring the numbers you have. Kevin starts from your public store and ads, plus what you told us. Then you decide whether you want us to do the work or to do it yourself.</dd></div><div><dt>No pitch deck</dt><dd>The time goes to your brand: where the money is leaking and what to fix first.</dd></div></dl><p class="keep">Calendar not working? Email <a href="mailto:kevin@freelandme.com" data-cta="book_kevin_freelandme_com">kevin@freelandme.com</a> with two times that work for you, and Kevin will confirm one by email.</p></div></div></section><section class="said solo" data-cfg="quiet" data-place="ring" aria-label="What a client says"><div class="star"><figure class="big five5"><blockquote data-quote-of="google-brody-guy">This company is the real deal. I’m not looking anywhere else.</blockquote><figcaption>Brody GUY<span>Google review</span></figcaption></figure></div></section><section class="fin" data-cfg="ignite" data-place="horizon" data-ms=".46" aria-labelledby="x49"><div class="wrap center"><h2 id="x49">Not there <em class="lit">yet?</em></h2><p>Start with the guide. It’s free, and no call is needed to get it.</p><div class="acts"><a class="btn btn-gold" href="/guide/" data-cta="book_get_the_free_guide"><span>Get the free guide</span><svg class="ar" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 10h12.2M10.6 4.8 15.8 10l-5.2 5.2" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="btn btn-line" href="/fit/" data-cta="book_see_if_were_a_fit"><span>See if we’re a fit</span><svg class="ar" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 10h12.2M10.6 4.8 15.8 10l-5.2 5.2" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div><i class="seat on-all" aria-hidden="true"></i></section>{% endraw %}

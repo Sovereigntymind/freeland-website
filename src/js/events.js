@@ -15,7 +15,7 @@
   // One allowlist for every analytics path, including stored attribution.
   function path(value) {
     var p = String(value || '').split(/[?#]/)[0];
-    var pages = ['/', '/links/', '/about/', '/results/', '/services/', '/how-it-works/', '/growth-roadmap/', '/book/', '/partners/', '/faq/', '/for/supplement-brands/', '/free-business-audit/', '/meta-ads-playbook/', '/google-ads-checklist/', '/lead-follow-up/', '/llm-info/'];
+    var pages = ['/', '/links/', '/about/', '/results/', '/services/', '/how-it-works/', '/growth-roadmap/', '/guide/', '/fit/', '/book/', '/partners/', '/faq/', '/for/supplement-brands/', '/free-business-audit/', '/meta-ads-playbook/', '/google-ads-checklist/', '/lead-follow-up/', '/llm-info/'];
     var services = ['meta-ads', 'google-ads-management', 'website-design', 'ai-automation', 'email-marketing-automation', 'influencer-affiliate', 'seo', 'social-media-management'];
     if (pages.indexOf(p) !== -1 || services.some(function (slug) { return p === '/services/' + slug + '/'; })) return p;
     var guides = ["ai-automation-services-florida", "best-marketing-tools-for-businesses-2026", "content-marketing-strategy-small-business", "crm-automation-florida-small-business", "email-marketing-small-business", "google-ads-management-florida-small-business", "google-business-profile-setup-florida", "how-florida-small-businesses-can-dominate-social-media-2026", "how-much-does-a-website-cost", "how-to-automate-lead-follow-up", "how-to-generate-leads-for-your-business", "how-to-get-more-google-reviews", "how-to-run-facebook-ads", "local-seo-guide-florida-small-business", "social-media-management-florida-small-business", "video-marketing-small-business", "website-design-florida-small-business", "what-is-a-crm", "what-is-ai-automation-and-how-it-transforms-small-business", "what-is-social-media-marketing", "why-hire-marketing-agency"];
@@ -45,7 +45,7 @@
     var element = event.target.closest && event.target.closest('[data-cta]');
     if (!element) return;
     attr.last_cta_id = clean(element.getAttribute('data-cta'), 100);
-    if (['/growth-roadmap/', '/book/', '/partners/'].indexOf(location.pathname) === -1) attr.originating_page = path(location.pathname);
+    if (['/growth-roadmap/', '/guide/', '/fit/', '/book/', '/partners/'].indexOf(location.pathname) === -1) attr.originating_page = path(location.pathname);
     attr.last_cta_path = path(location.pathname); write('fl_attr', attr);
     if (FL.track) FL.track('cta_click', { cta_id: attr.last_cta_id, page_path: attr.last_cta_path });
   });

@@ -1,94 +1,117 @@
 ---
 {
-  "layout": "layouts/service.njk",
-  "bodyClass": "workflow-page",
-  "workflowInquiry": true,
-  "pageScripts": ["/js/form-proof.js", "/js/workflow.js", "/js/workflow-form.js"],
-  "title": "Custom AI Workflows for Owners and Agencies | Kevin Freeland",
-  "description": "See how Freeland can help your team follow up on quote requests, estimate time spent on recurring work and plan a custom AI workflow with Kevin Freeland.",
-  "serviceName": "AI workflows and automation",
-  "serviceSlug": "ai-automation",
-  "serviceAudience": "Business owners and agencies",
-  "workflowHeading": "What do you still do by hand?",
-  "lead": "Pick one task your team keeps repeating. I’ll help you decide what to automate, where a person should check the work and whether a custom build makes sense.",
-  "sample": {
-    "title": "A customer asks for a quote.",
-    "text": "Can you print our logo on 40 shirts for our charity run next Saturday? How much would it cost?",
-    "reply": "Thanks for reaching out! Could you send your logo, shirt color and sizes? I’ll check the price and whether we can have all 40 shirts ready for next Saturday.",
-    "checks": [
-      {
-        "title": "Give the request an owner",
-        "text": "When the message arrives, the sales rep gets the original request and a reminder to reply today."
-      },
-      {
-        "title": "Prepare a first reply",
-        "text": "AI picks out the quantity and deadline, then drafts a reply asking for the details the shop needs to quote the job."
-      },
-      {
-        "title": "Keep the sale moving",
-        "text": "The rep checks the draft and sends the reply. If the customer goes quiet after receiving the quote, the rep gets a reminder to follow up."
-      }
-    ]
+ "layout": "layouts/space.njk",
+ "permalink": "/services/ai-automation/",
+ "title": "Custom AI Workflows for Owners and Agencies | Kevin Freeland",
+ "description": "See how Freeland can help your team follow up on quote requests, estimate time spent on recurring work and plan a custom AI workflow with Kevin Freeland.",
+ "bodyAttrs": "data-at=\"core\" class=\"inner pg-ai-workflows\"",
+ "mainAttrs": "data-spans='{\"0\":1,\"1\":2,\"3\":0,\"4\":3}'",
+ "art": "valley",
+ "navCurrent": "/services/ai-automation/",
+ "breadcrumbs": [
+  {
+   "name": "Home",
+   "url": "/"
   },
-  "reviewIds": [
-    "google-gary-scarano"
-  ],
-  "relatedPosts": [
+  {
+   "name": "Services",
+   "url": "/services/"
+  },
+  {
+   "name": "AI workflows and automation",
+   "url": "/services/ai-automation/"
+  }
+ ],
+ "schema": [
+  {
+   "@type": "Service",
+   "@id": "https://freelandme.com/services/ai-automation/#service",
+   "name": "AI workflows and automation",
+   "serviceType": "AI workflows and automation",
+   "description": "See how Freeland can help your team follow up on quote requests, estimate time spent on recurring work and plan a custom AI workflow with Kevin Freeland.",
+   "provider": {
+    "@id": "https://freelandme.com/#org"
+   },
+   "url": "https://freelandme.com/services/ai-automation/",
+   "areaServed": {
+    "@type": "Country",
+    "name": "United States"
+   },
+   "audience": {
+    "@type": "BusinessAudience",
+    "name": "Business owners and agencies"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://freelandme.com/services/ai-automation/#faq",
+   "mainEntity": [
     {
-      "url": "/blog/what-is-ai-automation-and-how-it-transforms-small-business/",
-      "title": "What Is AI Automation? A Guide for DTC Brands"
+     "@type": "Question",
+     "name": "Do I need an online store?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. You can run a service business or an agency. A weekly report, a missed inquiry or a handoff between two people is enough to start the conversation."
+     }
     },
     {
-      "url": "/blog/ai-automation-services-florida/",
-      "title": "Hiring AI Automation Services for DTC Brands"
+     "@type": "Question",
+     "name": "Can you advise my team or build it for us?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "We can do either. First we walk through one example together. We agree on what a good result looks like, who checks it and whether your team wants a plan or a working system."
+     }
     },
     {
-      "url": "/blog/crm-automation-florida-small-business/",
-      "title": "CRM Automation for Florida Small Businesses"
+     "@type": "Question",
+     "name": "Where does AI actually help?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "In the print shop example, AI reads the request and drafts a reply. A simple reminder can tell the sales rep when to follow up. The rep checks the price and production schedule before promising either to the customer."
+     }
     },
     {
-      "url": "/blog/what-is-a-crm/",
-      "title": "What Is a CRM and Do I Need One? 6 Signs"
+     "@type": "Question",
+     "name": "Can this work with the tools we already use?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "We’ll check how your forms, inbox, calendar or sales software can share the information the task needs. We’ll agree on any access before connecting anything."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What if the system gets something wrong?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "We decide when it should stop and who gets notified. For a customer email, for example, we can set it up to draft a response and wait for your approval before sending."
+     }
     }
-  ],
-  "faqs": [
-    {
-      "q": "Do I need an online store?",
-      "a": "No. You can run a service business or an agency. A weekly report, a missed inquiry or a handoff between two people is enough to start the conversation."
-    },
-    {
-      "q": "Can you advise my team or build it for us?",
-      "a": "I can do either. First we walk through one example together. We agree on what a good result looks like, who checks it and whether your team wants a plan or a working system."
-    },
-    {
-      "q": "Where does AI actually help?",
-      "a": "In the print shop example, AI reads the request and drafts a reply. A simple reminder can tell the sales rep when to follow up. The rep checks the price and production schedule before promising either to the customer."
-    },
-    {
-      "q": "Can this work with the tools we already use?",
-      "a": "I’ll check how your forms, inbox, calendar or sales software can share the information the task needs. We’ll agree on any access before connecting anything."
-    },
-    {
-      "q": "What if the system gets something wrong?",
-      "a": "We decide when it should stop and who gets notified. For a customer email, for example, I can set it up to draft a response and wait for your approval before sending."
-    }
-  ],
-  "closingHeading": "What would you take off your team’s plate?",
-  "contextualCta": "Tell me what slows you down and what a good result looks like. I’ll reply personally so we can decide whether to plan a review or discuss a build.",
-  "proofSlug": "redd-remedies",
-  "breadcrumbs": [
-    {
-      "name": "Home",
-      "url": "/"
-    },
-    {
-      "name": "Services",
-      "url": "/services/"
-    },
-    {
-      "name": "AI workflows and automation",
-      "url": "/services/ai-automation/"
-    }
-  ]
+   ]
+  }
+ ]
 }
 ---
+{% raw %}<section class="hero" data-cfg="tasks" data-place="valley" data-ms=".5" aria-labelledby="t1"><div class="wrap"><i class="seat" aria-hidden="true"></i><div class="say">
+ <h1 id="t1" class="h1s"><span>What do you still</span> <span><em class="lit">do by hand?</em></span></h1>
+ <p>Pick one task your team keeps repeating. We’ll help you decide what to automate, where a person should check the work and whether a custom build makes sense.</p>
+ <div class="acts"><a class="btn btn-gold" href="/guide/" data-cta="ai_workflows_get_the_free_guide"><span>Get the free guide</span><svg class="ar" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 10h12.2M10.6 4.8 15.8 10l-5.2 5.2" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="link" href="#follow-up" data-cta="ai_workflows_see_how_wed_handle_a_new_lead"><span>See how we’d handle a new lead</span><svg class="ar" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 10h12.2M10.6 4.8 15.8 10l-5.2 5.2" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div><p class="with"><img src="/space/img/kevin-704.webp" alt="" width="704" height="701"><span>A free guide to AI marketing from Kevin Freeland, founder. What AI can do, and what a person still approves.</span></p></div></div></section>
+
+<section class="hours" id="time-check" data-cfg="hours" data-place="road" data-ms=".5" aria-labelledby="t2"><div class="wrap"><div class="fix-l"><h2 id="t2">How much time goes into <em class="lit">one task?</em></h2><i class="seat" aria-hidden="true"></i>
+ <div class="calc"><div class="chips" role="group" aria-label="Recurring task"><button type="button" aria-pressed="true" data-t="following up with leads">Following up with leads</button><button type="button" aria-pressed="false" data-t="building reports">Building reports</button><button type="button" aria-pressed="false" data-t="checking marketing content">Checking marketing content</button><button type="button" aria-pressed="false" data-t="sorting customer requests">Sorting customer requests</button><button type="button" aria-pressed="false" data-t="on this task">Something else</button></div>
+ <label class="dial"><span>Times per week</span><output id="o1">5</output><input id="f1" type="range" min="1" max="50" value="5"></label>
+ <label class="dial"><span>Minutes each</span><output id="o2">30</output><input id="f2" type="range" min="5" max="120" step="5" value="30"></label>
+ <p class="sum" aria-live="polite"><b id="sum">10 hours 50 minutes</b><span>spent per month <i id="what">following up with leads</i></span></p></div>
+ <p class="keep"><span id="brick">Each block is one hour.</span> This is your current workload averaged over a year. We’ll work out how much time your team could get back.</p></div></div></section>
+
+<section class="case2 quote" id="follow-up" data-cfg="leads" data-place="under" data-scrub="leads" data-ms=".46" aria-labelledby="t3"><div class="wrap"><div class="fix-l"><h2 id="t3">A customer <em class="lit">asks for a quote.</em></h2><p class="lead">A made-up print shop example.</p>
+ <figure class="msg in"><figcaption>Customer message</figcaption><blockquote>Can you print our logo on 40 shirts for our charity run next Saturday? How much would it cost?</blockquote></figure><div class="pin"><i class="seat" aria-hidden="true"></i>
+ <ol class="moves"><li><h3>Give the request an owner</h3><p>When the message arrives, the sales rep gets the original request and a reminder to reply today.</p></li>
+ <li><h3>Prepare a first reply</h3><p>AI picks out the quantity and deadline, then drafts a reply asking for the details the shop needs to quote the job.</p><figure class="msg out"><figcaption>Draft for your approval</figcaption><blockquote>Thanks for reaching out! Could you send your logo, shirt color and sizes? I’ll check the price and whether we can have all 40 shirts ready for next Saturday.</blockquote></figure></li>
+ <li><h3>Keep the sale moving</h3><p>The rep checks the draft and sends the reply. If the customer goes quiet after receiving the quote, the rep gets a reminder to follow up.</p></li></ol></div></div></div></section>
+
+<section class="ask" data-cfg="rest" data-place="grid" data-ms=".46" aria-labelledby="t4"><div class="wrap ask-in"><div class="qs-w"><h2 id="t4">Questions <em class="lit">before we start</em></h2><i class="seat" aria-hidden="true"></i><div class="qs"><details open><summary>Do I need an online store?</summary><p>No. You can run a service business or an agency. A weekly report, a missed inquiry or a handoff between two people is enough to start the conversation.</p></details><details><summary>Can you advise my team or build it for us?</summary><p>We can do either. First we walk through one example together. We agree on what a good result looks like, who checks it and whether your team wants a plan or a working system.</p></details><details><summary>Where does AI actually help?</summary><p>In the print shop example, AI reads the request and drafts a reply. A simple reminder can tell the sales rep when to follow up. The rep checks the price and production schedule before promising either to the customer.</p></details><details><summary>Can this work with the tools we already use?</summary><p>We’ll check how your forms, inbox, calendar or sales software can share the information the task needs. We’ll agree on any access before connecting anything.</p></details><details><summary>What if the system gets something wrong?</summary><p>We decide when it should stop and who gets notified. For a customer email, for example, we can set it up to draft a response and wait for your approval before sending.</p></details><details><summary>Related guides</summary><ul class="glist"><li><a href="/blog/what-is-ai-automation-and-how-it-transforms-small-business/">What Is AI Automation? A Guide for DTC Brands</a></li><li><a href="/blog/ai-automation-services-florida/">Hiring AI Automation Services for DTC Brands</a></li><li><a href="/blog/crm-automation-florida-small-business/">CRM Automation for Florida Small Businesses</a></li><li><a href="/blog/what-is-a-crm/">What Is a CRM and Do I Need One? 6 Signs</a></li></ul></details></div></div></div></section>
+
+<section class="said solo" data-cfg="quiet" data-place="ring" aria-label="What a client says"><div class="star"><figure class="big "><blockquote data-quote-of="google-gary-scarano">Kevin Freeland of FM&amp;E is not only an excellent marketer, but a brilliant expert on the bleeding edge of Ai development…</blockquote><figcaption>Gary Scarano<span>Google review</span></figcaption></figure></div></section>
+
+<section class="fin" data-cfg="ignite" data-place="horizon" data-ms=".46" aria-labelledby="t6"><div class="wrap center"><h2 id="t6">What would you take <em class="lit">off your team’s plate?</em></h2><p>Tell us what slows you down and what a good result looks like. If we can help, you’ll pick a time, and Kevin will show you which parts AI can take over.</p>
+ <div class="acts"><a class="btn btn-gold" href="/guide/" data-cta="ai_workflows_get_the_free_guide_2"><span>Get the free guide</span><svg class="ar" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 10h12.2M10.6 4.8 15.8 10l-5.2 5.2" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="btn btn-line" href="/fit/" data-cta="ai_workflows_see_if_were_a_fit"><span>See if we’re a fit</span><svg class="ar" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 10h12.2M10.6 4.8 15.8 10l-5.2 5.2" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div><i class="seat on-all" aria-hidden="true"></i></section>{% endraw %}

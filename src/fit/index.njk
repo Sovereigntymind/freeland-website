@@ -1,0 +1,28 @@
+---
+{
+ "layout": "layouts/space.njk",
+ "permalink": "/fit/",
+ "title": "See If We’re a Fit | Freeland",
+ "description": "Tell us what you want help with. If we can help, you’ll pick a time to talk with Kevin Freeland.",
+ "bodyAttrs": "data-at=\"core\" class=\"inner pg-ask\"",
+ "mainAttrs": "data-spans='{}'",
+ "art": "grid",
+ "navCurrent": "",
+ "breadcrumbs": [
+  {
+   "name": "Home",
+   "url": "/"
+  },
+  {
+   "name": "See if we’re a fit",
+   "url": "/fit/"
+  }
+ ],
+ "schema": [],
+ "pageScripts": [
+  "/js/form-proof.js",
+  "/js/ask.js"
+ ]
+}
+---
+{% raw %}<section class="hero shero askp formx" data-cfg="leads" data-place="grid" data-ms=".42" aria-labelledby="t1"><div class="wrap"><i class="seat" aria-hidden="true"></i><div class="say"><h1 id="t1" class="h1s"><span>See if</span> <span><em class="lit">we’re a fit.</em></span></h1><p>Tell us where work piles up. If we can help, you’ll pick a time to talk with Kevin.</p><form id="ask-form" class="fx askf" method="post" data-ask="fit" data-endpoint="/api/workflow-inquiry" aria-labelledby="t1"><div class="fd wide"><label for="ask-help">What do you want help with?</label><textarea id="ask-help" name="help" rows="3" maxlength="600" aria-describedby="ask-help-error ask-help-hint" required></textarea><small id="ask-help-hint">Leave out customer details, passwords and private records.</small><p class="ferr" id="ask-help-error" data-error-for="help" aria-live="polite"></p></div><div class="fd "><label for="ask-when">When do you want this fixed?</label><select id="ask-when" name="when" aria-describedby="ask-when-error" required><option value="">Choose one</option><option value="Now">Now</option><option value="In the next 90 days">In the next 90 days</option><option value="Just looking">Just looking</option></select><p class="ferr" id="ask-when-error" data-error-for="when" aria-live="polite"></p></div><div class="fd "><label for="ask-spend">Marketing spend (USD)</label><select id="ask-spend" name="spend" aria-describedby="ask-spend-error" required><option value="">Choose a range</option><option value="Under 5K a month">Under 5K a month</option><option value="5K to 20K a month">5K to 20K a month</option><option value="20K to 50K a month">20K to 50K a month</option><option value="Over 50K a month">Over 50K a month</option></select><p class="ferr" id="ask-spend-error" data-error-for="spend" aria-live="polite"></p></div><div class="fd "><label for="ask-sales">Yearly sales (USD)</label><select id="ask-sales" name="sales" aria-describedby="ask-sales-error" required><option value="">Choose a range</option><option value="Under 500K">Under 500K</option><option value="500K to 1M">500K to 1M</option><option value="1M to 3M">1M to 3M</option><option value="3M to 10M">3M to 10M</option><option value="Over 10M">Over 10M</option></select><p class="ferr" id="ask-sales-error" data-error-for="sales" aria-live="polite"></p></div><div class="fd "><label for="ask-role">What’s your role?</label><select id="ask-role" name="role" aria-describedby="ask-role-error" required><option value="">Choose one</option><option value="Owner or partner">Owner or partner</option><option value="Executive">Executive</option><option value="Marketing lead">Marketing lead</option><option value="Other">Other</option></select><p class="ferr" id="ask-role-error" data-error-for="role" aria-live="polite"></p></div><div class="fd wide"><label for="ask-site">What’s your company’s website?</label><input id="ask-site" name="website" type="text" aria-describedby="ask-site-error" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" maxlength="200" placeholder="yourcompany.com" required><p class="ferr" id="ask-site-error" data-error-for="website" aria-live="polite"></p></div><div class="fd "><label for="ask-name">Your name</label><input id="ask-name" name="name" type="text" aria-describedby="ask-name-error" autocomplete="name" maxlength="80" required><p class="ferr" id="ask-name-error" data-error-for="name" aria-live="polite"></p></div><div class="fd "><label for="ask-email">Work email</label><input id="ask-email" name="email" type="email" aria-describedby="ask-email-error" autocomplete="email" spellcheck="false" maxlength="254" placeholder="you@company.com" required><p class="ferr" id="ask-email-error" data-error-for="email" aria-live="polite"></p></div><div class="hp" aria-hidden="true"><label for="ask-check">Leave blank</label><input id="ask-check" name="contact_check" type="text" tabindex="-1" autocomplete="off"></div><button class="btn btn-gold wide" type="submit" disabled>See if we’re a fit</button><p class="keep wide">Kevin reads every one and replies by email. <a href="/privacy/">Privacy policy</a></p><noscript><p class="wide">This form needs JavaScript. Email <a href="mailto:kevin@freelandme.com" data-cta="fit_kevin_freelandme_com">kevin@freelandme.com</a> instead and Kevin will reply.</p></noscript><div class="form-status wide" role="status" data-form-status tabindex="-1" hidden></div></form></div></div></section>{% endraw %}

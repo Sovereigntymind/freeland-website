@@ -1,34 +1,16 @@
 ---
-layout: layouts/site.njk
-templateEngineOverride: njk
-permalink: /thank-you.html
-title: "Message Received | Freeland"
-description: "Your message reached Freeland. Kevin replies by email."
-noindex: true
-schema: []
+{
+ "layout": "layouts/space.njk",
+ "permalink": "/thank-you.html",
+ "title": "Message Received | Freeland",
+ "description": "Your message reached Freeland. Kevin replies by email.",
+ "bodyAttrs": "data-at=\"core\" class=\"inner pg-plain\"",
+ "mainAttrs": "data-spans='{}'",
+ "art": "ring",
+ "navCurrent": "",
+ "noindex": true,
+ "schema": [],
+ "templateEngineOverride": "njk"
+}
 ---
-<section class="page-top section-tight" aria-labelledby="ty-title">
-  <div class="wrap page-head">
-    <h1 id="ty-title">Message received.</h1>
-    <p class="lede">Thanks for reaching out. Your message went to Kevin, and he replies by email.</p>
-  </div>
-</section>
-
-<section class="section-tight rule-top" aria-labelledby="next-title">
-  <div class="wrap split">
-    <h2 id="next-title" class="split-head">While you wait</h2>
-    <dl class="rows">
-      <div>
-        <dt>Watch your inbox</dt>
-        <dd>The reply comes from {{ site.email }}. If you do not see it, check spam. To add something to your message, <a href="mailto:{{ site.email }}">email Kevin</a>.</dd>
-      </div>
-      <div>
-        <dt>Get the roadmap</dt>
-        <dd>The fastest way to a real answer is the free Growth Roadmap: Kevin starts from your public store and ads plus your answers, and puts the leaks in order.</dd>
-      </div>
-    </dl>
-  </div>
-</section>
-
-{% set ctaId = "thank_you_band_roadmap" %}
-{% include "partials/cta-band.njk" %}
+{% raw %}<section class="hero shero onescreen" data-cfg="build" data-place="ring" data-ms=".5" aria-labelledby="t1"><div class="wrap"><i class="seat" aria-hidden="true"></i><div class="say"><h1 id="t1" class="h1s"><span>Message</span> <span><em class="lit">received.</em></span></h1><p>Thanks for reaching out. Your message went to Kevin, and he replies by email.</p><div class="acts"><a class="btn btn-gold" href="/guide/" data-cta="thank_you_get_the_free_guide"><span>Get the free guide</span><svg class="ar" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 10h12.2M10.6 4.8 15.8 10l-5.2 5.2" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="link" href="/blog/" data-cta="thank_you_read_our_articles"><span>Read our articles</span><svg class="ar" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 10h12.2M10.6 4.8 15.8 10l-5.2 5.2" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div><h2 class="mini2">While you wait</h2><p class="note2">The reply comes from <a href="mailto:kevin@freelandme.com" data-cta="thank_you_kevin_freelandme_com">kevin@freelandme.com</a>. If you do not see it, check spam.</p></div></div></section>{% endraw %}

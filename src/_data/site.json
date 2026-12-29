@@ -8,8 +8,8 @@
   "logo": "https://freelandme.com/images/freeland.svg",
   "defaultOgImage": "https://freelandme.com/images/freeland-share.jpg",
   "primaryCta": {
-    "label": "Get your Growth Roadmap",
-    "href": "/growth-roadmap/"
+    "label": "Get the free guide",
+    "href": "/guide/"
   },
   "nav": [
     {

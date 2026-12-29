@@ -1,0 +1,57 @@
+{#- The 12/29/2026 look (Kevin approved). Pages carry finished markup. Front matter:
+    title, description, permalink, bodyAttrs, mainAttrs, art (first backdrop), navCurrent, schema, breadcrumbs, pageScripts, noindex. -#}
+{%- set canonical = site.url + (canonicalPath or page.url) -%}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{{ title }}</title>
+  <meta name="description" content="{{ description }}">
+  {% if page.url != '/404.html' %}<link rel="canonical" href="{{ canonical }}">{% endif %}
+  <meta name="robots" content="{{ 'noindex, nofollow' if noindex or env.preview else 'index, follow' }}">
+  <meta name="theme-color" content="#050a14">
+  <meta name="google-site-verification" content="C9Mjm98XjUhpnGL0mvL3Y5MlJ6dcUB7cDzm_QxuCyMw">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta property="og:type" content="{{ ogType or 'website' }}">
+  <meta property="og:site_name" content="{{ site.name }}">
+  <meta property="og:url" content="{{ canonical }}">
+  <meta property="og:title" content="{{ ogTitle or title }}">
+  <meta property="og:description" content="{{ description }}">
+  <meta property="og:image" content="{{ ogImage or site.defaultOgImage }}">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ ogTitle or title }}">
+  <meta name="twitter:description" content="{{ description }}">
+  <meta name="twitter:image" content="{{ ogImage or site.defaultOgImage }}">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="/space/fonts/hanken-grotesk-latin-wght-normal.woff2">
+  <link rel="preload" as="image" crossorigin href="/space/img/{{ art }}.webp">
+  <link rel="modulepreload" href="/space/site.js?v={{ spaceVersion }}">
+  <link rel="stylesheet" href="/space/core.css?v={{ spaceVersion }}">
+  {% include "partials/schema.njk" %}
+  <script>
+    window.FL = { env: "{{ 'preview' if env.preview else 'production' }}", ga: "{{ '' if env.preview else site.ga4 }}" };
+    window.dataLayer = window.dataLayer || []; function gtag(){ dataLayer.push(arguments); }
+  </script>
+  <script src="/js/events.js?v={{ spaceVersion }}" defer></script>
+  <script src="/js/ga.js?v={{ spaceVersion }}" defer></script>
+  {%- for s in pageScripts %}
+  <script src="{{ s }}?v={{ spaceVersion }}" defer></script>
+  {%- endfor %}
+</head>
+<body {{ bodyAttrs | safe }}>
+<a class="skip" href="#main">Skip to content</a>
+<canvas id="machine" aria-hidden="true"></canvas><div class="fore" aria-hidden="true"></div>
+<header class="top"><a class="mark" href="/" aria-label="{{ site.name }}, home"><img src="/space/img/freeland.svg" alt="" width="40" height="40"><span>Freeland<small>Marketing and Entertainment</small></span></a>
+<nav aria-label="Primary">{% for item in site.nav %}<a href="{{ item.href }}"{% if navCurrent == item.href %} aria-current="page"{% endif %}>{{ item.label }}</a>{% endfor %}</nav>
+<a class="btn btn-line" href="/#work-with-me" data-cta="nav_contact">Work with us</a><button class="menu" aria-expanded="false" aria-controls="sheet">Menu</button></header>
+<nav class="sheet" id="sheet" aria-label="Mobile" hidden>{% for item in site.nav %}<a href="{{ item.href }}"{% if navCurrent == item.href %} aria-current="page"{% endif %}>{{ item.label }}</a>{% endfor %}</nav>
+<main id="main" {{ mainAttrs | safe }}>
+{{ content | safe }}
+</main>
+<footer class="wrap foot"><nav class="flinks" aria-label="More pages"><a href="/services/">Services</a><a href="/for/supplement-brands/">Supplement brands</a><a href="/partners/">Agency partners</a><a href="/faq/">FAQ</a><a href="/llm-info/">Fact sheet</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/links/">Find us online</a></nav><p>AI marketing for online stores. AI workflows for business owners and agencies.</p><a href="mailto:{{ site.email }}" data-cta="footer_email">{{ site.email }}</a><p>© {{ buildDate.year }} {{ site.name }}. Serving brands nationwide.</p></footer>
+<script type="module" src="/space/site.js?v={{ spaceVersion }}"></script>
+</body>
+</html>

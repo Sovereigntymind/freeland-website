@@ -37,26 +37,39 @@
 
 [[redirects]]
   from = "/free-audit/"
-  to = "/growth-roadmap/"
+  to = "/guide/"
   status = 301
   force = true
 
 [[redirects]]
   from = "/free-audit"
-  to = "/growth-roadmap/"
+  to = "/guide/"
   status = 301
   force = true
 
 [[redirects]]
   from = "/seo-audit/"
-  to = "/growth-roadmap/"
+  to = "/guide/"
   status = 301
   force = true
 
 [[redirects]]
   from = "/seo-audit"
-  to = "/growth-roadmap/"
+  to = "/guide/"
   status = 301
+  force = true
+
+# 12/29 redesign: the free guide replaced the Growth Roadmap (302 so it can still change)
+[[redirects]]
+  from = "/growth-roadmap/"
+  to = "/guide/"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/growth-roadmap"
+  to = "/guide/"
+  status = 302
   force = true
 
 # 15 retired service pages fold into the 8 kept capability pages (STUDY s2.2)

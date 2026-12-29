@@ -1,29 +1,25 @@
 ---
-layout: layouts/site.njk
-permalink: /links/
-noindex: true
-title: "Freeland Marketing and Entertainment | Links"
-description: "Where to find Kevin Freeland and Freeland Marketing and Entertainment, including the free Growth Roadmap, custom AI workflows and social profiles."
-breadcrumbs:
-  - { name: "Home", url: "/" }
-  - { name: "Links", url: "/links/" }
-schema: []
+{
+ "layout": "layouts/space.njk",
+ "permalink": "/links/",
+ "title": "Freeland Marketing and Entertainment | Links",
+ "description": "Where to find Kevin Freeland and Freeland Marketing and Entertainment.",
+ "bodyAttrs": "data-at=\"core\" class=\"inner pg-plain\"",
+ "mainAttrs": "data-spans='{}'",
+ "art": "horizon",
+ "navCurrent": "",
+ "breadcrumbs": [
+  {
+   "name": "Home",
+   "url": "/"
+  },
+  {
+   "name": "Links",
+   "url": "/links/"
+  }
+ ],
+ "noindex": true,
+ "schema": []
+}
 ---
-<section class="page-top section-tight">
-  <div class="wrap narrow social-start">
-    <h1>Work with <em>Freeland.</em></h1>
-    <p class="lede">Start with a free plan for your store or talk with Kevin Freeland about a task that takes too much time.</p>
-    <a class="button button-primary" href="/growth-roadmap/" data-cta="links_roadmap">Free Growth Roadmap for stores {% include "partials/arrow.njk" %}</a>
-    <a class="button button-secondary" href="/services/ai-automation/#time-check" data-cta="links_workflow">Estimate time spent on a task {% include "partials/arrow.njk" %}</a>
-    <a class="text-link" href="/#start" data-cta="links_start">What would you check first? {% include "partials/arrow.njk" %}</a>
-  </div>
-</section>
-<section class="section-tight rule-top">
-  <div class="wrap narrow">
-    <h2>Find us online</h2>
-    <ul class="link-list">
-      {% for link in site.social %}<li><a href="{{ link.url }}" rel="noopener" data-cta="links_{{ link.label | lower }}">{{ link.label }} {% include "partials/arrow.njk" %}</a></li>{% endfor %}
-      <li><a href="mailto:{{ site.email }}" data-cta="links_email">Email <span>{{ site.email }}</span></a></li>
-    </ul>
-  </div>
-</section>
+{% raw %}<section class="hero shero onescreen" data-cfg="core" data-place="horizon" data-ms=".5" aria-labelledby="t1"><div class="wrap"><i class="seat" aria-hidden="true"></i><div class="say"><h1 id="t1" class="h1s"><span>Work with</span> <span><em class="lit">Freeland.</em></span></h1><p>Start with the free guide, or look at a task that takes too much of your team’s time.</p><div class="acts"><a class="btn btn-gold" href="/guide/" data-cta="links_get_the_free_guide"><span>Get the free guide</span><svg class="ar" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 10h12.2M10.6 4.8 15.8 10l-5.2 5.2" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="btn btn-line" href="/services/ai-automation/#time-check" data-cta="links_estimate_time_spent_on_a_task"><span>Estimate time spent on a task</span><svg class="ar" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 10h12.2M10.6 4.8 15.8 10l-5.2 5.2" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div><h2 class="mini2">Find us online</h2><ul class="rowl"><li><a href="https://www.youtube.com/@kevinfreelandai" rel=noopener><b>YouTube</b><span></span></a></li><li><a href="https://www.instagram.com/freelandmarketing/" rel=noopener><b>Instagram</b><span></span></a></li><li><a href="https://www.linkedin.com/in/kevinfreelandaiautomationandmarketingexpert/" rel=noopener><b>LinkedIn</b><span></span></a></li><li><a href="https://www.tiktok.com/@kevin_freeland" rel=noopener><b>TikTok</b><span></span></a></li><li><a href="https://www.facebook.com/FreelandMarketingandEntertainment" rel=noopener><b>Facebook</b><span></span></a></li><li><a href="mailto:kevin@freelandme.com" data-cta="links_emailkevin_freelandme_com"><b>Email</b><span>kevin@freelandme.com</span></a></li></ul></div></div></section>{% endraw %}

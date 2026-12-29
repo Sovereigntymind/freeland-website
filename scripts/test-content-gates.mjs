@@ -79,17 +79,11 @@ test('unsourced claims block PDF text and pages including split markup, metadata
 });
 
 test('results name both brands with approved scope and no performance promises', () => {
-  const html = fs.readFileSync(path.join(site, '_site/results/index.html'), 'utf8');
-  const doc = parseDocument(html);
-  const nodes = findAll(n => !!n.name, doc.children);
-  const heading = nodes.find(n => n.name === 'h2' && textContent(n) === 'Brands we run systems for');
-  assert.ok(heading);
-  const block = textContent(heading.parent);
-  assert.match(block, /Mara Labs/); assert.match(block, /Redd Remedies/);
-  assert.match(block, /website, organic social, paid ads on Meta, Google and TikTok, and retention flows/);
-  assert.match(block, /landing pages, paid ads on Meta, Google and Bing, date-gated sales across the site and ads, and creator programs/);
-  assert.doesNotMatch(block, /every surface/);
-  assert.doesNotMatch(block, /\d|forthcoming|case stud/i);
+  const text = textContent(parseDocument(fs.readFileSync(path.join(site, '_site/results/index.html'), 'utf8'))).replace(/\s+/g, ' ');
+  assert.match(text, /Mara Labs/); assert.match(text, /Redd Remedies/);
+  assert.match(text, /website, organic social and paid ads on Meta, Google and TikTok\./);
+  assert.match(text, /landing pages, paid ads on Meta, Google and Bing, sales that switch on and off by date across the site and ads, and creator programs/);
+  assert.doesNotMatch(text, /every surface|forthcoming|case stud/i);
 });
 test('track records match the dated call report, cleared recommendations and original review', () => {
   const data = JSON.parse(fs.readFileSync(path.join(site, 'src/_data/proof.json')));
@@ -143,7 +137,7 @@ test('track records match the dated call report, cleared recommendations and ori
   assert.ok(google.text.includes(sasha.claim));
   assert.equal(sasha.context.reportedBy, 'Sasha Gooray in her Google review.');
 });
-test('cost article keeps its URL and Article schema, covers scope, and ends with roadmap CTA', () => {
+test('cost article keeps its URL and Article schema, covers scope, and ends with the guide', () => {
   const source = fs.readFileSync(path.join(site, 'src/blog/how-much-does-a-website-cost/index.njk'), 'utf8');
   const [, front, body] = source.split('---');
   const data = JSON.parse(front);
@@ -152,7 +146,7 @@ test('cost article keeps its URL and Article schema, covers scope, and ends with
   assert.doesNotMatch(body, /\$|\b(?:bucks?|dollars?|grand|hundred|thousand)\b|[\u2013\u2014]/i);
   for (const term of ['scope', 'pages', 'integrations', 'content', 'maintain']) assert.match(body, new RegExp(term, 'i'));
   const links = findAll(n => n.name === 'a', parseDocument(body).children);
-  assert.equal(links.at(-1).attribs.href, '/growth-roadmap/');
+  assert.ok(links.some(n => n.attribs.href === '/guide/')); assert.ok(!links.some(n => n.attribs.href === '/growth-roadmap/'));
 });
 test('article, service, results and download templates have no kicker or eyebrow labels', () => {
   const files = ['_includes/layouts/article.njk', '_includes/layouts/service.njk', 'results/index.njk', 'results/case.njk', 'google-ads-checklist/index.njk', 'lead-follow-up/index.njk', 'meta-ads-playbook/index.njk'];

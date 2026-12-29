@@ -15,10 +15,10 @@
   Referrer-Policy: strict-origin-when-cross-origin
 
   # === CONTENT SECURITY POLICY ===
-  Content-Security-Policy: default-src 'none'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://web3forms.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://www.google-analytics.com; connect-src 'self' https://api.web3forms.com https://www.google-analytics.com https://*.google-analytics.com https://analytics.google.com https://www.googletagmanager.com; form-action 'self' https://api.web3forms.com; frame-src 'none'; frame-ancestors 'none'; base-uri 'self'; manifest-src 'self'; media-src 'self'; object-src 'none'; worker-src 'none'; child-src 'none'
+  Content-Security-Policy: default-src 'none'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://web3forms.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://www.google-analytics.com https://www.googletagmanager.com; connect-src 'self' https://api.web3forms.com https://www.google-analytics.com https://*.google-analytics.com https://analytics.google.com https://www.googletagmanager.com; form-action 'self' https://api.web3forms.com; frame-src 'none'; frame-ancestors 'none'; base-uri 'self'; manifest-src 'self'; media-src 'self'; object-src 'none'; worker-src 'none'; child-src 'none'
 
   # === PERMISSIONS POLICY ===
-  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), magnetometer=(), gyroscope=(), accelerometer=(), autoplay=(), encrypted-media=(), picture-in-picture=(), display-capture=(), fullscreen=(self)
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), magnetometer=(), gyroscope=(), accelerometer=(), autoplay=(self), encrypted-media=(), picture-in-picture=(), display-capture=(), fullscreen=(self)
 
   # === CROSS-ORIGIN POLICIES ===
   Cross-Origin-Opener-Policy: same-origin
@@ -37,6 +37,15 @@
   Cache-Control: public, max-age=31536000, immutable
   Cross-Origin-Resource-Policy: cross-origin
   Cross-Origin-Embedder-Policy: unsafe-none
+
+/space/img/*
+  Cache-Control: public, max-age=2592000
+
+/space/vid/*
+  Cache-Control: public, max-age=2592000
+
+/space/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
 
 /fonts/*
   Cache-Control: public, max-age=31536000, immutable

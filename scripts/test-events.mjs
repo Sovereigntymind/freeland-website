@@ -126,11 +126,11 @@ for (const formType of ['roadmap', 'partner']) test(`client checks normalized ${
   assert.equal(JSON.parse(p.calls[0][1].body).fields[formType][key], new URL('https://münchen.de/').href);
 });
 
-test('both source forms use neutral honeypot names, matching labels and disabled autofill', () => {
-  for (const [page, prefix] of [['growth-roadmap', 'rm'], ['partners', 'pt']]) {
+test('every form uses a neutral honeypot name, a matching label and disabled autofill', () => {
+  for (const [page, id] of [['partners', 'pt-check'], ['guide', 'ask-check'], ['fit', 'ask-check']]) {
     const source = fs.readFileSync(new URL(`../src/${page}/index.njk`, import.meta.url), 'utf8');
-    assert.match(source, new RegExp(`<label for="${prefix}-contact-check">Leave blank</label>`));
-    assert.match(source, new RegExp(`<input id="${prefix}-contact-check" name="contact_check" type="text" tabindex="-1" autocomplete="off">`));
+    assert.match(source, new RegExp(`<label for="${id}">Leave blank</label>`));
+    assert.match(source, new RegExp(`<input id="${id}" name="contact_check" type="text" tabindex="-1" autocomplete="off">`));
     assert.doesNotMatch(source, /hp_company_url|Company URL \(leave this empty\)/);
   }
 });

@@ -1,126 +1,112 @@
 ---
-layout: layouts/site.njk
-permalink: /
-title: "Freeland Marketing and Entertainment | Marketing & AI"
-description: "We help online stores turn clicks into orders and build custom AI workflows for busy teams. Get a free Growth Roadmap with Kevin Freeland."
-bodyClass: founder-home
-pageScripts: ["/js/form-proof.js", "/js/choices.js", "/js/workflow-form.js"]
-faqKey: home
-schema: []
+{
+ "layout": "layouts/space.njk",
+ "permalink": "/",
+ "title": "Freeland Marketing and Entertainment | Marketing & AI",
+ "description": "We help online stores turn clicks into orders and build custom AI workflows for busy teams. Get the free guide from Kevin Freeland.",
+ "bodyAttrs": "data-at=\"core\"",
+ "mainAttrs": "",
+ "art": "horizon",
+ "navCurrent": "",
+ "schema": [
+  {
+   "@type": "FAQPage",
+   "@id": "https://freelandme.com/#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Will you do the work, too?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. We run your ads and landing pages with the AI system Kevin built, or set up an AI workflow with your team. Together we pick what comes first and how we’ll check that it worked."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does AI make the decisions?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. AI does the research, the drafts and the daily checks. A person reviews the work, and you approve what goes live."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can my team or agency use the guide?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Share it with them. It’s yours to keep, even if you decide to do the work yourself."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Who controls my ad accounts?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "You do. The accounts stay yours. To look inside, we agree on view-only access first. If you hire us to run ads, we agree on the access we need, and Kevin asks before changing an account or budget."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What does it cost?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The guide is free. If you’d like us to do the work, you’ll get a written scope and a custom quote to review before we start."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Who will I be talking to?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "If we’re a fit, you’ll talk directly with Kevin Freeland, founder of Freeland Marketing and Entertainment. He works with you on the next step."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do I need an online store?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. The guide is for companies that already have customers, sales and a marketing budget. We also help teams automate everyday tasks like following up with leads."
+     }
+    }
+   ]
+  }
+ ]
+}
 ---
-{% from "partials/reviews.njk" import reviews %}
-<section class="opening" aria-labelledby="promise">
-  <div class="wrap opening-inner">
-    <div class="opening-text">
-      <h1 id="promise">Grow sales. <em>Save time.</em></h1>
-      <p>At Freeland Marketing and Entertainment, we help online stores turn clicks into orders and build AI workflows that take repetitive work off your plate.</p>
-      <div class="first-actions">
-        <a class="button button-primary" href="/growth-roadmap/" data-cta="hero_roadmap">Get my free Growth Roadmap {% include "partials/arrow.njk" %}</a>
-        <a class="text-link" href="/services/ai-automation/#inquiry" data-cta="hero_workflow">Explore AI workflows {% include "partials/arrow.njk" %}</a>
-      </div>
-    </div>
-    <div class="founder-art">
-      <img src="/images/kevin-1380.webp" srcset="/images/kevin-704.webp 704w, /images/kevin-1380.webp 1380w" sizes="(max-width: 740px) 94vw, (max-width: 1540px) 49vw, 780px" width="1380" height="1375" alt="Kevin Freeland, founder of Freeland Marketing and Entertainment" fetchpriority="high">
-    </div>
-  </div>
-</section>
-{% include "partials/platforms.njk" %}
+{% raw %}<section class="hero" data-cfg="core" aria-labelledby="promise"><div class="wrap"><div class="say">
+ <h1 id="promise"><span>Grow sales.</span> <span><em class="lit">Save time.</em></span></h1>
+ <p>AI marketing for established brands, including online stores and supplement companies. We use AI to research your market, run your Meta and Google ads, build landing pages, follow up with leads and report what worked. <b>We check the work. You approve what goes live.</b></p>
+ <div class="acts"><a class="btn btn-gold" href="/guide/" data-cta="index_get_the_free_guide"><span>Get the free guide</span><svg class="ar" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 10h12.2M10.6 4.8 15.8 10l-5.2 5.2" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="link" href="#how-it-works" data-cta="index_see_how_it_works"><span>See how it works</span><svg class="ar" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 10h12.2M10.6 4.8 15.8 10l-5.2 5.2" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div><p class="with"><img src="/space/img/kevin-704.webp" alt="" width="704" height="701"><span>A free guide to AI marketing from Kevin Freeland, founder. What AI can do, and what a person still approves.</span></p></div></div></section>
 
-<section class="client-feature" id="woodshop" aria-labelledby="story-heading">
-  <div class="wrap section feature-spread">
-    <div class="carving">
-      <img src="/images/joe-tiki-logo.png" alt="Joe Tiki Custom Wood Carving" width="600" height="336" loading="lazy">
-    </div>
-    <div class="feature-copy">
-      <p class="story-label">Joe Tiki Custom Wood Carving</p>
-      <h2 id="story-heading">From a garage hobby to <em>a working woodshop.</em></h2>
-      <p>Joe Miller started carving in his garage. The challenge was finding buyers for his hand-carved tiki figures and Florida wildlife pieces.</p>
-      <p>We used Facebook and Instagram ads to show his work to people across Florida. As requests came in, we helped Joe organize his schedule. He now runs a full woodshop.</p>
-      <div class="feature-actions">
-        <a class="text-link" href="/results/#letter-joe-miller" data-cta="home_joe">Read Joe’s words {% include "partials/arrow.njk" %}</a>
-        <a class="text-link" href="#start" data-cta="story_start">What should I fix first? {% include "partials/arrow.njk" %}</a>
-      </div>
-    </div>
-  </div>
-</section>
 
-<section class="wrap section situations" id="start" aria-labelledby="diagnose">
-  <div class="section-intro">
-    <h2 id="diagnose">Where should <em>you start?</em></h2>
-    <p>Choose a problem to see how we’d help.</p>
-  </div>
-  <div class="choices">
-    {% for item in startingPoints %}
-    <details name="starting-point" id="check-{{ item.id }}"{% if loop.first %} open{% endif %}>
-      <summary data-cta="choose_{{ item.id }}"><span aria-hidden="true">0{{ loop.index }}</span>{{ item.problem }}{% include "partials/arrow.njk" %}</summary>
-      <div class="answer">
-        <h3>{{ item.title }}</h3>
-        <p>{{ item.check }}</p>
-        <p>{{ item.next }}</p>
-        <a class="text-link" href="{{ item.href }}" data-cta="diagnosis_{{ item.id }}">{{ item.cta }} {% include "partials/arrow.njk" %}</a>
-      </div>
-    </details>
-    {% endfor %}
-  </div>
-</section>
+<section class="why" data-cfg="slop" aria-labelledby="why-h"><div class="wrap"><div class="why-l"><h2 id="why-h">Structure <em class="lit">beats slop.</em></h2>
+ <p class="lead">Anyone can use AI. Getting it right is the hard part. Kevin built an AI system that does the work of a marketing department. It researches, builds, checks and reports, every day, on real client accounts. <b>You decide what goes live.</b></p>
+ <div class="flip" role="group" aria-label="Compare"><button data-v="slop" aria-pressed="true">Unchecked AI</button><button data-v="open" aria-pressed="false">With structure</button><i aria-hidden="true"></i></div></div>
+ <ul class="calls" aria-label="What the system does"><li data-p="lid">You approve the change</li><li data-p="bld">Results read every day</li><li data-p="block">Claims and offers checked</li><li data-p="carrier">Ads and landing pages built</li><li data-p="sub">Research comes first</li></ul></div></section>
 
-<section class="wrap section evidence" aria-labelledby="work-heading" id="reviews">
-  <div class="section-intro">
-    <h2 id="work-heading">In our clients’ <em>own words.</em></h2>
-    <a class="text-link" href="/results/" data-cta="home_results">More client stories {% include "partials/arrow.njk" %}</a>
-  </div>
-  {{ reviews(proof, ids=["google-robert-s", "google-danielle-silva", "google-jakim-hartford"], headingLevel=3, mode="spotlight") }}
-  <details class="case-file">
-    <summary>See the numbers behind two client stories</summary>
-    {% set trackRecordMode = "metrics" %}
-    {% include "partials/track-record.njk" %}
-  </details>
-</section>
+<section class="fix" id="start" data-cfg="store" aria-labelledby="diagnose"><div class="wrap"><div class="fix-l"><h2 id="diagnose">Where should <em class="lit">you start?</em></h2><p class="lead">Choose a problem to see how we’d put AI to work on it.</p><div class="tabs"><div class="tab" data-cfg="load"><h3><button id="t-load" aria-expanded="true" aria-controls="p-load">One person runs all our ads.<i></i></button></h3><div class="ans" id="p-load" role="region" aria-labelledby="t-load"><div><p>Meta and Google both need daily attention, new ads and pages that match. Something always waits.</p><p>Our AI system reads the ads every day and helps us build the new ones, along with the pages they lead to. You see each planned change and approve it before it goes live.</p><a class="link" href="/guide/" data-cta="index_get_the_free_guide_2"><span>Get the free guide</span><svg class="ar" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 10h12.2M10.6 4.8 15.8 10l-5.2 5.2" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div></div><div class="tab" data-cfg="store"><h3><button id="t-store" aria-expanded="false" aria-controls="p-store">My ads get clicks, but sales lag.<i></i></button></h3><div class="ans" id="p-store" role="region" aria-labelledby="t-store"><div><p>A shopper clicks an ad for a discounted bundle. The page shows a single item at full price. Now they have to hunt for the deal.</p><p>We’d use AI to compare the ad, the page and the checkout, then fix what doesn’t match. After that, we’d check whether more shoppers finish their order.</p><a class="link" href="/guide/" data-cta="index_get_the_free_guide_3"><span>Get the free guide</span><svg class="ar" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 10h12.2M10.6 4.8 15.8 10l-5.2 5.2" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div></div><div class="tab" data-cfg="leads"><h3><button id="t-leads" aria-expanded="false" aria-controls="p-leads">New inquiries go unanswered.<i></i></button></h3><div class="ans" id="p-leads" role="region" aria-labelledby="t-leads"><div><p>A customer asks for a quote. The message lands in a shared inbox, and everyone assumes someone else replied.</p><p>We can set up AI to assign the request, draft a reply for review and remind the rep if it’s still open.</p><a class="link" href="/services/ai-automation/#follow-up" data-cta="index_see_an_example_reply"><span>See an example reply</span><svg class="ar" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 10h12.2M10.6 4.8 15.8 10l-5.2 5.2" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div></div><div class="tab" data-cfg="reports"><h3><button id="t-reports" aria-expanded="false" aria-controls="p-reports">My numbers don’t agree.<i></i></button></h3><div class="ans" id="p-reports" role="region" aria-labelledby="t-reports"><div><p>Your store counts an order on Saturday when the customer pays. Your weekly report counts it on Tuesday when it ships.</p><p>For a weekend ad campaign, we’d have AI line up both reports by purchase date, so you can see which orders came in during the promotion.</p><a class="link" href="/how-it-works/#example" data-cta="index_see_how_we_check_a_report"><span>See how we check a report</span><svg class="ar" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 10h12.2M10.6 4.8 15.8 10l-5.2 5.2" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div></div><div class="tab" data-cfg="repeat"><h3><button id="t-repeat" aria-expanded="false" aria-controls="p-repeat">My team keeps redoing the same work.<i></i></button></h3><div class="ans" id="p-repeat" role="region" aria-labelledby="t-repeat"><div><p>Your team keeps finding expired offers in ad drafts. Someone has to check every date and discount by hand.</p><p>We can set up AI to compare each draft with your current offers and flag differences for an editor to review.</p><a class="link" href="/services/ai-automation/#time-check" data-cta="index_estimate_time_spent_on_a_task"><span>Estimate time spent on a task</span><svg class="ar" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 10h12.2M10.6 4.8 15.8 10l-5.2 5.2" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div></div></div></div></div></section>
 
-<section class="rule-top" aria-labelledby="faq-title">
-  <div class="wrap section-tight split">
-    <h2 id="faq-title">Before we talk</h2>
-    <div>{% include "partials/faq.njk" %}</div>
-  </div>
-</section>
-<section class="wrap reading" aria-labelledby="guides-title">
-  <details class="case-file">
-    <summary><h2 id="guides-title">Guides for business owners</h2></summary>
-    <p class="lede">Four questions worth asking before you hire someone.</p>
-{% set firstGuides = [
-  {url: "/blog/why-hire-marketing-agency/", reason: "Choosing between an agency, a hire and doing it yourself."},
-  {url: "/blog/how-to-run-facebook-ads/", reason: "What a working Meta setup looks like before you spend more."},
-  {url: "/blog/email-marketing-small-business/", reason: "The flows to build first after the first order."},
-  {url: "/blog/ai-automation-services-florida/", reason: "What to ask before you hire anyone to automate your store."}
-] %}
-<ul class="rows founder-guides">
-{% for guide in firstGuides %}{% for article in collections.all %}{% if article.url == guide.url %}
-<li><h3><a href="{{ guide.url }}">{{ article.data.title | replace(" | Freeland", "") | escape }}</a></h3><p>{{ guide.reason }}</p></li>
-{% endif %}{% endfor %}{% endfor %}
-</ul>
-<p><a class="all-guides" href="/blog/">All guides</a></p>
-  </details>
-</section>
-<section id="work-with-me" class="get-started" aria-labelledby="begin-heading">
-  <div class="wrap section-tight">
-    <h2 id="begin-heading">What would <em>help you most?</em></h2>
-    <div class="paths">
-      <div>
-        <h3>More sales from my store</h3>
-        <p>Kevin will review your public store and ads, then walk you through his recommendations on a free 30-minute call. You keep the plan.</p>
-        <a class="button button-primary" href="/growth-roadmap/" data-cta="home_band_roadmap">Get your Growth Roadmap {% include "partials/arrow.njk" %}</a>
-        <p class="sample-route"><a href="/growth-roadmap/#example" data-cta="home_sample">See the sample and 30-second walkthrough</a></p>
-      </div>
-      <div>
-        <h3>More time for my team</h3>
-        <p>See how much time one task takes each month. Tell Kevin where work piles up so he can help you decide which parts to automate.</p>
-        <a class="text-link" href="/services/ai-automation/#time-check" data-cta="home_band_workflow">Estimate time spent {% include "partials/arrow.njk" %}</a>
-      </div>
-    </div>
-    <details id="workflow-request" class="wf-home">
-      <summary data-cta="home_open_workflow">Ask Kevin about a recurring task</summary>
-      {% include "partials/workflow-form.njk" %}
-    </details>
-    {% include "partials/project-link.njk" %}
-  </div>
-</section>
+<section class="road" id="how-it-works" data-cfg="lane" aria-labelledby="road-h"><div class="wrap"><h2 id="road-h">Start with the <em class="lit">free guide.</em></h2>
+ <p class="lead">The AI Marketing Department shows how one founder and an AI system run marketing for real brands: the jobs, the order and what a person still approves.</p>
+ <ol class="steps"><li><h3>Tell us about your company</h3><p>Answer five quick questions. No passwords and no account access needed.</p></li><li><h3>Get the guide</h3><p>It comes by email, and it’s yours to keep. No call needed to get it.</p></li><li><h3>See if we’re a fit</h3><p>Want us to build it with you? Tell us a little more. If we can help, you’ll pick a time to talk with Kevin.</p></li></ol>
+ <div class="acts"><a class="btn btn-gold" href="/guide/" data-cta="index_get_the_free_guide_4"><span>Get the free guide</span><svg class="ar" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 10h12.2M10.6 4.8 15.8 10l-5.2 5.2" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="link" href="#sample-plan" data-cta="index_see_whats_inside"><span>See what’s inside</span><svg class="ar" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 10h12.2M10.6 4.8 15.8 10l-5.2 5.2" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div><p class="keep">Your accounts stay yours. Kevin asks before changing an account or budget.</p></div></section>
+
+<section class="sample" id="sample-plan" data-cfg="guide" aria-labelledby="sample-h"><div class="wrap"><div class="inside"><h2 id="sample-h">See what’s <em class="lit">inside.</em></h2><p class="lead">Six marketing jobs, the order to set them up, and what a person still approves.</p><dl class="jobs"><div><dt>Research</dt><dd>Customers and competitors</dd></div><div><dt>Ads</dt><dd>Keep, change or leave alone</dd></div><div><dt>Creative</dt><dd>Ideas in customers’ words</dd></div><div><dt>Pages and offers</dt><dd>Ad, page and checkout match</dd></div><div><dt>Email</dt><dd>Who should buy again</dd></div><div><dt>Reporting</dt><dd>Flags what looks wrong</dd></div></dl><div class="acts"><a class="btn btn-gold" href="/guide/" data-cta="index_get_the_free_guide_5"><span>Get the free guide</span><svg class="ar" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 10h12.2M10.6 4.8 15.8 10l-5.2 5.2" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div></div></section>
+
+<section class="said" id="reviews" data-cfg="drift" aria-labelledby="work-heading"><div class="wrap center"><h2 id="work-heading">In our clients’ <em class="lit">own words.</em></h2></div><div class="star" aria-live="off"><figure class="big joe"><blockquote data-quote-of="letter-joe-miller"><b>10x</b>Over the past year alone, my business has grown tenfold, and I credit much of that success to the strategic marketing, organization, and guidance provided by Freeland Marketing.</blockquote><figcaption>Joe Miller, Joe Tiki Custom Wood Carving<span>From his signed letter, which gives no revenue or profit figures</span></figcaption></figure><figure class="big"><blockquote data-quote-of="google-robert-s">Every step of the process was handled with care, attention to detail, and a clear focus on results. There was never a moment where I felt out of the loop or unsure about what was happening.</blockquote><figcaption>Robert S<span>Google review</span></figcaption></figure><figure class="big"><blockquote data-quote-of="google-danielle-silva">Since working with him, we’ve seen noticeable growth and engagement, and we feel confident knowing our business is in great hands.</blockquote><figcaption>Danielle Silva<span>Google review</span></figcaption></figure><figure class="big"><blockquote data-quote-of="google-jakim-hartford">They did an excellent job with my website and SEO fixes. They were thorough, knowledgeable, and made the whole process smooth and stress-free.</blockquote><figcaption>Jakim Hartford<span>Google review</span></figcaption></figure><figure class="big"><blockquote data-quote-of="google-joshua-archer">Kevin is a master at marketing! He has helped me with promotions, events, increasing social reach and even consulting me on best practices for content creation.</blockquote><figcaption>Joshua Archer<span>Google review</span></figcaption></figure></div><div class="wrap center"><a class="link" href="/results/" data-cta="index_more_client_stories"><span>More client stories</span><svg class="ar" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 10h12.2M10.6 4.8 15.8 10l-5.2 5.2" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></section>
+
+<section class="show" data-cfg="stage" aria-labelledby="show-h"><div class="wrap center"><h2 id="show-h">AI wrote the code <em class="lit">for these videos.</em></h2><p>No camera, no stock footage and no AI video app. These are our own demos, not client ads.</p></div>
+ <div class="phones" role="group" aria-label="Three videos Freeland made with code">
+  <button class="ph" aria-label="Play: Clicks to orders"><video muted loop playsinline preload="none" data-src="/space/vid/clicks-to-orders.mp4" poster="/space/vid/clicks-to-orders.jpg"></video></button>
+  <button class="ph" aria-label="Play: Every piece is code"><video muted loop playsinline preload="none" data-src="/space/vid/just-code.mp4" poster="/space/vid/just-code.jpg"></video></button>
+  <button class="ph" aria-label="Play: Take it apart"><video muted loop playsinline preload="none" data-src="/space/vid/take-it-apart.mp4" poster="/space/vid/take-it-apart.jpg"></video></button>
+ </div></section>
+
+<section class="ask" data-cfg="faq" aria-labelledby="faq-title"><div class="wrap ask-in"><div class="qs-w"><h2 id="faq-title">Before <em class="lit">you start</em></h2><div class="qs"><details open><summary>Will you do the work, too?</summary><p>Yes. We run your ads and landing pages with the AI system Kevin built, or set up an AI workflow with your team. Together we pick what comes first and how we’ll check that it worked.</p></details><details><summary>Does AI make the decisions?</summary><p>No. AI does the research, the drafts and the daily checks. A person reviews the work, and you approve what goes live.</p></details><details><summary>Can my team or agency use the guide?</summary><p>Yes. Share it with them. It’s yours to keep, even if you decide to do the work yourself.</p></details><details><summary>Who controls my ad accounts?</summary><p>You do. The accounts stay yours. To look inside, we agree on view-only access first. If you hire us to run ads, we agree on the access we need, and Kevin asks before changing an account or budget.</p></details><details><summary>What does it cost?</summary><p>The guide is free. If you’d like us to do the work, you’ll get a written scope and a custom quote to review before we start.</p></details><details><summary>Who will I be talking to?</summary><p>If we’re a fit, you’ll talk directly with Kevin Freeland, founder of Freeland Marketing and Entertainment. He works with you on the next step.</p></details><details><summary>Do I need an online store?</summary><p>No. The guide is for companies that already have customers, sales and a marketing budget. We also help teams automate everyday tasks like following up with leads.</p></details></div></div></div>
+ <ul class="plats wrap" aria-label="Platforms we work with"><li><img src="/space/img/platform-shopify.svg" alt="">Shopify</li><li><img src="/space/img/platform-meta.svg" alt="">Meta</li><li><img src="/space/img/platform-googleads.svg" alt="">Google Ads</li><li><img src="/space/img/platform-tiktok.svg" alt="">TikTok</li><li><img src="/space/img/platform-microsoft.svg" alt="">Microsoft</li></ul></section>
+
+<section class="end" id="work-with-me" data-cfg="ignite" aria-labelledby="begin-heading"><div class="wrap end-in"><h2 id="begin-heading">What would <em class="lit">help you most?</em></h2>
+ <div class="path p1"><h3>More sales from my store</h3><p>See how our AI marketing department works, job by job. It’s free, and it’s yours to use.</p><a class="btn btn-gold" href="/guide/" data-cta="index_get_the_free_guide_6"><span>Get the free guide</span><svg class="ar" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 10h12.2M10.6 4.8 15.8 10l-5.2 5.2" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+ <figure class="kevin"><img src="/space/img/kevin-lit.webp" alt="Kevin Freeland, founder of Freeland Marketing and Entertainment" loading="lazy" width="1380" height="1375"></figure>
+ <div class="path p2"><h3>More time for my team</h3><p>Tell us where work piles up. If we can help, you’ll pick a time, and Kevin will show you which parts AI can take over.</p><a class="btn btn-line" href="/fit/" data-cta="index_see_if_were_a_fit"><span>See if we’re a fit</span><svg class="ar" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 10h12.2M10.6 4.8 15.8 10l-5.2 5.2" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div><p class="ledge"><b>Kevin Freeland</b> Founder</p></section>{% endraw %}

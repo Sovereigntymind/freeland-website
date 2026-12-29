@@ -1,45 +1,49 @@
 ---
-layout: layouts/site.njk
-permalink: /privacy/
-title: "Privacy Policy | Freeland"
-description: "How Freeland Marketing & Entertainment collects, uses and protects the information you share on freelandme.com."
-noindex: true
-breadcrumbs:
-  - { name: "Home", url: "/" }
-  - { name: "Privacy", url: "/privacy/" }
-schema: []
+{
+ "layout": "layouts/space.njk",
+ "permalink": "/privacy/",
+ "title": "Privacy Policy | Freeland",
+ "description": "How Freeland Marketing & Entertainment collects, uses and protects the information you share on freelandme.com.",
+ "bodyAttrs": "data-at=\"core\" class=\"inner pg-article\"",
+ "mainAttrs": "data-spans='{}'",
+ "art": "road",
+ "navCurrent": "",
+ "breadcrumbs": [
+  {
+   "name": "Home",
+   "url": "/"
+  },
+  {
+   "name": "Privacy",
+   "url": "/privacy/"
+  }
+ ],
+ "noindex": true,
+ "schema": []
+}
 ---
-<section class="page-top section-tight" aria-labelledby="privacy-title">
-  <div class="wrap page-head">
-    <h1 id="privacy-title">Privacy policy</h1>
-    <p class="lede">Last updated: December 14, 2026</p>
-  </div>
-</section>
-
-<section class="section-tight rule-top" aria-label="Policy">
-  <div class="wrap">
-    <div class="prose">
+{% raw %}<section class="hero ahero legal" data-cfg="quiet" data-place="grid" aria-labelledby="t1"><div class="wrap"><div class="say"><h1 id="t1">Privacy policy</h1><p class="meta">Last updated: December 29, 2026</p></div></div></section><section class="read" data-cfg="quiet" data-place="grid" aria-label="Privacy policy"><div class="wrap rd"><aside class="rail" aria-label="On this page"><p>On this page</p><ol><li><a href=#s1>Information we collect</a></li><li><a href=#s2>How we use your information</a></li><li><a href=#s3>Third-party services</a></li><li><a href=#s4>Cookies</a></li><li><a href=#s5>Data security</a></li><li><a href=#s6>Data retention</a></li><li><a href=#s7>Your rights</a></li><li><a href=#s8>California residents (CCPA)</a></li><li><a href=#s9>Children's privacy</a></li><li><a href=#s10>Changes to this page</a></li><li><a href=#s11>Contact</a></li></ol></aside><article class="body">
       <p>Freeland Marketing &amp; Entertainment ("we," "us," or "our") respects your privacy and is committed to protecting the personal information you share with us. Here is how we collect, use and safeguard your information when you visit freelandme.com and use our services.</p>
 
-      <h2>Information we collect</h2>
+      <h2 id="s1">Information we collect</h2>
       <h3>Information you provide</h3>
-      <p>When you apply for a Growth Roadmap, apply as an agency partner, run the instant site check, or write to us, we may collect:</p>
+      <p>When you ask for the free guide, ask if we’re a fit, apply as an agency partner, run the instant site check, or write to us, we may collect:</p>
       <ul>
         <li>Your name and business name</li>
         <li>Email address</li>
-        <li>Phone number, if you choose to give it</li>
-        <li>Your store or website address</li>
-        <li>Your monthly online sales range, main sales channel and role (Growth Roadmap application)</li>
+        <li>Phone number</li>
+        <li>Your company website</li>
+        <li>Your role and yearly sales range (guide and fit forms), the job holding you back (guide form), and your marketing spend range, what you want help with and when (fit form)</li>
         <li>Your agency name, website, number of clients and services (partner application)</li>
         <li>Information about your business and marketing goals</li>
       </ul>
 
-      <h3>The Growth Roadmap and partner application forms</h3>
+      <h3>The partner application form</h3>
       <p>When you send an application, the answers you gave are stored with our hosting provider, Netlify, and delivered to Kevin by email. Along with your answers we store the page you first landed on, the page and button you used to reach the form, and any campaign tags (UTM values) in the link that brought you here. To limit abuse we also keep a hashed form of your IP address, which we use only to count how many applications come from one connection.</p>
 
-      <h3 id="workflow-privacy">AI workflow inquiries</h3>
-      <p>We store your work email, description of the task and choice of advice or a build with Netlify. The calculator adds your estimate to the request or email draft only if you check the box. Please leave out private customer records and login details.</p>
-      <p>We also collect the referring page, button and campaign information described above. We use hashed identifiers to limit abuse. We use n8n and Microsoft 365 to email Kevin your request and contact information so he can follow up personally. Opening an email draft does not submit this form.</p>
+      <h3>The free guide and fit forms</h3>
+      <p>We store the answers you send with Netlify. We use n8n and Microsoft 365 to email them to Kevin, so he can send you the guide and reply. If you ask for the guide, Kevin may also call or text the number you give about your request. Please leave out private customer records and login details.</p>
+      <p>We also collect the referring page, button and campaign information described above. We use hashed identifiers to limit abuse. The time calculator on the AI workflows page runs on your device and sends us nothing.</p>
 
       <h3>Scheduling a call</h3>
       <p>Calls are booked through Microsoft Bookings on Kevin's Microsoft 365 calendar. When you pick a time, Microsoft collects the details you enter there, such as your name, email address and the time you chose, and sends the confirmation and reminders. Microsoft's privacy statement is at <a href="https://privacy.microsoft.com/privacystatement" rel="noopener">privacy.microsoft.com</a>.</p>
@@ -47,13 +51,13 @@ schema: []
       <h3>Information collected automatically</h3>
       <p>When you visit our website, we automatically collect certain information through cookies and similar technologies:</p>
       <ul>
-        <li><strong>Google Analytics 4.</strong> We use Google Analytics (tracking ID: {{ site.ga4 }}) to understand how visitors use our website. This includes pages visited, time spent on site, referring sources, device type and general geographic location. Google Analytics uses cookies to collect this data. You can opt out by installing the <a href="https://tools.google.com/dlpage/gaoptout" rel="noopener">Google Analytics Opt-Out Browser Add-On</a>.</li>
-        <li><strong>Spam prevention.</strong> Our Roadmap, partner and AI inquiry forms use a short background check on our site. Your browser checks a random code without sharing your form answers with an outside verification service.</li>
+        <li><strong>Google Analytics 4.</strong> We use Google Analytics (tracking ID: G-89PW952D8G) to understand how visitors use our website. This includes pages visited, time spent on site, referring sources, device type and general geographic location. Google Analytics uses cookies to collect this data. You can opt out by installing the <a href="https://tools.google.com/dlpage/gaoptout" rel="noopener">Google Analytics Opt-Out Browser Add-On</a>.</li>
+        <li><strong>Spam prevention.</strong> Our guide, fit and partner forms use a short background check on our site. Your browser checks a random code without sharing your form answers with an outside verification service.</li>
       </ul>
 
-      <h2>How we use your information</h2>
+      <h2 id="s2">How we use your information</h2>
       <ul>
-        <li>To review your application and prepare your Growth Roadmap</li>
+        <li>To send you the free guide, tell you if we’re a fit and review partner applications</li>
         <li>To respond to your inquiries and schedule calls</li>
         <li>To provide the marketing and automation services you request</li>
         <li>To send follow-up communications related to your inquiry</li>
@@ -62,27 +66,27 @@ schema: []
       </ul>
       <p>We do not sell, rent or share your personal information with third parties for their marketing purposes.</p>
 
-      <h2>Third-party services</h2>
+      <h2 id="s3">Third-party services</h2>
       <p>We use the following services that may process your data:</p>
       <ul>
         <li><strong>Netlify.</strong> Website hosting and storage of applications. Their privacy policy is at <a href="https://www.netlify.com/privacy/" rel="noopener">netlify.com/privacy</a>.</li>
         <li><strong>Microsoft 365 and Microsoft Bookings.</strong> Email and call scheduling.</li>
-        <li><strong>n8n.</strong> Routes Growth Roadmap and agency partner applications to our inbox and sends the automatic reply.</li>
-        <li><strong>Web3Forms.</strong> Delivers the existing-client onboarding form. It also provides backup delivery for Roadmap and partner applications. Their privacy policy is at <a href="https://web3forms.com/privacy" rel="noopener">web3forms.com/privacy</a>.</li>
+        <li><strong>n8n.</strong> Routes form answers and agency partner applications to our inbox. It also sends the automatic reply to partner applications.</li>
+        <li><strong>Web3Forms.</strong> Delivers the existing-client onboarding form. It also provides backup delivery for partner applications. Their privacy policy is at <a href="https://web3forms.com/privacy" rel="noopener">web3forms.com/privacy</a>.</li>
         <li><strong>Google Analytics.</strong> Website analytics. See Google's privacy policy at <a href="https://policies.google.com/privacy" rel="noopener">policies.google.com/privacy</a>.</li>
-        <li><strong>Spam prevention.</strong> Our Roadmap, partner and AI inquiry forms use a short background check on our site. Your browser checks a random code without sharing your form answers with an outside verification service.</li>
+        <li><strong>Spam prevention.</strong> Our guide, fit and partner forms use a short background check on our site. Your browser checks a random code without sharing your form answers with an outside verification service.</li>
       </ul>
 
-      <h2>Cookies</h2>
+      <h2 id="s4">Cookies</h2>
       <p>Our website uses cookies primarily through Google Analytics to analyze website traffic. Cookies are small text files stored on your device. You can control cookies through your browser settings. Disabling cookies may affect your experience on our site but will not prevent you from using it.</p>
 
-      <h2>Data security</h2>
+      <h2 id="s5">Data security</h2>
       <p>We implement appropriate technical and organizational measures to protect your personal information, including HTTPS encryption, security headers and restricted access to personal data. However, no method of transmission over the internet is 100% secure, and we cannot guarantee absolute security.</p>
 
-      <h2>Data retention</h2>
+      <h2 id="s6">Data retention</h2>
       <p>We keep your personal information only as long as we need it for the purposes listed above, or as the law requires. Applications and form submissions are kept for the duration of our business relationship and a reasonable period thereafter.</p>
 
-      <h2>Your rights</h2>
+      <h2 id="s7">Your rights</h2>
       <p>Depending on your location, you may have the right to:</p>
       <ul>
         <li>Access the personal information we hold about you</li>
@@ -90,19 +94,17 @@ schema: []
         <li>Request deletion of your personal information</li>
         <li>Opt out of analytics tracking</li>
       </ul>
-      <p>To exercise any of these rights, contact us at <a href="mailto:{{ site.email }}">{{ site.email }}</a>.</p>
+      <p>To exercise any of these rights, contact us at <a href="mailto:kevin@freelandme.com" data-cta="privacy_kevin_freelandme_com">kevin@freelandme.com</a>.</p>
 
-      <h2>California residents (CCPA)</h2>
-      <p>If you are a California resident, you have the right to know what personal information we collect, request deletion of your data, and opt out of the sale of personal information. We do not sell personal information. To submit a request, email <a href="mailto:{{ site.email }}">{{ site.email }}</a>.</p>
+      <h2 id="s8">California residents (CCPA)</h2>
+      <p>If you are a California resident, you have the right to know what personal information we collect, request deletion of your data, and opt out of the sale of personal information. We do not sell personal information. To submit a request, email <a href="mailto:kevin@freelandme.com" data-cta="privacy_kevin_freelandme_com_2">kevin@freelandme.com</a>.</p>
 
-      <h2>Children's privacy</h2>
+      <h2 id="s9">Children's privacy</h2>
       <p>Our website and services are not directed to children under 13. We do not knowingly collect personal information from children. If you believe we have collected information from a child, please contact us immediately.</p>
 
-      <h2>Changes to this page</h2>
+      <h2 id="s10">Changes to this page</h2>
       <p>We may update this page from time to time. Changes will be posted here with an updated "Last updated" date.</p>
 
-      <h2>Contact</h2>
-      <p>Questions about privacy or how we handle your data: <a href="mailto:{{ site.email }}">{{ site.email }}</a>.</p>
-    </div>
-  </div>
-</section>
+      <h2 id="s11">Contact</h2>
+      <p>Questions about privacy or how we handle your data: <a href="mailto:kevin@freelandme.com" data-cta="privacy_kevin_freelandme_com_3">kevin@freelandme.com</a>.</p>
+    </article></div></section>{% endraw %}

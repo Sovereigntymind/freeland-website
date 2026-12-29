@@ -1,38 +1,111 @@
 ---
-layout: layouts/site.njk
-permalink: /faq/
-title: "FAQ: Cost, Fit, Access and the Growth Roadmap | Freeland"
-description: "How Kevin Freeland works with online stores, business owners and agencies. Learn about store reviews, custom workflows, access and quotes."
-faqKey: general
-breadcrumbs:
-  - { name: "Home", url: "/" }
-  - { name: "FAQ", url: "/faq/" }
-schema: []
+{
+ "layout": "layouts/space.njk",
+ "permalink": "/faq/",
+ "title": "FAQ: Cost, Fit, Access and the Free Guide | Freeland",
+ "description": "How Kevin Freeland works with online stores, business owners and agencies. Learn about store reviews, custom workflows, access and quotes.",
+ "bodyAttrs": "data-at=\"core\" class=\"inner pg-plain\"",
+ "mainAttrs": "data-spans='{\"0\":0,\"1\":1}'",
+ "art": "grid",
+ "navCurrent": "",
+ "breadcrumbs": [
+  {
+   "name": "Home",
+   "url": "/"
+  },
+  {
+   "name": "FAQ",
+   "url": "/faq/"
+  }
+ ],
+ "schema": [
+  {
+   "@type": "FAQPage",
+   "@id": "https://freelandme.com/faq/#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Who do you work with?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "I manage marketing for brands that sell online. I also help business owners and agencies use AI to save time on work they do over and over."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Where should I start if I run an online store?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Start with the free guide, The AI Marketing Department. It shows how we decide what to keep, change or leave alone. If you want us to do the work, tell us a little more. If we can help, you’ll pick a time to talk with me."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What if I need help with a task my team keeps repeating?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Email me one example. Tell me how often it comes up, what you have to fix and what a good result looks like. Use made-up details and leave out customer data."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do you decide what to automate?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "We walk through the job together. For example, AI can flag an order that’s missing from a report. We test it against examples where we know the answer and decide which exceptions a person should review."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What access do you need?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "You can start without sharing logins. If you want me to compare ad reports with actual store sales, we’ll agree on view-only access first. Any account changes need your approval."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I share the guide with my agency?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Share it with them. It’s yours to keep, even if you decide to do the work yourself."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What does it cost?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The guide is free. For paid work, we’ll discuss what you want done and I’ll put together a quote for your business."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do you require long-term contracts?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The length of an agreement depends on the work. We’ll review the terms together before you commit."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Which ad platforms do you work with?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Meta, Google, Microsoft Advertising and TikTok. When we review performance, I compare what those platforms report with what your store actually sold."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Where is Freeland based, and who will I work with?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "You work directly with me, Kevin Freeland. I work remotely with businesses across the United States."
+     }
+    }
+   ]
+  }
+ ]
+}
 ---
-<section class="page-top section-tight" aria-labelledby="faq-title">
-  <div class="wrap page-head">
-    <h1 id="faq-title">Questions founders ask before a call.</h1>
-    <p class="lede">Have a different question? Email <a href="mailto:{{ site.email }}" data-cta="faq_email">{{ site.email }}</a> and I’ll reply.</p>
-  </div>
-</section>
-
-<section class="section-tight rule-top" aria-label="Questions and answers">
-  <div class="wrap">
-    <div class="narrow">{% include "partials/faq.njk" %}</div>
-  </div>
-</section>
-
-<section class="section-tight rule-top" aria-labelledby="more-title">
-  <div class="wrap split">
-    <h2 id="more-title" class="split-head">Want the longer version?</h2>
-    <ul class="link-list">
-      <li><a href="/how-it-works/">How it works <span>Diagnosis, then the work</span></a></li>
-      <li><a href="/results/">Results <span>Reviews, and results with how each was measured</span></a></li>
-      <li><a href="/about/">About Kevin <span>Who reads your numbers</span></a></li>
-    </ul>
-  </div>
-</section>
-
-{% set ctaHeading = "Get answers for your own store." %}
-{% set ctaId = "faq_band_roadmap" %}
-{% include "partials/cta-band.njk" %}
+{% raw %}<section class="hero shero" data-cfg="core" data-place="valley" data-ms=".5" aria-labelledby="t1"><div class="wrap"><i class="seat" aria-hidden="true"></i><div class="say"><h1 id="t1" class="h1s"><span>Questions founders ask</span> <span><em class="lit">before we start.</em></span></h1><p>Have a different question? Email <a href="mailto:kevin@freelandme.com" data-cta="faq_kevin_freelandme_com">kevin@freelandme.com</a> and I’ll reply.</p><div class="acts"><a class="btn btn-gold" href="/guide/" data-cta="faq_get_the_free_guide"><span>Get the free guide</span><svg class="ar" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 10h12.2M10.6 4.8 15.8 10l-5.2 5.2" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="link" href="#answers" data-cta="faq_read_the_answers"><span>Read the answers</span><svg class="ar" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 10h12.2M10.6 4.8 15.8 10l-5.2 5.2" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div></div></section><section id="answers" class="ask" data-cfg="rest" data-place="grid" data-ms=".44" aria-labelledby="x40"><div class="wrap ask-in"><div class="qs-w"><h2 id="x40">The <em class="lit">answers</em></h2><i class="seat" aria-hidden="true"></i><div class="qs"><details open><summary>Who do you work with?</summary><p>I manage marketing for brands that sell online. I also help business owners and agencies use AI to save time on work they do over and over.</p></details><details><summary>Where should I start if I run an online store?</summary><p>Start with the free guide, The AI Marketing Department. It shows how we decide what to keep, change or leave alone. If you want us to do the work, tell us a little more. If we can help, you’ll pick a time to talk with me.</p></details><details><summary>What if I need help with a task my team keeps repeating?</summary><p>Email me one example. Tell me how often it comes up, what you have to fix and what a good result looks like. Use made-up details and leave out customer data.</p></details><details><summary>How do you decide what to automate?</summary><p>We walk through the job together. For example, AI can flag an order that’s missing from a report. We test it against examples where we know the answer and decide which exceptions a person should review.</p></details><details><summary>What access do you need?</summary><p>You can start without sharing logins. If you want me to compare ad reports with actual store sales, we’ll agree on view-only access first. Any account changes need your approval.</p></details><details><summary>Can I share the guide with my agency?</summary><p>Yes. Share it with them. It’s yours to keep, even if you decide to do the work yourself.</p></details><details><summary>What does it cost?</summary><p>The guide is free. For paid work, we’ll discuss what you want done and I’ll put together a quote for your business.</p></details><details><summary>Do you require long-term contracts?</summary><p>The length of an agreement depends on the work. We’ll review the terms together before you commit.</p></details><details><summary>Which ad platforms do you work with?</summary><p>Meta, Google, Microsoft Advertising and TikTok. When we review performance, I compare what those platforms report with what your store actually sold.</p></details><details><summary>Where is Freeland based, and who will I work with?</summary><p>You work directly with me, Kevin Freeland. I work remotely with businesses across the United States.</p></details></div></div></div></section><section class="fin" data-cfg="ignite" data-place="horizon" data-ms=".46" aria-labelledby="x41"><div class="wrap center"><h2 id="x41">Get answers for <em class="lit">your own store.</em></h2><p>See how our AI marketing department works, job by job. It’s free, and it’s yours to use.</p><div class="acts"><a class="btn btn-gold" href="/guide/" data-cta="faq_get_the_free_guide_2"><span>Get the free guide</span><svg class="ar" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 10h12.2M10.6 4.8 15.8 10l-5.2 5.2" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="btn btn-line" href="/fit/" data-cta="faq_see_if_were_a_fit"><span>See if we’re a fit</span><svg class="ar" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 10h12.2M10.6 4.8 15.8 10l-5.2 5.2" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div><p class="two"><a class="link" href="/how-it-works/" data-cta="faq_how_we_work"><span>How we work</span><svg class="ar" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 10h12.2M10.6 4.8 15.8 10l-5.2 5.2" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="link" href="/results/" data-cta="faq_client_stories"><span>Client stories</span><svg class="ar" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 10h12.2M10.6 4.8 15.8 10l-5.2 5.2" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="link" href="/about/" data-cta="faq_about_kevin"><span>About Kevin</span><svg class="ar" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 10h12.2M10.6 4.8 15.8 10l-5.2 5.2" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p></div><i class="seat on-all" aria-hidden="true"></i></section>{% endraw %}

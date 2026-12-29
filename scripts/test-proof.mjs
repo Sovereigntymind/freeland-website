@@ -169,11 +169,11 @@ test('invalid excerpts, omitted source links and missing customer-reported conte
 
 test('Google Ads uses only the cleared Debbie letter and Hazem never renders on any page', () => {
   const html = fs.readFileSync(path.join(site, '_site/services/google-ads-management/index.html'), 'utf8');
-  assert.deepEqual(renderedIds(html), ['letter-debbie-mauro']);
-  const group = elements(html).find(n => n.attribs['aria-label'] === 'Letters');
-  assert.ok(group);
+  const quoted = page => elements(page).filter(n => n.attribs['data-quote-of']).map(n => n.attribs['data-quote-of']);
+  assert.deepEqual(quoted(html), ['letter-debbie-mauro']);
   assert.deepEqual(renderedIds(render({ ids: ['letter-hazem-cmr'] })), []);
   for (const page of JSON.parse(fs.readFileSync(path.join(site, '_site/build-pages.json')))) {
     assert.ok(!renderedIds(fs.readFileSync(path.resolve(site, page.outputPath), 'utf8')).includes('letter-hazem-cmr'), page.url);
+    assert.ok(!quoted(fs.readFileSync(path.resolve(site, page.outputPath), 'utf8')).includes('letter-hazem-cmr'), page.url);
   }
 });
